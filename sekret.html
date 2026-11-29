@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>...</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: Tahoma, Verdana, sans-serif;
+    background: radial-gradient(ellipse at center, #141414, #000 70%);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* ---------- obudowa ---------- */
+  .maszyna {
+    position: relative;
+    width: min(760px, 100%);
+    padding: 26px 30px 22px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+      linear-gradient(170deg, #8d9399, #5d6268 45%, #6f747a 60%, #44484d);
+    border: 2px solid #1d1f21;
+    border-radius: 14px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.35), inset 0 -4px 10px rgba(0,0,0,.45), 0 20px 50px rgba(0,0,0,.9);
+  }
+
+  .uklad { display: grid; grid-template-columns: 1fr 190px; gap: 20px; }
+
+  /* ---------- ekran ---------- */
+  .ekran {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background:
+      linear-gradient(rgba(80,255,150,.08) 1px, transparent 1px) 0 0 / 100% 12.5%,
+      linear-gradient(90deg, rgba(80,255,150,.08) 1px, transparent 1px) 0 0 / 10% 100%,
+      radial-gradient(ellipse at center, #062a15, #010a05 80%);
+    border: 3px solid #111;
+    border-radius: 14px / 20px;
+    box-shadow: inset 0 0 26px rgba(0,0,0,.95), 0 2px 0 rgba(255,255,255,.2);
+    font-family: "Courier New", Consolas, monospace;
+    color: #6dffa4;
+    text-shadow: 0 0 6px #3dff86;
+  }
+  .ekran::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(rgba(0,0,0,.28) 0 1px, transparent 1px 3px); pointer-events: none; }
+  .ekran canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .kod {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: rgba(1,10,5,.82);
+    text-align: center;
+  }
+  .kod[hidden] { display: none; }
+  .kod b { font-size: clamp(26px, 6vw, 44px); letter-spacing: 3px; }
+  .wylaczony .ekran { background: #020403; }
+  .wylaczony .ekran > *:not(canvas) { visibility: hidden; }
+  @keyframes miga { 50% { opacity: .2; } }
+
+  /* ---------- wskaźnik ---------- */
+  .prawa { display: flex; flex-direction: column; gap: 14px; }
+  .wskaznik {
+    position: relative;
+    height: 110px;
+    overflow: hidden;
+    background: linear-gradient(#f3ead2, #d9cda8);
+    border: 3px solid #1d1f21;
+    border-radius: 8px;
+    box-shadow: inset 0 0 12px rgba(0,0,0,.45);
+  }
+  .wskaznik-skala {
+    position: absolute;
+    left: 50%;
+    bottom: -70px;
+    width: 180px;
+    height: 180px;
+    margin-left: -90px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from -60deg, #2a2a2a 0 1deg, transparent 1deg 6deg);
+    -webkit-mask: conic-gradient(from -61deg, #000 0 122deg, transparent 122deg), radial-gradient(circle, transparent 72px, #000 73px, #000 86px, transparent 87px);
+    -webkit-mask-composite: source-in;
+    mask: conic-gradient(from -61deg, #000 0 122deg, transparent 122deg) intersect, radial-gradient(circle, transparent 72px, #000 73px, #000 86px, transparent 87px);
+  }
+  .wskaznik-czerwone {
+    position: absolute;
+    left: 50%;
+    bottom: -70px;
+    width: 180px;
+    height: 180px;
+    margin-left: -90px;
+    border-radius: 50%;
+    background: conic-gradient(from 35deg, #c4161c 0 25deg, transparent 25deg);
+    -webkit-mask: radial-gradient(circle, transparent 82px, #000 83px, #000 88px, transparent 89px);
+    mask: radial-gradient(circle, transparent 82px, #000 83px, #000 88px, transparent 89px);
+  }
+  .igla {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    width: 2px;
+    height: 84px;
+    margin-left: -1px;
+    background: #1a1a1a;
+    transform-origin: 50% 100%;
+    transform: rotate(-58deg);
+    transition: transform .25s cubic-bezier(.3, 1.5, .5, 1);
+  }
+  .igla-os { position: absolute; left: 50%; bottom: 13px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #777, #111); }
+
+  .glosnik {
+    height: 70px;
+    background: radial-gradient(circle, #0d0e0f 1.6px, transparent 2.2px) 0 0 / 8px 8px, #2b2e31;
+    border: 3px solid #1d1f21;
+    border-radius: 8px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,.8);
+  }
+
+  /* ---------- panel sterowania ---------- */
+  .sterowanie { display: flex; align-items: flex-end; justify-content: space-around; flex-wrap: wrap; gap: 18px; margin-top: 20px; }
+  .pokretlo { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .galka {
+    position: relative;
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #5a5d61 0, #2a2c2f 38%, #121314 70%);
+    box-shadow: 0 0 0 5px #0b0c0d, 0 0 0 6px #3a3d41, 0 6px 12px 5px rgba(0,0,0,.6), inset 0 1px 1px rgba(255,255,255,.25);
+    cursor: grab;
+    touch-action: none;
+    outline: none;
+  }
+  .galka:focus-visible { box-shadow: 0 0 0 5px #0b0c0d, 0 0 0 7px #6dffa4, 0 6px 12px 5px rgba(0,0,0,.6); }
+  .galka.kreci { cursor: grabbing; }
+  .galka::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(#2b2e31 0 5deg, #0b0c0d 5deg 10deg);
+    -webkit-mask: radial-gradient(circle, transparent 43px, #000 43.5px);
+    mask: radial-gradient(circle, transparent 43px, #000 43.5px);
+  }
+  .galka::after {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #8a8d92, #3a3d41 50%, #1d1f21);
+    box-shadow: 0 1px 3px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .galka i { position: absolute; z-index: 1; left: 50%; top: 4px; width: 4px; height: 18px; margin-left: -2px; background: #fff; border-radius: 2px; box-shadow: 0 0 3px rgba(255,255,255,.6); }
+  .galka.mala { width: 64px; height: 64px; }
+  .galka.mala::before { -webkit-mask: radial-gradient(circle, transparent 32px, #000 32.5px); mask: radial-gradient(circle, transparent 32px, #000 32.5px); }
+  .galka.mala::after { inset: 15px; }
+  .galka.mala i { height: 13px; }
+
+  .zasilanie { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .przelacznik {
+    position: relative;
+    width: 44px;
+    height: 70px;
+    padding: 0;
+    background: linear-gradient(#1d1f21, #3a3d41);
+    border: 2px solid #0b0c0d;
+    border-radius: 8px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.8);
+    cursor: pointer;
+  }
+  .przelacznik::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 36px;
+    height: 26px;
+    border-radius: 5px;
+    background: linear-gradient(#d9dcdf, #8d9399);
+    box-shadow: 0 2px 3px rgba(0,0,0,.7);
+    transition: top .12s;
+  }
+  .wlaczony .przelacznik::after { top: 6px; }
+  .dioda { width: 12px; height: 12px; border-radius: 50%; background: #3a0b0b; box-shadow: inset 0 1px 2px rgba(0,0,0,.7); }
+  .wlaczony .dioda { background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; }
+  .zlapany .dioda { background: #4dff4d; box-shadow: 0 0 10px #4dff4d; }
+
+  @media (max-width: 640px) {
+    .uklad { grid-template-columns: 1fr; }
+    .prawa { flex-direction: row; }
+    .wskaznik, .glosnik { flex: 1; }
+    .glosnik { height: auto; }
+    .ekran { height: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="maszyna wylaczony" id="maszyna">
+  <div class="uklad">
+    <div class="ekran">
+      <canvas id="fala" width="520" height="220"></canvas>
+      <div class="kod" id="kod" hidden><b id="kod-tekst"></b></div>
+    </div>
+    <div class="prawa">
+      <div class="wskaznik">
+        <div class="wskaznik-skala"></div>
+        <div class="wskaznik-czerwone"></div>
+        <div class="igla" id="igla"></div>
+        <div class="igla-os"></div>
+      </div>
+      <div class="glosnik"></div>
+    </div>
+  </div>
+
+  <div class="sterowanie">
+    <div class="zasilanie">
+      <button type="button" class="przelacznik" id="przelacznik" aria-label="Zasilanie" aria-pressed="false"></button>
+      <span class="dioda"></span>
+    </div>
+    <div class="pokretlo">
+      <div class="galka" id="galka-grubo" role="slider" tabindex="0" aria-label="Strojenie"><i></i></div>
+    </div>
+    <div class="pokretlo">
+      <div class="galka mala" id="galka-drobno" role="slider" tabindex="0" aria-label="Strojenie dokładne"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var maszyna = document.getElementById('maszyna');
+  var przelacznik = document.getElementById('przelacznik');
+  var igla = document.getElementById('igla');
+  var kod = document.getElementById('kod');
+  var kodTekst = document.getElementById('kod-tekst');
+  var plotno = document.getElementById('fala');
+  var c = plotno.getContext('2d');
+
+  var F_MIN = 0, F_MAX = 1000, TOLERANCJA = 0.25, ZASIEG = 300;
+  var cel = Math.round((60 + Math.random() * 880) * 100) / 100;
+  var grubo = 0, drobno = 0, czest = 0;
+  var wlaczony = false, zlapany = false;
+
+  /* ---------- dźwięk ---------- */
+  var ctx, ton, tonGain, tik;
+  function audio() {
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function pik(f) {
+    var a = audio(); if (!a) return;
+    var t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.type = 'square';
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.06, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    o.connect(g); g.connect(a.destination);
+    o.start(t); o.stop(t + 0.06);
+  }
+  function tonStart() {
+    var a = audio(); if (!a || ton) return;
+    ton = a.createOscillator();
+    tonGain = a.createGain();
+    ton.type = 'sine';
+    ton.frequency.value = 1900;
+    tonGain.gain.setValueAtTime(0.0001, a.currentTime);
+    tonGain.gain.exponentialRampToValueAtTime(0.07, a.currentTime + 0.05);
+    ton.connect(tonGain); tonGain.connect(a.destination);
+    ton.start();
+  }
+  function tonStop() {
+    if (!ton) return;
+    var t = ctx.currentTime;
+    tonGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    ton.stop(t + 0.06);
+    ton = null;
+  }
+  function bliskosc() { return Math.max(0, 1 - Math.abs(czest - cel) / ZASIEG); }
+  function tykaj() {
+    clearTimeout(tik);
+    if (!wlaczony || zlapany) return;
+    var b = bliskosc();
+    pik(700 + b * 1000);
+    var przerwa = 60 + 1340 * Math.pow(1 - b, 1.6);
+    tik = setTimeout(tykaj, przerwa);
+  }
+
+  /* ---------- stan ---------- */
+  function odswiez() {
+    czest = Math.min(F_MAX, Math.max(F_MIN, grubo + drobno));
+    var b = wlaczony ? bliskosc() : 0;
+    igla.style.transform = 'rotate(' + (-58 + b * 116 + (wlaczony ? (Math.random() - 0.5) * 3 : 0)) + 'deg)';
+    var teraz = wlaczony && Math.abs(czest - cel) <= TOLERANCJA;
+    if (teraz !== zlapany) {
+      zlapany = teraz;
+      maszyna.classList.toggle('zlapany', zlapany);
+      kod.hidden = !zlapany;
+      if (zlapany) { kodTekst.textContent = atob('amViYWNqb25hc3ph'); tonStart(); clearTimeout(tik); }
+      else { tonStop(); tykaj(); }
+    }
+  }
+
+  przelacznik.addEventListener('click', function () {
+    wlaczony = !wlaczony;
+    maszyna.classList.toggle('wylaczony', !wlaczony);
+    maszyna.classList.toggle('wlaczony', wlaczony);
+    przelacznik.setAttribute('aria-pressed', wlaczony);
+    if (wlaczony) { audio(); zlapany = false; odswiez(); tykaj(); }
+    else { clearTimeout(tik); tonStop(); zlapany = false; maszyna.classList.remove('zlapany'); kod.hidden = true; odswiez(); }
+  });
+
+  /* ---------- pokrętła ---------- */
+  function pokretlo(el, onObrot) {
+    var kat = 0, ostatni = null;
+    function obroc(d) { kat += d; el.style.transform = 'rotate(' + kat + 'deg)'; onObrot(d); odswiez(); }
+    function katMyszy(e) {
+      var r = el.getBoundingClientRect();
+      return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+    }
+    el.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      el.setPointerCapture(e.pointerId);
+      ostatni = katMyszy(e);
+      el.classList.add('kreci');
+      audio();
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (ostatni === null) return;
+      var teraz = katMyszy(e), d = teraz - ostatni;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      ostatni = teraz;
+      obroc(d);
+    });
+    function pusc() { ostatni = null; el.classList.remove('kreci'); }
+    el.addEventListener('pointerup', pusc);
+    el.addEventListener('pointercancel', pusc);
+    el.addEventListener('wheel', function (e) { e.preventDefault(); obroc(e.deltaY < 0 ? 6 : -6); }, { passive: false });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); obroc(6); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); obroc(-6); }
+    });
+  }
+  /* zgrubne: pełny obrót = 100 MHz; dokładne: pełny obrót = 2 MHz */
+  pokretlo(document.getElementById('galka-grubo'), function (d) {
+    grubo = Math.min(F_MAX, Math.max(F_MIN, grubo + d / 360 * 100));
+  });
+  pokretlo(document.getElementById('galka-drobno'), function (d) {
+    drobno = Math.min(10, Math.max(-10, drobno + d / 360 * 2));
+  });
+
+  /* ---------- fala na ekranie ---------- */
+  var W = plotno.width, H = plotno.height, faza = 0;
+  function klatka() {
+    c.fillStyle = 'rgba(1, 10, 5, 0.4)';
+    c.fillRect(0, 0, W, H);
+    if (wlaczony) {
+      var b = bliskosc();
+      c.strokeStyle = zlapany ? '#b6ffd0' : '#6dffa4';
+      c.lineWidth = 2;
+      c.shadowColor = '#3dff86';
+      c.shadowBlur = 8;
+      c.beginPath();
+      for (var x = 0; x <= W; x += 3) {
+        var szum = (Math.random() - 0.5) * H * 0.6 * (1 - b) * (zlapany ? 0 : 1);
+        var y = H / 2 + Math.sin(x / W * Math.PI * 2 * (2 + b * 4) + faza) * H * 0.3 * b + szum;
+        if (x) c.lineTo(x, y); else c.moveTo(x, y);
+      }
+      c.stroke();
+      c.shadowBlur = 0;
+      faza += 0.12;
+    }
+    requestAnimationFrame(klatka);
+  }
+  requestAnimationFrame(klatka);
+  odswiez();
+})();
+</script>
+
+</body>
+</html>
