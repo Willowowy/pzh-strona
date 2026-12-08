@@ -254,22 +254,6 @@
   <div class="domofon-oslona pokretlo-maska" id="pokretlo-maska"></div>
 </div>
 
-<div class="ciemnosc" id="ciemnosc" hidden>
-  <div class="ciemnosc-pytanie" id="ciemnosc-pytanie">
-    <div class="ciemnosc-duzy"><span id="ciemnosc-t1"></span></div>
-    <div class="ciemnosc-maly"><span id="ciemnosc-t2"></span></div>
-    <div class="ciemnosc-opcje" id="ciemnosc-opcje" hidden>
-      <button type="button">tak</button>
-      <button type="button">tak</button>
-    </div>
-  </div>
-  <div class="ciemnosc-kod" id="ciemnosc-kod" hidden>
-    <div class="ciemnosc-duzy">WPISZ KOD</div>
-    <div class="ciemnosc-pola" id="ciemnosc-pola"><span></span><span></span><span></span><span></span></div>
-    <input type="text" id="ciemnosc-wpis" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Kod">
-  </div>
-</div>
-
 <div class="kartka-pelna" id="kartka-pelna" hidden>
   <div class="kartka-duza">
     <span class="pinezka"></span>
@@ -937,85 +921,6 @@ function filtruj() {
   };
   window.addEventListener('resize', function () { slady.forEach(function (s) { s.rysuj(); }); });
 })();
-(function () {
-  var nakladka = document.getElementById('ciemnosc');
-  if (!nakladka) return;
-  var pytanie = document.getElementById('ciemnosc-pytanie');
-  var t1 = document.getElementById('ciemnosc-t1');
-  var t2 = document.getElementById('ciemnosc-t2');
-  var opcje = document.getElementById('ciemnosc-opcje');
-  var kod = document.getElementById('ciemnosc-kod');
-  var pola = document.getElementById('ciemnosc-pola').children;
-  var wpis = document.getElementById('ciemnosc-wpis');
-  var trwa = false;
-
-  function pisz(el, tekst, tempo, potem) {
-    var i = 0;
-    el.textContent = '';
-    el.classList.add('pisze');
-    (function znak() {
-      el.textContent = tekst.slice(0, ++i);
-      if (i < tekst.length) setTimeout(znak, tempo);
-      else { el.classList.remove('pisze'); if (potem) potem(); }
-    })();
-  }
-
-  function rysujPola() {
-    for (var i = 0; i < pola.length; i++) pola[i].textContent = wpis.value[i] || '';
-  }
-
-  window.pzhCiemnosc = function () {
-    if (trwa) return;
-    trwa = true;
-    if (document.activeElement) document.activeElement.blur();
-    pytanie.hidden = false;
-    opcje.hidden = true;
-    kod.hidden = true;
-    t1.textContent = t2.textContent = '';
-    nakladka.hidden = false;
-    document.documentElement.classList.add('ciemnosc-trwa');
-    setTimeout(function () {
-      pisz(t1, 'Kajetanie....', 230, function () {
-        setTimeout(function () {
-          pisz(t2, 'czy jesteś gotowy?', 90, function () {
-            setTimeout(function () { opcje.hidden = false; }, 500);
-          });
-        }, 900);
-      });
-    }, 1400);
-  };
-
-  opcje.addEventListener('click', function (e) {
-    if (!e.target.closest('button')) return;
-    pytanie.hidden = true;
-    wpis.value = '';
-    rysujPola();
-    kod.hidden = false;
-    wpis.focus();
-  });
-
-  kod.addEventListener('click', function () { wpis.focus(); });
-  wpis.addEventListener('input', function () {
-    wpis.value = wpis.value.replace(/\D/g, '').slice(0, 4);
-    rysujPola();
-    if (wpis.value.length < 4) return;
-    if (_z(wpis.value) === '99tk5n') {
-      location.href = atob('c2VrcmV0Lmh0bWw=');
-      return;
-    }
-    kod.classList.remove('zle');
-    void kod.offsetWidth;
-    kod.classList.add('zle');
-    setTimeout(function () { wpis.value = ''; rysujPola(); }, 600);
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (!trwa || e.key !== 'Escape') return;
-    nakladka.hidden = true;
-    document.documentElement.classList.remove('ciemnosc-trwa');
-    trwa = false;
-  });
-})();
 function pzhOslona(kontener, oslona, poOderwaniu, reczne) {
   var tlo = new Image();
   var tloUrl = (getComputedStyle(document.body).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/) || [])[1];
@@ -1074,8 +979,7 @@ function pzhOslona(kontener, oslona, poOderwaniu, reczne) {
     'mvcyex': function () { if (window.__pzhL) window.__pzhL.krok2(); },
     '17hhkyl': function () { if (window.pzhSzacunek) window.pzhSzacunek(); },
     'liqpx4': function () { if (window.pzhGula) window.pzhGula(); },
-    't9o6b1': function () { if (window.pzhKlawiatura) window.pzhKlawiatura(); },
-    '1rpd40m': function () { if (window.pzhCiemnosc) window.pzhCiemnosc(); }
+    't9o6b1': function () { if (window.pzhKlawiatura) window.pzhKlawiatura(); }
   };
   var NISKO = ['1ij3rd4', '1hz4jz6', '1ct8386', 'nq5kd9'];
   var MAKS = 10;
