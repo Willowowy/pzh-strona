@@ -1,0 +1,319 @@
+# TEKST DO GRY
+# Wpisz swój tekst po numerze i dwukropku, na przykład:  1: moja pierwsza linijka
+# Linijki zaczynające się od # to podpowiedzi, gra je pomija. Puste numery też.
+# Podpowiedź mówi, kiedy linijka się zaczyna i ile sylab w niej zmieści się najwygodniej.
+# Możesz też usunąć numery i wkleić zwykły tekst pod nazwą piosenki: linijka po linijce.
+# Zapisz plik pod nazwą tekst-do-gry.txt i wgraj go na serwer obok index.html. Gra wczyta go sama.
+
+[Materacci]
+
+# 0:03, sylab: 6
+1: 
+
+# 0:08, sylab: 6
+2: 
+
+# 0:12, sylab: 6
+3: 
+
+# 0:17, sylab: 6
+4: 
+
+# 0:22, sylab: 6
+5: 
+
+# 0:26, sylab: 6
+6: 
+
+# 0:31, sylab: 6
+7: 
+
+# 0:36, sylab: 6
+8: 
+
+# 0:41, sylab: 9
+9: 
+
+# 0:43, sylab: 9
+10: 
+
+# 0:46, sylab: 9
+11: 
+
+# 0:48, sylab: 14
+12: 
+
+# 0:50, sylab: 8
+13: 
+
+# 0:53, sylab: 8
+14: 
+
+# 0:54, sylab: 3
+15: 
+
+# 0:55, sylab: 9
+16: 
+
+# 0:57, sylab: 14
+17: 
+
+# 1:01, sylab: 6
+18: 
+
+# 1:06, sylab: 6
+19: 
+
+# 1:11, sylab: 6
+20: 
+
+# 1:15, sylab: 6
+21: 
+
+# 1:20, sylab: 6
+22: 
+
+# 1:25, sylab: 6
+23: 
+
+# 1:29, sylab: 6
+24: 
+
+# 1:34, sylab: 6
+25: 
+
+# 1:39, sylab: 9
+26: 
+
+# 1:42, sylab: 8
+27: 
+
+# 1:43, sylab: 5
+28: 
+
+# 1:44, sylab: 9
+29: 
+
+# 1:46, sylab: 14
+30: 
+
+# 1:49, sylab: 9
+31: 
+
+# 1:51, sylab: 8
+32: 
+
+# 1:53, sylab: 9
+33: 
+
+# 1:56, sylab: 11
+34: 
+
+# 1:58, sylab: 8
+35: 
+
+# 2:00, sylab: 8
+36: 
+
+# 2:02, sylab: 8
+37: 
+
+# 2:07, sylab: 8
+38: 
+
+# 2:09, sylab: 9
+39: 
+
+# 2:12, sylab: 8
+40: 
+
+# 2:16, sylab: 4
+41: 
+
+# 2:37, sylab: 6
+42: 
+
+# 2:41, sylab: 6
+43: 
+
+# 2:46, sylab: 6
+44: 
+
+# 2:51, sylab: 6
+45: 
+
+# 2:55, sylab: 6
+46: 
+
+# 3:00, sylab: 6
+47: 
+
+# 3:05, sylab: 6
+48: 
+
+# 3:09, sylab: 6
+49: 
+
+# 3:16, sylab: 9
+50: 
+
+# 3:23, sylab: 1
+51: 
+
+# 3:23, sylab: 1
+52: 
+
+# 3:24, sylab: 1
+53: 
+
+[Rezerwiści]
+
+# 0:21, sylab: 10
+1: 
+
+# 0:24, sylab: 8
+2: 
+
+# 0:28, sylab: 10
+3: 
+
+# 0:31, sylab: 8
+4: 
+
+# 0:34, sylab: 10
+5: 
+
+# 0:38, sylab: 10
+6: 
+
+# 0:41, sylab: 10
+7: 
+
+# 0:45, sylab: 10
+8: 
+
+# 0:49, sylab: 11
+9: 
+
+# 0:52, sylab: 11
+10: 
+
+# 0:55, sylab: 10
+11: 
+
+# 0:58, sylab: 8
+12: 
+
+# 1:02, sylab: 11
+13: 
+
+# 1:05, sylab: 11
+14: 
+
+# 1:09, sylab: 10
+15: 
+
+# 1:12, sylab: 8
+16: 
+
+# 1:28, sylab: 10
+17: 
+
+# 1:32, sylab: 9
+18: 
+
+# 1:35, sylab: 11
+19: 
+
+# 1:39, sylab: 9
+20: 
+
+# 1:42, sylab: 10
+21: 
+
+# 1:45, sylab: 9
+22: 
+
+# 1:49, sylab: 10
+23: 
+
+# 1:52, sylab: 11
+24: 
+
+# 1:56, sylab: 11
+25: 
+
+# 2:00, sylab: 11
+26: 
+
+# 2:03, sylab: 10
+27: 
+
+# 2:06, sylab: 8
+28: 
+
+# 2:10, sylab: 11
+29: 
+
+# 2:13, sylab: 11
+30: 
+
+# 2:16, sylab: 10
+31: 
+
+# 2:19, sylab: 8
+32: 
+
+# 2:37, sylab: 11
+33: 
+
+# 2:40, sylab: 11
+34: 
+
+# 2:43, sylab: 10
+35: 
+
+# 2:46, sylab: 8
+36: 
+
+# 2:50, sylab: 11
+37: 
+
+# 2:54, sylab: 11
+38: 
+
+# 2:57, sylab: 10
+39: 
+
+# 3:00, sylab: 8
+40: 
+
+# 3:04, sylab: 11
+41: 
+
+# 3:07, sylab: 11
+42: 
+
+# 3:10, sylab: 10
+43: 
+
+# 3:13, sylab: 8
+44: 
+
+# 3:17, sylab: 11
+45: 
+
+# 3:21, sylab: 11
+46: 
+
+# 3:24, sylab: 12
+47: 
+
+# 3:28, sylab: 1
+48: 
+
+# 3:29, sylab: 1
+49: 
+
+# 3:29, sylab: 1
+50: 

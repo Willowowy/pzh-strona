@@ -1200,3 +1200,13 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
   .ciap-baner { display: none; }
   .ciap-box { display: block; }
 }
+
+.mh { background: #0b5a2b; border-radius: 6px; overflow: hidden; }
+.mh-gra { display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 420px; border: 0; background: #10b4cb; }
+.mh-gra:fullscreen { aspect-ratio: auto; }
+.mh .cn-pasek { background: linear-gradient(to bottom, #17964a, #0b5a2b); }
+.mh .cn-muzyka { color: #3a2a00; background: linear-gradient(to bottom, #ffe066 0%, #ffc61a 50%, #f0a800 51%, #ffcc33 100%); border-color: #c98f00; }
+.mh .cn-muzyka:hover { background: #fff2b3; }
+.mh-stopka { justify-content: flex-start; font-family: Tahoma, Verdana, sans-serif; font-size: 10px; color: #d4f0de; }
+
+@media (max-width: 600px) { .mh-gra { aspect-ratio: 3 / 4; } }
