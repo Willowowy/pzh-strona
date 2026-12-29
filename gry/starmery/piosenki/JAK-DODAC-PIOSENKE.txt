@@ -18,6 +18,8 @@ JAK DODAĆ NOWĄ PIOSENKĘ DO GUITAR STAR-MERY
      dlugosc  – długość piosenki w sekundach
      wstep    – ile sekund czekać przed muzyką (0.25 wystarczy; więcej,
                 jeśli pierwsze nuty są w pierwszej sekundzie piosenki)
+     okladka  – obrazek do menu, np. 'okladka.png' wrzucony do folderu piosenki
+                (najlepiej kwadratowy; bez niego w menu będzie gwiazdka)
      melodia  – 'melodia.mp3'
      podklad  – 'podklad.mp3' (albo usuń tę linijkę)
      nuty     – nuty na poziomy easy, medium, hard, expert.

@@ -6,6 +6,7 @@ PIOSENKA({
   tempo: 0.582524,                 // sekundy na jedno uderzenie (60 / BPM)
   dlugosc: 207,                  // długość piosenki w sekundach
   wstep: 0.25,                 // ile sekund czekać, zanim ruszy muzyka
+  okladka: 'okladka.png',        // obrazek w menu (kwadratowy); bez niego gra pokaże gwiazdkę
   melodia: ['melodia-1.js', 'melodia-2.js'],   // ścichnie po pudle; może być też 'melodia.mp3'
   podklad: ['podklad-1.js', 'podklad-2.js'],   // gra zawsze; może być 'podklad.mp3' albo wcale
   // nuty: [czas w s, tor 0-4, długość przytrzymania w s] na każdy poziom

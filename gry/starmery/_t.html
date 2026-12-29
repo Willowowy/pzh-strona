@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Guitar Star-mery</title>
+<meta name="claude:search" content="Guitar Star-mery: gra rytmiczna w stylu Guitar Hero z czterema piosenkami: Materacci, Rezerwiści, Lodołamacz i Arab Money. Kolorowe nuty jadą po torze, a gracz trafia je klawiszami D F J K L lub dotykiem. Cztery poziomy trudności, turbo, mnożnik, gwiazdki i najlepsze wyniki. Rhythm game, note highway, keyboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--navy:#0b2a5b;--sun:#ffe066;--ziel:#0b5a2b;--ramka:#8fcca3;--mieta:#e8f8ee;--pool:#0b5a2b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--pool);color:#222;font:12px/1.45 Verdana,Tahoma,Arial,sans-serif}
+h1,h2,.big{font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:bold;line-height:1.1;margin:0}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px dotted #ffcc00;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#menu{display:none!important}</style></head><body>
+<canvas id="cv" aria-label="Plansza gry"></canvas>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 2px 0 #062f17,0 0 6px #062f17aa}
+#hud .l,#hud .r{position:absolute;top:14px}
+#hud .l{left:14px}#hud .r{right:14px;text-align:right}
+#score{font-size:clamp(22px,4.4vw,38px);font-variant-numeric:tabular-nums}
+#streak{margin-top:2px;font:bold 13px "Trebuchet MS",Verdana,sans-serif;text-transform:uppercase;letter-spacing:1px}
+#streak b{font-size:clamp(18px,3vw,26px);color:var(--sun);letter-spacing:0}
+#nextBar{width:130px;height:6px;margin-top:3px;border-radius:3px;background:#062f1766;overflow:hidden}
+#nextBar i{display:block;height:100%;background:linear-gradient(to bottom,#ffe066 0%,#ffc61a 50%,#f0a800 51%,#ffcc33 100%);transition:width .15s}
+#next{margin-top:2px;font:bold 10px "Trebuchet MS",Verdana,sans-serif;text-transform:uppercase;letter-spacing:1px;opacity:.9}
+#mult{font-size:clamp(20px,4vw,34px);color:var(--sun);transform-origin:100% 50%}
+body.turbo #mult{color:#fff6c2;text-shadow:0 0 8px #ffd21f,0 2px 0 #062f17;transform:scale(1.12)}
+body.turbo #prog i{background:linear-gradient(to bottom,#fff6c2,#ffd21f)}
+#prog{position:absolute;left:0;top:0;height:6px;width:100%;background:#062f1766}
+#prog i{display:block;height:100%;width:100%;background:linear-gradient(to bottom,#ffe066 0%,#ffc61a 50%,#f0a800 51%,#ffcc33 100%);transform-origin:0 0;transform:scaleX(0)}
+#pauseB{pointer-events:auto;margin-top:6px;min-height:30px;padding:0 12px;border:1px solid #0a4a24;border-radius:4px;background:linear-gradient(to bottom,#3cc06f 0%,#17964a 50%,#0f8040 51%,#129048 100%);color:#fff;font:bold 11px "Trebuchet MS",Verdana,sans-serif;text-transform:uppercase;letter-spacing:1px;text-shadow:0 -1px 0 rgba(0,0,0,.4);cursor:pointer}
+#pauseB:hover{background:linear-gradient(to bottom,#ffe066 0%,#ffc61a 50%,#f0a800 51%,#ffcc33 100%);color:#3a2a00;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#kar{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:min(62vw,760px);padding:5px 16px 6px;border:1px solid #3fbf6f;border-radius:6px;background:#062f17cc;text-shadow:none;text-align:center;font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:bold;line-height:1.2}
+#kar div{min-height:1.2em}#k1{font-size:clamp(16px,2.6vw,26px)}#k2{font-size:clamp(12px,1.8vw,17px);opacity:.85;margin-top:3px}
+#kar .on{color:var(--sun)}
+@media(max-width:700px){#kar{top:90px;max-width:calc(100vw - 24px);padding:4px 12px 5px}#hud #judge{text-align:left;padding-left:16px}}
+#judge{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:clamp(20px,3.6vw,30px);text-transform:uppercase;opacity:0}
+#judge.hop{animation:pop .5s ease-out}
+@keyframes pop{0%{opacity:1;transform:scale(.7)}25%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:translateY(-24px)}}
+#turboB{pointer-events:auto;position:absolute;right:14px;bottom:14px;min-height:40px;padding:0 16px;border:1px solid #c98f00;border-radius:4px;background:linear-gradient(to bottom,#ffe066 0%,#ffc61a 50%,#f0a800 51%,#ffcc33 100%);color:#3a2a00;font:bold 12px "Trebuchet MS",Verdana,sans-serif;text-transform:uppercase;letter-spacing:1px;text-shadow:0 1px 0 rgba(255,255,255,.6);cursor:pointer}
+</style>
+<div id="hud" hidden>
+ <div id="prog"><i></i></div>
+ <div class="l"><div id="score" class="big">0</div><div id="streak"></div><div id="nextBar"><i></i></div><div id="next"></div></div>
+ <div class="r"><div id="mult" class="big">x1</div><button id="pauseB">Pauza</button></div>
+ <div id="kar" hidden><div id="k1"></div><div id="k2"></div></div>
+ <div id="judge" class="big" aria-hidden="true"></div>
+ <button id="turboB" hidden>Turbo (spacja)</button>
+</div>
+
+<style>
+.panel{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);overflow:auto;padding:12px}
+.panel[hidden]{display:none}
+.card{margin:auto;width:min(500px,100%);background:#fff;border:1px solid #0a4a24;border-radius:6px;padding:0 14px 14px;box-shadow:0 0 25px rgba(0,0,0,.5);overflow:hidden}
+.card h1,.card h2{margin:0 -14px 10px;padding:6px 12px;font-size:14px;color:#fff;text-transform:uppercase;letter-spacing:1px;background:linear-gradient(to bottom,#3cc06f 0%,#17964a 50%,#0f8040 51%,#129048 100%);text-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.card h1::before,.card h2::before{content:"» ";color:var(--sun)}
+.card p{margin:6px 0 0}
+fieldset{border:0;padding:0;margin:12px 0 0}legend{padding:0;margin-bottom:5px;font:bold 11px "Trebuchet MS",Verdana,sans-serif;color:var(--ziel);text-transform:uppercase;letter-spacing:1px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.seg label{position:relative;display:grid;place-items:center;text-align:center;min-height:38px;border:1px solid var(--ramka);border-radius:4px;background:var(--mieta);color:var(--ziel);font-weight:bold;cursor:pointer;line-height:1.15}
+.seg label:hover{background:#d4f0de}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(:checked){background:linear-gradient(to bottom,#ffe066 0%,#ffc61a 50%,#f0a800 51%,#ffcc33 100%);border-color:#c98f00;color:#3a2a00}
+.seg label:has(:checked) small{color:#5a4300}
+.seg label:has(:focus-visible){outline:2px dotted var(--ziel);outline-offset:2px}
+.keys{display:flex;gap:6px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.keys b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:bold 14px "Trebuchet MS",Verdana,sans-serif;color:#222;border:2px solid #0a4a24}
+.keys b:nth-child(3){margin-left:10px}
+.go{width:100%;min-height:42px;margin-top:12px;border:1px solid #0a4a24;border-radius:4px;background:linear-gradient(to bottom,#3cc06f 0%,#17964a 50%,#0f8040 51%,#129048 100%);color:#fff;font:bold 15px "Trebuchet MS",Verdana,sans-serif;text-transform:uppercase;letter-spacing:1px;text-shadow:0 -1px 0 rgba(0,0,0,.4);cursor:pointer}
+.go:not([disabled]):hover{background:linear-gradient(to bottom,#ffe066 0%,#ffc61a 50%,#f0a800 51%,#ffcc33 100%);border-color:#c98f00;color:#3a2a00;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.go:active{transform:translateY(1px)}
+.go[disabled]{background:#9bb3a3;border-color:#7a9584;cursor:wait}
+.alt{width:100%;min-height:34px;margin-top:8px;border:1px solid var(--ramka);border-radius:4px;background:var(--mieta);color:var(--ziel);font-weight:bold;cursor:pointer}
+.alt:hover{background:#d4f0de}
+details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointer;min-height:24px}
+.binds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.8fr);gap:4px}
+.binds button{min-height:34px;padding:0 4px;border:2px solid #0a4a24;border-radius:4px;font:bold 13px "Trebuchet MS",Verdana,sans-serif;color:#222;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.binds .bt{background:linear-gradient(to bottom,#ffe066 0%,#ffc61a 50%,#f0a800 51%,#ffcc33 100%);color:#3a2a00}
+.binds .czeka{background:#fff!important;outline:2px dotted var(--ziel);outline-offset:1px}
+#bindTip{min-height:1.3em;margin:4px 0 0;font-size:11px;color:#a00}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2px 12px;align-items:center}
+.set input[type=range]{width:100%;height:28px;accent-color:#138a43}
+.chk[hidden]{display:none}.chk{display:flex;gap:8px;align-items:center;min-height:30px;cursor:pointer}.chk input{width:16px;height:16px;accent-color:#138a43}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.nums div{line-height:1.2;padding:6px;border:1px solid var(--ramka);border-radius:4px;background:var(--mieta)}.nums b{display:block;font:bold clamp(17px,4vw,22px) "Trebuchet MS",Verdana,sans-serif;color:var(--ziel)}
+.card.wide{width:min(620px,100%)}
+#menu{isolation:isolate}
+#menu::before{content:"";position:fixed;inset:-40px;z-index:-2;background:var(--okl,none) center/cover;filter:blur(22px) saturate(1.3) brightness(.7);transition:opacity .3s}
+#menu::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0b5a2b55 0%,#062f17dd 100%)}
+.karu{position:relative;display:flex;align-items:center;gap:6px;margin-top:2px}
+.scena{--c:clamp(104px,27vw,180px);position:relative;flex:1;height:calc(var(--c) + 20px);perspective:900px;touch-action:pan-y;user-select:none}
+.scena .tile{position:absolute;left:50%;top:10px;width:var(--c);height:var(--c);margin-left:calc(var(--c) / -2);padding:0;border:3px solid #fff;border-radius:6px;overflow:hidden;background:#0b5a2b;box-shadow:0 6px 16px rgba(0,0,0,.35);cursor:pointer;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s,border-color .2s}
+.scena .tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;pointer-events:none}
+.scena .tile.on{border-color:#ffd21f;box-shadow:0 0 0 2px #c98f00,0 10px 24px rgba(0,0,0,.45);cursor:default}
+.scena .tile:focus-visible{outline:2px dotted var(--ziel);outline-offset:3px}
+.tile .rek{position:absolute;left:5px;bottom:5px;padding:1px 5px;border-radius:3px;background:#062f17cc;color:#ffd21f;font:bold 10px/1.4 Verdana,sans-serif;font-style:normal;letter-spacing:1px}
+.tile .rek:empty{display:none}
+.strz{flex:0 0 auto;position:relative;z-index:20;width:40px;height:40px;padding:0;border:1px solid #0a4a24;border-radius:50%;background:linear-gradient(to bottom,#3cc06f 0%,#17964a 50%,#0f8040 51%,#129048 100%);color:#fff;font:bold 24px/1 "Trebuchet MS",Verdana,sans-serif;text-shadow:0 -1px 0 rgba(0,0,0,.4);box-shadow:0 2px 4px rgba(0,0,0,.3);cursor:pointer}
+.strz:hover{background:linear-gradient(to bottom,#ffe066 0%,#ffc61a 50%,#f0a800 51%,#ffcc33 100%);border-color:#c98f00;color:#3a2a00;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.strz:active{transform:translateY(1px)}
+.ktyt{margin-top:4px;text-align:center;line-height:1.2}
+.ktyt b{display:block;font:bold 19px "Trebuchet MS",Verdana,sans-serif;color:var(--ziel)}
+.ktyt span{font-size:11px;color:#555}
+.kropki{display:flex;justify-content:center;gap:5px;margin-top:6px}
+.kropki i{width:7px;height:7px;border-radius:4px;background:#bcdcc6;transition:width .3s,background .3s}
+.kropki i.on{width:20px;background:#f0a800}
+.info{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:10px;padding:7px 10px;border:1px solid var(--ramka);border-radius:4px;background:var(--mieta);font-size:11px;color:#333}
+.info b{color:var(--ziel)}.info .gw{color:#f0a800;letter-spacing:1px}
+.endSong{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.endSong img{width:46px;height:46px;border-radius:4px;object-fit:cover;object-position:50% 20%;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.endSong b{display:block;font:bold 14px "Trebuchet MS",Verdana,sans-serif;color:var(--ziel)}.endSong span{font-size:11px;color:#555}
+@media(max-height:560px){.scena{--c:clamp(100px,24vw,132px)}}
+#stars{font-size:32px;letter-spacing:4px;color:#f0a800;line-height:1.1;margin-top:4px}
+</style>
+<main class="panel" id="menu"><div class="card wide">
+ <h1 id="ttl">Guitar Star-mery</h1>
+ <div class="karu">
+  <button type="button" class="strz" id="prev" aria-label="Poprzednia piosenka">‹</button>
+  <div class="scena" id="sg" aria-label="Wybór piosenki"></div>
+  <button type="button" class="strz" id="nxt" aria-label="Następna piosenka">›</button>
+ </div>
+ <div class="ktyt" aria-live="polite"><b id="sgT"></b><span id="sgA"></span></div>
+ <div class="kropki" id="dots" aria-hidden="true"></div>
+ <div class="info" id="best"></div>
+ <fieldset><legend>Poziom</legend><div class="seg" id="lv"></div></fieldset>
+ <button class="go" id="play" disabled>Wczytuję muzykę 0%</button>
+ <div class="keys" id="keys"></div>
+ <p id="how"></p>
+ <details><summary>Ustawienia</summary>
+  <div class="set">
+   <label for="spd">Prędkość nut <span id="spdV"></span></label><input id="spd" type="range" min="1" max="10" step="1">
+   <label for="off">Korekta opóźnienia <span id="offV"></span></label><input id="off" type="range" min="-150" max="300" step="5">
+   <label for="vol">Głośność <span id="volV"></span></label><input id="vol" type="range" min="0" max="100" step="5">
+  </div>
+  <fieldset><legend>Klawisze</legend><div class="binds" id="binds"></div><p id="bindTip" aria-live="polite"></p><button type="button" class="alt" id="bindReset">Przywróć domyślne (D F J K L, spacja)</button></fieldset>
+  <label class="chk" for="kary" id="karL" hidden><input type="checkbox" id="kary">Tekst do śpiewania</label>
+  <label class="chk" for="nof"><input type="checkbox" id="nof">Bez przegranej: gram do końca mimo pudeł</label>
+  <label class="chk" for="auto"><input type="checkbox" id="auto">Pokaz: gra sama, bez zapisu wyniku</label>
+  <p>Trafiasz równo, a gra pokazuje „za późno”? Zwiększ korektę, zwykle pomaga przy słuchawkach Bluetooth.</p>
+ </details>
+</div></main>
+<div class="panel" id="pause" hidden><div class="card"><h2>Pauza</h2>
+ <button class="go" id="res">Graj dalej</button><button class="alt" id="again1">Od początku</button><button class="alt" id="quit1">Menu</button></div></div>
+<div class="panel" id="end" hidden><div class="card"><h2 id="endT"></h2><div class="endSong" id="endSong"></div><div id="stars"></div>
+ <div class="nums" id="nums"></div><p id="tip"></p>
+ <button class="go" id="again2">Jeszcze raz</button><button class="alt" id="quit2">Menu</button></div></div>
+
+<script>window.PIOSENKI=[];function PIOSENKA(p){PIOSENKI.push(p)}</script>
+<!-- lista piosenek: nowa piosenka = nowy folder w piosenki/ i jedna linijka tutaj -->
+<script src="piosenki/materacci/piosenka.js"></script>
+<script src="piosenki/rezerwisci/piosenka.js"></script>
+<script src="piosenki/lodolamacz/piosenka.js"></script>
+<script src="piosenki/arab-money/piosenka.js"></script>
+<script>
+{
+// Piosenki są w folderze piosenki/, każda w swoim piosenka.js (instrukcja: piosenki/JAK-DODAC-PIOSENKE.txt).
+// Teksty wspólne dla wszystkich piosenek:
+const STD={how:'Wciśnij klawisz, gdy nuta dojedzie do linii. Długie nuty przytrzymaj. Traf wszystkie nuty z gwiazdką, żeby naładować turbo.',
+  meter:'Forma',fail:'Koniec gry',win:'Piosenka zaliczona!',far:'Udało się dojść do',load:'Wczytuję…',up:'Turbo +1'};
+const SONGS={};
+for(const p of window.PIOSENKI||[]){
+  const lv=['easy','medium','hard','expert'],ch={};
+  // brakujący poziom bierze nuty z najbliższego, który jest
+  lv.forEach((k,i)=>{ch[k]=p.nuty[k]||p.nuty[[...lv.slice(0,i).reverse(),...lv.slice(i+1)].find(x=>p.nuty[x])]||[]});
+  SONGS[p.id]={...STD,id:p.id,name:p.nazwa,by:p.autor||'',chart:ch,ly:p.tekst||[],cover:p.okladka?`piosenki/${p.id}/${p.okladka}`:'starmery.png',spb:p.tempo,len:p.dlugosc,start:p.wstep??.25,
+    tracks:p.podklad?{lead:p.melodia,back:p.podklad}:{lead:p.melodia}};
+}
+let SG,CHART,SPB,LEN;
+const DEFK={lanes:[['KeyD','D'],['KeyF','F'],['KeyJ','J'],['KeyK','K'],['KeyL','L']],turbo:['Space','Spacja']}; // domyślne klawisze: [kod, napis]
+const COL=['#f4364c','#ffd21f','#35e3ee','#ff8a1f','#ff6fc4'], DARK=['#a5152b','#c99300','#0b94a8','#b95400','#b92f84'];
+const LV={easy:'Łatwy',medium:'Średni',hard:'Trudny',expert:'Ekspert'};
+const WIN={perf:.045,good:.09,ok:.135};
+const $=i=>document.getElementById(i), cv=$('cv'), g=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// --- ustawienia i rekordy ---
+let S={song:'',lv:'medium',spd:5,off:0,vol:80,nof:false,kar:true,best:{},keys:null};
+try{S={...S,...JSON.parse(localStorage.getItem('materacci')||'{}')}}catch(e){}
+if(!LV[S.lv])S.lv='medium';
+// dawne nazwy piosenek i rekordów, sprzed folderu piosenki/
+const OLD={mat:'materacci',rez:'rezerwisci'};if(OLD[S.song])S.song=OLD[S.song];
+for(const k of Object.keys(LV)){
+  if(S.best[k]){S.best['materacci-'+k]??=S.best[k];delete S.best[k]}
+  if(S.best['rez-'+k]){S.best['rezerwisci-'+k]??=S.best['rez-'+k];delete S.best['rez-'+k]}
+}
+if(!SONGS[S.song])S.song=Object.keys(SONGS)[0];
+const bk=()=>S.song+'-'+S.lv;
+const save=()=>{try{localStorage.setItem('materacci',JSON.stringify(S))}catch(e){}};
+// --- klawisze: można je zmienić w Ustawieniach ---
+const okK=k=>k&&Array.isArray(k.lanes)&&k.lanes.length==5&&[...k.lanes,k.turbo].every(x=>Array.isArray(x)&&typeof x[0]=='string'&&typeof x[1]=='string');
+if(!okK(S.keys))S.keys=JSON.parse(JSON.stringify(DEFK));
+const escK=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let KEYS,LET,TKEY,TLAB,bindI=null;
+function applyKeys(){
+  KEYS=S.keys.lanes.map(x=>x[0]);LET=S.keys.lanes.map(x=>x[1]);TKEY=S.keys.turbo[0];TLAB=S.keys.turbo[1];
+  $('keys').innerHTML=LET.map((l,i)=>`<b style="background:${COL[i]}">${escK(l)}</b>`).join('');
+  $('turboB').textContent=`Turbo (${TLAB.toLowerCase()})`;
+  $('binds').innerHTML=LET.map((l,i)=>`<button type="button" data-b="${i}" style="background:${COL[i]}" class="${bindI==i?'czeka':''}" aria-label="Tor ${i+1}: ${escK(l)}">${bindI==i?'…':escK(l)}</button>`).join('')
+    +`<button type="button" data-b="t" class="bt ${bindI=='t'?'czeka':''}">${bindI=='t'?'…':'Turbo: '+escK(TLAB)}</button>`;
+}
+applyKeys();
+$('binds').onclick=e=>{const b=e.target.closest('button');if(!b)return;bindI=b.dataset.b=='t'?'t':+b.dataset.b;applyKeys();$('bindTip').textContent='Naciśnij nowy klawisz (Esc anuluje)'};
+$('bindReset').onclick=()=>{bindI=null;S.keys=JSON.parse(JSON.stringify(DEFK));save();applyKeys();$('bindTip').textContent=''};
+const keyLab=e=>e.key==' '?'Spacja':e.key.length==1?e.key.toUpperCase():({ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓'}[e.key]||e.key);
+function bindKey(e){ // nowy klawisz dla wybranego toru albo turbo; zajęty klawisz zamienia się miejscami
+  e.preventDefault();e.stopPropagation();
+  if(e.code=='Escape'){bindI=null;applyKeys();$('bindTip').textContent='';return}
+  if(e.code=='KeyP'||e.code=='Tab'){$('bindTip').textContent='Tego klawisza nie można użyć (P to pauza).';return}
+  const all=[...S.keys.lanes,S.keys.turbo],cur=bindI=='t'?S.keys.turbo:S.keys.lanes[bindI],was=[...cur],j=all.findIndex(x=>x[0]==e.code);
+  cur[0]=e.code;cur[1]=keyLab(e);if(j>=0&&all[j]!==cur){all[j][0]=was[0];all[j][1]=was[1]}
+  bindI=null;save();applyKeys();$('bindTip').textContent='';
+}
+const IDS=Object.keys(SONGS);
+$('sg').innerHTML=IDS.map(k=>{const v=SONGS[k];return `<button type="button" class="tile" data-k="${k}" aria-label="${escK(v.name)} – ${escK(v.by)}"><img src="${escK(v.cover)}" alt=""><i class="rek" id="rk-${k}"></i></button>`}).join('');
+$('dots').innerHTML=IDS.map(()=>'<i></i>').join('');
+function karu(){ // ustawia okładki w kółko wokół wybranej
+  const n=IDS.length,c=IDS.indexOf(S.song);
+  [...$('sg').children].forEach((t,i)=>{
+    let o=((i-c)%n+n)%n;if(o>n/2)o-=n;const a=Math.abs(o);
+    t.classList.toggle('on',!o);t.tabIndex=o?-1:0;t.setAttribute('aria-current',!o);
+    t.style.transform=a>=2?`translateX(${Math.sign(o)*95}%) scale(.5)`:`translateX(${o*62}%) rotateY(${-o*30}deg) scale(${a?.74:1})`;
+    t.style.opacity=a>=2?0:a?.8:1;t.style.filter=a?'brightness(.65) saturate(.7)':'';t.style.zIndex=10-a;t.style.pointerEvents=a>=2?'none':'';
+  });
+  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i==c));
+  $('sgT').textContent=SG.name;$('sgA').textContent=SG.by;
+}
+function pick(k){if(st=='load'||k==S.song)return;S.song=k;save();useSong();showSet();showKar();buf={};size();fetchAll()}
+const krok=d=>pick(IDS[(IDS.indexOf(S.song)+d+IDS.length)%IDS.length]);
+$('prev').onclick=()=>krok(-1);$('nxt').onclick=()=>krok(1);
+let swip=false;
+$('sg').onclick=e=>{if(swip){swip=false;return}const t=e.target.closest('.tile');if(t)pick(t.dataset.k)};
+{let sx=null;$('sg').onpointerdown=e=>{sx=e.clientX;swip=false};$('sg').onpointerup=e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40){swip=true;krok(e.clientX<sx?1:-1)}sx=null}}
+const czas=t=>Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0');
+const gw=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+$('lv').innerHTML=Object.entries(LV).map(([k,v])=>`<label><input type="radio" name="lv" id="lv-${k}" value="${k}">${v}</label>`).join('');
+const showSet=()=>{
+  $('lv-'+S.lv).checked=true;karu();$('ttl').textContent='Guitar Star-mery';$('how').textContent=SG.how;
+  for(const k of['spd','off','vol'])$(k).value=S[k];
+  $('nof').checked=S.nof;$('kary').checked=S.kar;
+  $('spdV').textContent=S.spd;$('offV').textContent=S.off+' ms';$('volV').textContent=S.vol+'%';
+  const b=S.best[bk()];
+  $('best').innerHTML=`<span>Czas: <b>${czas(LEN)}</b></span><span>Tempo: <b>${Math.round(60/SPB)} BPM</b></span><span>Nut: <b>${CHART[S.lv].length}</b></span>`
+    +(b?`<span>Rekord: <b>${fmt(b.score)} pkt</b>, ${b.acc}%${b.s!=null?` <span class="gw" aria-label="${b.s} z 5 gwiazdek">${gw(b.s)}</span>`:''}</span>`:'<span>Rekordu jeszcze nie ma</span>');
+  for(const k in SONGS){const r=S.best[k+'-'+S.lv];$('rk-'+k).textContent=r?(r.s!=null?'★'.repeat(r.s)||'✓':'✓'):''}
+  $('menu').style.setProperty('--okl',`url("${SG.cover}")`);
+};
+function useSong(){SG=SONGS[S.song];CHART=SG.chart;SPB=SG.spb;LEN=SG.len;document.body.className=S.song}
+useSong();
+const fmt=n=>Math.round(n).toLocaleString('pl-PL');
+showSet();
+$('lv').onchange=e=>{S.lv=e.target.value;save();showSet()};
+for(const k of['spd','off','vol'])$(k).oninput=e=>{S[k]=+e.target.value;save();showSet();if(master)master.gain.value=S.vol/118};
+$('kary').onchange=e=>{S.kar=e.target.checked;save()};
+$('nof').onchange=e=>{S.nof=e.target.checked;save()};
+
+delete S.txt;save();
+
+// --- dźwięk: dwie ścieżki, melodia cichnie po pudle ---
+let ac,master,leadG,buf={},raw={},src=[],t0=0,lat=0;
+let tok=0;
+// Muzyka piosenki leży w jej folderze. Ścieżka to albo zwykły plik ('melodia.mp3', działa na serwerze),
+// albo lista plików .js z MP3 w base64 (działa też po otwarciu gry z dysku).
+const part=(src,key)=>new Promise((ok,no)=>{
+  if(window.AU?.[key])return ok();
+  const e=document.createElement('script');e.src=src;
+  e.onload=()=>{e.remove();window.AU?.[key]?ok():no(src)};e.onerror=()=>{e.remove();no(src)};document.body.append(e);
+});
+async function track(dir,t,tick){
+  if(typeof t=='string'){const q=await fetch(dir+t).catch(()=>null);if(!q||!q.ok)throw dir+t;const b=await q.arrayBuffer();tick();return b}
+  const keys=t.map(x=>dir+x.replace(/\.js$/,''));
+  await Promise.all(t.map((x,i)=>part(dir+x,keys[i]).then(tick)));
+  const b=atob(keys.map(k=>AU[k]).join('')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;
+}
+async function fetchAll(){
+  const my=++tok,dir=`piosenki/${SG.id}/`,tr=Object.entries(SG.tracks),all=tr.reduce((a,[,t])=>a+(typeof t=='string'?1:t.length),0);let got=0;raw={};
+  $('play').disabled=true;$('play').textContent='Wczytuję muzykę 0%';
+  const tick=()=>{got++;if(my==tok)$('play').textContent=`Wczytuję muzykę ${Math.round(got/all*100)}%`};
+  let r;try{r=await Promise.all(tr.map(([,t])=>track(dir,t,tick)))}
+  catch(f){if(my==tok){$('play').disabled=false;$('play').textContent=`Brak pliku ${f}, spróbuj ponownie`}return}
+  if(my!=tok)return;
+  tr.forEach(([n],i)=>raw[n]=r[i]);$('play').disabled=false;$('play').textContent='Graj';
+}
+fetchAll();
+async function prep(){
+  ac??=new (window.AudioContext||webkitAudioContext)({latencyHint:'interactive'});
+  if(!master){master=ac.createGain();master.connect(ac.destination)}
+  master.gain.value=S.vol/118;
+  await ac.resume();
+  for(const n of Object.keys(SG.tracks))if(!buf[n]){buf[n]=await ac.decodeAudioData(raw[n]);raw[n]=null}
+}
+function stopSrc(){for(const s of src){s.onended=null;try{s.stop()}catch(e){}}src=[]}
+function startSrc(){
+  stopSrc();leadG=ac.createGain();leadG.connect(master);
+  t0=ac.currentTime+SG.start; // wstęp z piosenka.js, gdy nuty zaczynają się od razu
+  for(const n of Object.keys(SG.tracks)){const s=ac.createBufferSource();s.buffer=buf[n];s.connect(n=='lead'?leadG:master);s.start(t0);src.push(s)}
+  lat=ac.outputLatency||ac.baseLatency||0;
+}
+const duck=on=>leadG&&leadG.gain.setTargetAtTime(on?1:SG.tracks.back?.06:.35,ac.currentTime,.012); // bez podkładu cichnie mniej
+function clunk(){ // dźwięk pudła
+  const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;
+  const f=ac.createBiquadFilter(),v=ac.createGain();f.type='bandpass';f.frequency.value=900+Math.random()*500;v.gain.value=.35;
+  n.buffer=b;n.connect(f).connect(v).connect(master);n.start();
+}
+// zegar słyszalnego dźwięku
+function now(){
+  const l=ac.outputLatency||ac.baseLatency||0;lat+=(l-lat)*.02;
+  return ac.currentTime-t0-lat-S.off/1000;
+}
+
+// --- stan gry ---
+let turboAt=-99,TON=false,st='menu',N=[],head=0,score=0,streak=0,maxS=0,cnt,press=.6,turbo=0,turboEnd=-99,held=[0,0,0,0,0],flash=[0,0,0,0,0],holdN=[null,null,null,null,null],bub=[],T=-9,auto=false,phr=[];
+function build(){
+  N=CHART[S.lv].map(([t,l,d])=>({t,l,d,s:0,ph:-1}));
+  // co 9 taktów fraza z gwiazdkami, 2 takty długości
+  phr=[];const bar=SPB*4;
+  for(let b=6;b*bar<LEN-20;b+=9){const id=phr.length,ns=N.filter(n=>n.t>=b*bar-.05&&n.t<(b+2)*bar-.05);if(ns.length>2){ns.forEach(n=>n.ph=id);phr.push({n:ns.length,hit:0,bad:false})}}
+}
+async function start(){
+  if(st=='load')return;
+  if(!raw.lead&&!buf.lead){fetchAll();return}
+  stopSrc();st='load';$('play').textContent=SG.load;
+  try{await prep()}catch(e){st='menu';$('play').textContent='Nie udało się włączyć dźwięku, spróbuj ponownie';return}
+  $('play').textContent='Graj';
+  build();head=0;score=streak=maxS=0;cnt={perf:0,good:0,ok:0,miss:0};press=.6;turbo=0;turboEnd=-99;bub=[];
+  held.fill(0);flash.fill(-9);holdN.fill(null);auto=$('auto').checked;
+  for(const p of['menu','pause','end'])$(p).hidden=true;
+  setLy();kl=-2;$('kar').hidden=true;$('hud').hidden=false;document.activeElement?.blur();hud();startSrc();st='play';
+}
+function hud(){
+  $('score').textContent=fmt(score);$('streak').innerHTML=`Seria: <b>${streak}</b> ${nut(streak)}`;
+  const bs=base();$('next').textContent=bs<4?`x${bs+1} za ${bs*10-streak} ${nut(bs*10-streak)}`:'Maks. mnożnik x4';
+  $('nextBar').firstChild.style.width=(bs<4?(streak-(bs-1)*10)*10:100)+'%';
+  const m=mult();$('mult').textContent='x'+m;document.body.classList.toggle('turbo',st=='play'&&T<turboEnd);
+  $('turboB').hidden=!(turbo>=.5&&T>turboEnd&&st=='play');
+}
+const nut=n=>n==1?'nuta':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'nuty':'nut';
+const broke=()=>streak>=10&&say(`Seria ${streak} przerwana`,'#ff9aa8');
+const base=()=>streak>=30?4:streak>=20?3:streak>=10?2:1, mult=()=>base()*(T<turboEnd?2:1);
+function say(t,c){const j=$('judge');j.textContent=t;j.style.color=c;j.classList.remove('hop');void j.offsetWidth;j.classList.add('hop')}
+function hit(n,dt){
+  const a=Math.abs(dt),k=a<=WIN.perf?'perf':a<=WIN.good?'good':'ok';
+  n.s=1;cnt[k]++;streak++;maxS=Math.max(maxS,streak);
+  score+=(k=='perf'?100:k=='good'?70:40)*mult();press=Math.min(1,press+.022);duck(true);flash[n.l]=T;splash(n.l,k=='perf'?9:5);
+  if(n.d){holdN[n.l]=n;n.from=T}
+  if(n.ph>=0){const p=phr[n.ph];if(++p.hit==p.n&&!p.bad){turbo=Math.min(1,turbo+.34);say(turbo>=.5?'Turbo gotowe!':SG.up,'#ffd21f');hud();return}}
+  if(streak==10||streak==20||streak==30||streak>30&&streak%25==0){say(`Seria ${streak}!`+(streak<=30?` x${base()}`:''),'#ffe066');hud();return}
+  say(k=='perf'?'Idealnie':k=='good'?'Dobrze':dt<0?'Za wcześnie':'Za późno',k=='perf'?'#ffd21f':'#fff');hud();
+}
+function miss(n){
+  n.s=2;cnt.miss++;duck(false);press-=.035;if(n.ph>=0)phr[n.ph].bad=true;if(!broke())say('Pudło','#ff9aa8');streak=0;hud();
+  if(press<=0){press=0;if(!S.nof&&!auto)finish(false)}
+}
+function down(l){
+  held[l]=1;if(st!='play'||auto)return;
+  let b=null;
+  for(let i=head;i<N.length&&N[i].t<T+WIN.ok;i++){const n=N[i];if(n.l==l&&!n.s&&Math.abs(n.t-T)<=WIN.ok){b=n;break}}
+  if(b)hit(b,T-b.t);
+  else if(!holdN[l]){const near=N.some(n=>Math.abs(n.t-T)<2);clunk();flash[l]=T-.12;if(near){broke();streak=0;press=Math.max(.02,press-.015);hud()}}
+}
+function up(l){held[l]=0;const n=holdN[l];if(n&&!auto){if(T<n.t+n.d-.15){n.s=3;duck(false)}holdN[l]=null}}
+function fireTurbo(){if(st=='play'&&turbo>=.5&&T>turboEnd){turboEnd=T+turbo*SPB*32;turboAt=T;turbo=0;say('Turbo!','#ffd21f');hud()}}
+function pause(){if(st!='play'&&st!='count')return;st='pause';ac.suspend();$('pause').hidden=false;$('res').focus()}
+async function resume(){ // odliczanie, żeby zdążyć ułożyć palce
+  if(st!='pause')return;st='count';$('pause').hidden=true;document.activeElement?.blur();
+  for(const c of['3','2','1']){say(c,'#ffd21f');await new Promise(r=>setTimeout(r,550));if(st!='count')return}
+  await ac.resume();st='play';
+}
+function menu(){stopSrc();ac?.resume();st='menu';for(const p of['pause','end','hud'])$(p).hidden=true;$('menu').hidden=false;showSet();$('play').focus()}
+function finish(ok){
+  st='end';stopSrc();$('hud').hidden=true;$('end').hidden=false;
+  const h=cnt.perf+cnt.good+cnt.ok,acc=Math.floor(h/N.length*100),q=(cnt.perf+cnt.good*.7+cnt.ok*.4)/N.length;
+  const s=!ok?0:q>=.9?5:q>=.75?4:q>=.58?3:q>=.4?2:1;
+  const rec=ok&&!auto&&score>(S.best[bk()]?.score||0);
+  if(rec){S.best[bk()]={score:Math.round(score),acc,s};save()}
+  $('endT').textContent=!ok?SG.fail:cnt.miss==0?'Bez pudła!':rec?'Nowy rekord!':SG.win;
+  $('endSong').innerHTML=`<img src="${escK(SG.cover)}" alt=""><div><b>${escK(SG.name)}</b><span>${escK(SG.by)} · ${LV[S.lv]}</span></div>`;
+  $('stars').textContent='★'.repeat(s)+'☆'.repeat(5-s);$('stars').setAttribute('aria-label',s+' z 5 gwiazdek');
+  $('nums').innerHTML=[['Punkty',fmt(score)],['Trafione',acc+'%'],['Najdłuższa seria',maxS],['Idealnie',cnt.perf],['Dobrze i blisko',cnt.good+cnt.ok],['Pudła',ok?cnt.miss:N.length-h]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
+  $('tip').textContent=ok?LV[S.lv]+(auto?', pokaz':''):`${SG.far} ${Math.max(0,Math.floor(T/LEN*100))}% piosenki. W ustawieniach możesz wyłączyć przegraną.`;
+  $('again2').focus();
+}
+
+// --- sterowanie ---
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(bindI!==null)return bindKey(e);
+  if(st=='menu'&&!$('menu').hidden&&(e.code=='ArrowLeft'||e.code=='ArrowRight')&&document.activeElement?.type!='range'&&!document.activeElement?.closest?.('.seg')){e.preventDefault();krok(e.code=='ArrowLeft'?-1:1);$('sg').querySelector('.on')?.focus({preventScroll:true});return}
+  const l=KEYS.indexOf(e.code);
+  if(st=='play'){
+    if(l>=0){e.preventDefault();if(!e.repeat)down(l)}
+    else if(e.code==TKEY){e.preventDefault();if(!e.repeat)fireTurbo()}
+    else if(e.code=='Escape'||e.code=='KeyP')pause();
+  }else if(st=='count'&&!e.repeat&&e.code=='Escape')pause();
+  else if(st=='pause'&&!e.repeat&&(e.code=='Escape'||e.code=='KeyP'))resume();
+});
+addEventListener('keyup',e=>{const l=KEYS.indexOf(e.code);if(l>=0)up(l)});
+addEventListener('blur',()=>{for(let l=0;l<5;l++)up(l);pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+const ptr={};
+cv.addEventListener('pointerdown',e=>{if(st!='play')return;e.preventDefault();const l=Math.max(0,Math.min(4,Math.floor((e.clientX-(cx-HW))/(2*HW)*5)));ptr[e.pointerId]=l;down(l)});
+for(const v of['pointerup','pointercancel'])addEventListener(v,e=>{if(e.pointerId in ptr){up(ptr[e.pointerId]);delete ptr[e.pointerId]}});
+$('play').onclick=start;$('again1').onclick=start;$('again2').onclick=start;$('quit1').onclick=menu;$('quit2').onclick=menu;
+$('res').onclick=resume;$('pauseB').onclick=pause;$('turboB').onclick=e=>{e.currentTarget.blur();fireTurbo()};
+
+// --- rysowanie ---
+let W,H,cx,HW,yH,yT,bg,trk,notes=[],floats=[],R;
+const DEP=4.6; // głębia: 0 = linia trafień, 1 = daleko
+const pj=z=>1/(1+z*DEP), PY=z=>yT+(yH-yT)*(pj(z)-pj(1))/(1-pj(1));
+const PX=(u,z)=>cx+u*HW*(pj(z)*.94+.06);   // u: -1..1
+const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w*R;c.height=h*R;const x=c.getContext('2d');x.scale(R,R);f(x);return c};
+// Star-mery: gwiazdka z ikonki, siedzi na nutach z gwiazdką
+const STAR=new Image();STAR.onload=()=>size();STAR.src='starmery.png';
+const starOk=()=>STAR.complete&&STAR.naturalWidth>0;
+const ell=(x,a,b,rx,ry,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fill()};
+function note(c,d,star){return mk(200,130,x=>{ // nuta: kolorowy krążek z białą obwódką
+  ell(x,100,74,92,48,'#00000055');
+  ell(x,100,66,92,50,d);ell(x,100,60,92,50,'#fff');
+  ell(x,100,60,80,42,c);
+  x.strokeStyle='#ffffff99';x.lineWidth=6;x.lineCap='round';x.beginPath();x.ellipse(100,56,62,28,0,3.6,5.1);x.stroke();
+  ell(x,100,60,22,11,'#fff');
+  if(star){if(starOk())x.drawImage(STAR,100-50,58-62,100,100);else{x.fillStyle='#ffd21f';x.strokeStyle='#0b2a5b';x.lineWidth=5;x.lineJoin='round';x.beginPath();for(let i=0;i<10;i++){const r=i%2?17:42,a=i*Math.PI/5-Math.PI/2;x.lineTo(100+r*Math.cos(a)*1.1,54+r*Math.sin(a)*.85)}x.closePath();x.stroke();x.fill()}}
+})}
+function size(){
+  R=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;
+  cx=W/2;HW=Math.min(W*.47,H*.52,430);yT=H*.2;yH=H-Math.max(74,H*.13);
+  notes=COL.map((c,i)=>[note(c,DARK[i]),note(c,DARK[i],1)]);
+  bg=mk(W,H,x=>{const q=x.createLinearGradient(0,0,0,H);q.addColorStop(0,'#138a43');q.addColorStop(1,'#062f17');x.fillStyle=q;x.fillRect(0,0,W,H)});
+  trk=mk(W,H,x=>{ // tor z nutami
+    const n0=-.075;
+    band(x,-1.06,1.06,n0,1,'#ffe066');
+    for(let i=0;i<5;i++){const a=-1+i*.4,b=a+.4;band(x,a,b,n0,1,'#0a2a17');band(x,a+.012,b-.012,n0,1,i%2?'#14402a':'#103622')}
+  });
+  floats=[];
+}
+function splash(l,n){const x=PX(-.8+l*.4,0);for(let i=0;i<n;i++)bub.push({x:x+(Math.random()-.5)*HW*.2,y:yH,vx:(Math.random()-.5)*260,vy:-160-Math.random()*300,a:1,r:3+Math.random()*7,c:Math.random()<.5?'#fff':COL[l]})}
+function drawNote(l,z,star,al=1){
+  const w=(PX(.2,z)-PX(-.2,z))*1.02,h=w*.65;g.save();g.globalAlpha=al;g.translate(PX(-.8+l*.4,z),PY(z));
+  if(TON)ell(g,0,0,w*.64,h*.68,'#ffd21f40');
+  g.drawImage(notes[l][star?1:0],-w/2,-h*.5,w,h);g.restore();
+}
+function band(x,a,b,z1,z2,c){x.fillStyle=c;x.beginPath();x.moveTo(PX(a,z1),PY(z1));x.lineTo(PX(b,z1),PY(z1));x.lineTo(PX(b,z2),PY(z2));x.lineTo(PX(a,z2),PY(z2));x.fill()}
+function tail(l,a,b,c,w){const u=-.8+l*.4;band(g,u-w,u+w,a,b,c)}
+function edge(u,z1,z2){g.beginPath();g.moveTo(PX(u,z1),PY(z1));g.lineTo(PX(u,z2),PY(z2));g.stroke()}
+function spark(x,y,r,c){g.fillStyle=c;g.beginPath();for(let i=0;i<8;i++){const q=i%2?r*.32:r,a=i*Math.PI/4;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()}
+let last=0;
+function frame(ms){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(ms-last)/1000);last=ms;
+  if(st=='play'){T=now();step(dt)}
+  draw(st=='menu'||st=='load'?ms/1000:T,dt);
+}
+// Tekst wczytuje się sam z pliku o tej nazwie, leżącego na serwerze obok index.html.
+// Gdy go nie ma albo jest pusty, pasek z tekstem się nie pokazuje.
+const TXT_FILE='tekst-do-gry.txt';
+// --- format pliku .txt: [Piosenka], potem linijki; „12: tekst” ustawia numer linijki ---
+const esc=x=>x.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const norm=x=>x.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+function parseTxt(src,first){
+  const o={};let k=first,n=0;
+  for(let l of src.replace(/^\uFEFF/,'').split(/\r\n|\r|\n/)){
+    l=l.trim();if(!l||l[0]=='#')continue;
+    const h=l.match(/^\[(.+)\]$/);
+    if(h){const a=norm(h[1]);k=Object.values(SONGS).find(x=>norm(x.name)==a||norm(x.id)==a)?.id||null;n=0;continue}
+    if(!k)continue;
+    const m=l.match(/^(\d{1,3})\s*:\s*(.*)$/);if(m){n=+m[1];l=m[2]}else n++;
+    if(l&&n>0)(o[k]??={})[n]=l.slice(0,120);
+  }
+  return o;
+}
+// podział na sylaby według samogłosek
+const VOW='aąeęioóuyAĄEĘIOÓUY',DI=/^(sz|cz|rz|ch|dz|dź|dż)$/i;
+function split(w){
+  const v=[];for(let i=0;i<w.length;i++)if(VOW.includes(w[i])&&!(/i/i.test(w[i])&&VOW.includes(w[i+1]||'-'))&&!(/u/i.test(w[i])&&/[ae]/i.test(w[i-1]||'')))v.push(i);
+  const p=[];let a=0;
+  for(let j=1;j<v.length;j++){let c=v[j];if(/i/i.test(w[c-1])&&c-1>v[j-1])c--;let d=c-1;if(d>v[j-1]){if(d-1>v[j-1]&&DI.test(w.slice(d-1,d+1)))d--}else d=c;p.push(w.slice(a,d));a=d}
+  p.push(w.slice(a));return{p,n:v.length};
+}
+function fit(times,text){
+  const o=[];let pre='';
+  for(const w of text.split(/\s+/)){const{p,n}=split(w);if(!n){pre+=w+' ';continue}p.forEach((x,i)=>{o.push([0,i==p.length-1?1:0,(i?'':pre)+x])});pre=''}
+  if(pre)o.length?o[o.length-1][2]+=' '+pre.trim():o.push([0,1,pre.trim()]);
+  const N=times.length,t=times.map(x=>x[0]);t.push(t[N-1]+.35);
+  o.forEach((x,i)=>{const q=i*N/o.length,f=Math.floor(q);x[0]=t[f]+(t[f+1]-t[f])*(q-f)});return o;
+}
+const decode=b=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){return new TextDecoder('windows-1250').decode(b)}};
+let LY=[],srv={};
+async function autoTxt(){
+  try{
+    const q=await fetch(TXT_FILE,{cache:'no-cache'});if(!q.ok)return;
+    const t=decode(await q.arrayBuffer());if(/^\s*</.test(t))return; // serwer oddał stronę zamiast pliku
+    const o=parseTxt(t,Object.keys(SONGS)[0]);if(!Object.keys(o).length)return;
+    srv=o;showKar();if(st!='menu'){setLy();kl=-2}
+  }catch(e){}
+}
+function setLy(){const c=srv[S.song];LY=c?SG.ly.map((l,i)=>c[i+1]?fit(l,c[i+1]):null).filter(Boolean):[]}
+function showKar(){$('karL').hidden=!srv[S.song]}
+let kl=-2,ks=-1;
+autoTxt();
+const syl=l=>l.map(([t,e,x])=>`<span>${esc(x)}</span>${e?' ':''}`).join('');
+function karaoke(){
+  const L=LY;let i=0;while(i<L.length&&T>L[i][L[i].length-1][0]+.8&&!(i+1<L.length&&T<L[i+1][0][0]-2.5&&T<L[i][L[i].length-1][0]+1.5))i++;
+  // następna linia wchodzi od razu, gdy zaczyna się jej pierwsza sylaba
+  while(i+1<L.length&&T>=L[i+1][0][0]-.15)i++;
+  const vis=i<L.length&&T>L[i][0][0]-3?i:-1;
+  if(vis!=kl){kl=vis;ks=-1;$('k1').innerHTML=vis<0?'':syl(L[vis]);$('k2').innerHTML=vis>=0&&L[vis+1]&&L[vis+1][0][0]-L[vis][0][0]<9?syl(L[vis+1]):'';$('kar').hidden=vis<0}
+  if(vis>=0){let n=0;while(n<L[vis].length&&L[vis][n][0]<=T)n++;if(n!=ks){ks=n;[...$('k1').children].forEach((e,j)=>e.className=j<n?'on':'')}}
+}
+function step(dt){
+  if(S.kar)karaoke();
+  if(auto)for(let i=head;i<N.length&&N[i].t<=T;i++){const n=N[i];if(!n.s){held[n.l]=1;hit(n,0);if(!n.d)setTimeout(()=>{if(!holdN[n.l])held[n.l]=0},90)}}
+  for(let i=head;i<N.length&&N[i].t<T-WIN.ok;i++){if(!N[i].s){miss(N[i]);if(st!='play')return}}
+  while(head<N.length&&N[head].s&&N[head].t+N[head].d<T-1)head++;
+  for(let l=0;l<5;l++){const n=holdN[l];if(n){score+=dt*150*mult();if(Math.random()<dt*20)splash(l,1);if(T>=n.t+n.d){holdN[l]=null;if(auto)held[l]=0}}}
+  if(holdN.some(Boolean))$('score').textContent=fmt(score);
+  if(turboEnd>0&&T>turboEnd){turboEnd=-99;hud()}
+  $('prog').firstChild.style.transform=`scaleX(${Math.max(0,Math.min(1,T/LEN))})`;
+  if(T>=LEN||(head>=N.length&&T>N[N.length-1].t+7))finish(true);
+}
+function draw(t,dt){
+  g.setTransform(R,0,0,R,0,0);g.drawImage(bg,0,0,W,H);
+  const beat=t/SPB,pul=calm?0:Math.max(0,1-(beat%1+1)%1*2.2),menuOn=st=='menu'||st=='load';
+  TON=true;
+  g.drawImage(trk,0,0,W,H);
+  if(TON){ // turbo: tor pulsuje na złoto, krawędzie świecą
+    g.globalAlpha=.08;band(g,-1.06,1.06,-.075,1,'#ffd21f');g.globalAlpha=1;
+    g.save();g.shadowColor='#ffd21f';g.shadowBlur=8;g.strokeStyle='#ffd21f';g.lineWidth=4;g.lineCap='round';for(const s of[-1.08,1.08])edge(s,-.07,1);g.restore();
+    if(!calm&&Math.random()<dt*6){const s=Math.random()<.5?-1.08:1.08,z=Math.random()*.9;bub.push({x:PX(s,z),y:PY(z),vx:(Math.random()-.5)*60,vy:-60-Math.random()*90,gr:-120,a:1,r:3+Math.random()*4*pj(z),c:'#ffe066',st:1})}
+  }
+  for(const f of floats){const b=calm?0:Math.sin(beat*Math.PI/2+f.p);g.save();g.translate(f.x,f.y+b*6);g.rotate(b*.05);const s=f.s*(1+pul*.04);g.drawImage(f.c,-f.w*s/2,-f.h*s/2,f.w*s,f.h*s);g.restore()}
+  const vis=2.9-S.spd*.22;  // ile sekund widać na torze
+  const Z=q=>{const f=(q-t)/vis;return f<0?f*.35:f*(.35+.65*f)}; // równiejszy ruch w perspektywie
+  // szwy na każdą miarę
+  for(let b=Math.ceil(beat-.2);b*SPB<t+vis;b++){const z=Z(b*SPB);if(z>1||z<-.07)continue;g.strokeStyle=b%4?'#ffffff2b':'#ffffff80';g.lineWidth=(b%4?2:4)*pj(z)+.5;g.beginPath();g.moveTo(PX(-1,z),PY(z));g.lineTo(PX(1,z),PY(z));g.stroke()}
+  // pola trafienia
+  const rw=HW*.2,rh=rw*.56;
+  for(let l=0;l<5;l++){
+    if(held[l])tail(l,-.07,.9,COL[l]+'30',.18);
+    const x=PX(-.8+l*.4,0),k=held[l]?.9:1;
+    ell(g,x,yH+4,rw*.98*k,rh*k,'#06204a');ell(g,x,yH,rw*.98*k,rh*k,TON?'#ffd21f':'#fff');ell(g,x,yH,rw*.86*k,rh*.84*k,held[l]?COL[l]:DARK[l]);ell(g,x,yH,rw*.6*k,rh*.58*k,'#0b2a5b');
+    g.fillStyle='#fff';g.font=`bold ${rh*.8*Math.min(1,1.6/Math.max(1,LET[l].length))}px "Trebuchet MS",Verdana,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(LET[l],x,yH+1);
+  }
+  // nuty, od najdalszych
+  const list=menuOn?demo(t):N,h0=menuOn?0:head;let e=h0;while(e<list.length&&list[e].t<t+vis)e++;
+  for(let i=e-1;i>=h0;i--){const n=list[i];
+    if(n.d&&n.s!=2&&t<n.t+n.d){const on=holdN[n.l]==n,a=on?0:Math.max(-.06,Z(n.t)),b=Math.min(1,Z(n.t+n.d));if(b>a){tail(n.l,a,b,n.s==3?'#5b7299':DARK[n.l],.09);tail(n.l,a,b,n.s==3?'#8296b5':COL[n.l],.065);tail(n.l,a,b,'#ffffff70',.015)}}
+    if(n.s==1||n.s==3)continue;
+    const z=Z(n.t);if(z<-.085)continue;
+    drawNote(n.l,z,n.ph>=0&&!phr[n.ph]?.bad,n.s==2?.35:z>.88?(1-z)/.12:1);
+  }
+  for(let l=0;l<5;l++){const a=(t-flash[l])/.22;if(st!='menu'&&a>=0&&a<1){g.globalAlpha=1-a;g.strokeStyle=TON?'#ffd21f':'#fff';g.lineWidth=8*(1-a)+1;g.beginPath();g.ellipse(PX(-.8+l*.4,0),yH,rw*(1+a*.7),rh*(1+a*.7),0,0,7);g.stroke();g.globalAlpha=1}}
+  bub=bub.filter(b=>(b.a-=dt*1.7)>0);for(const b of bub){b.vy+=(b.gr??700)*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;g.globalAlpha=b.a;if(b.st)spark(b.x,b.y,b.r,b.c);else ell(g,b.x,b.y,b.r,b.r,b.c)}g.globalAlpha=1;
+  g.setTransform(R,0,0,R,0,0);
+  if(TON){ // złota poświata na brzegach ekranu
+    const gr=g.createRadialGradient(cx,H*.55,Math.min(W,H)*.3,cx,H*.55,Math.max(W,H)*.75);gr.addColorStop(0,'#ffd21f00');gr.addColorStop(1,'rgba(255,210,31,.14)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  }
+  const ta=(t-turboAt)/.7;
+  if(!menuOn&&ta>=0&&ta<1){ // moment odpalenia: błysk i złota fala
+    g.globalAlpha=(1-ta)*.15;g.fillStyle='#fff6c2';g.fillRect(0,0,W,H);
+    g.globalAlpha=(1-ta)*.7;g.strokeStyle='#ffd21f';g.lineWidth=10*(1-ta)+2;g.beginPath();g.ellipse(cx,yH,ta*W*.9,ta*W*.45,0,0,7);g.stroke();g.globalAlpha=1;
+  }
+  if(!menuOn&&st!='end')gauges();
+}
+const demo=t=>{const o=[];for(let b=Math.floor(t/SPB)-0;b<t/SPB+8;b++){if(b*SPB>=t)o.push({t:b*SPB,l:[0,2,4,1,3,0,3,2][((b%8)+8)%8],d:0,s:0,ph:-1})}return o};
+function gauges(){ // wskaźnik formy i pasek turbo
+  const narrow=W/2-HW<110,r=narrow?26:Math.min(54,H*.075),x=narrow?r+16:Math.max(r+20,(cx-HW)*.42),y=narrow?Math.max(H*.2,172)+r+16:H*.33;
+  ell(g,x,y+5,r+6,r+6,'#062f1766');ell(g,x,y,r+6,r+6,'#062f17');ell(g,x,y,r,r,'#fff');
+  const arc=(a,b,c)=>{g.strokeStyle=c;g.lineWidth=r*.24;g.lineCap='butt';g.beginPath();g.arc(x,y,r*.78,Math.PI*(.8+1.4*a),Math.PI*(.8+1.4*b));g.stroke()};
+  arc(0,.25,'#f4364c');arc(.25,.6,'#ffd21f');arc(.6,1,'#3fbf6f');
+  const a=Math.PI*(.8+1.4*press);g.strokeStyle='#062f17';g.lineWidth=r*.1;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*r*.7,y+Math.sin(a)*r*.7);g.stroke();ell(g,x,y,r*.14,r*.14,'#062f17');
+  g.textAlign='center';g.textBaseline='alphabetic';
+  const lab=(s,yy)=>{g.font='bold 12px Verdana,Tahoma,sans-serif';g.lineWidth=4;g.lineJoin='round';g.strokeStyle='#062f17';g.strokeText(s,x,yy);g.fillStyle='#fff';g.fillText(s,x,yy)};
+  if(!narrow)lab(SG.meter,y+r+26);
+  const on=T<turboEnd,v=on?(turboEnd-T)/(SPB*32):turbo,bw=narrow?52:r*2,by=y+r+(narrow?16:42);
+  const bar=(w,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x-bw/2,by,w,16,8);g.fill()};
+  bar(bw,'#062f17');if(v>.02)bar(Math.max(16,bw*v),v>=.5||on?'#ffd21f':'#ff8a1f');
+  if(!narrow)lab(on?'Turbo x2':v>=.5?'Turbo: '+TLAB.toLowerCase():'Turbo',by+36);
+}
+addEventListener('resize',size);size();document.fonts?.ready.then(size);
+requestAnimationFrame(frame);
+}
+</script>
+</body></html>
