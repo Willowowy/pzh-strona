@@ -1,0 +1,44 @@
+JAK DODAĆ NOWĄ PIOSENKĘ DO GUITAR STAR-MERY
+==========================================
+
+1. Zrób nowy folder w piosenki/, np. piosenki/moja-piosenka/
+   Nazwa folderu: małe litery, bez polskich znaków i spacji.
+
+2. Wrzuć do niego muzykę. Najprościej dwa pliki MP3:
+     melodia.mp3  – wokal albo główna melodia; ścicha, gdy gracz nie trafi
+     podklad.mp3  – cała reszta; gra cały czas
+   Masz jeden plik z całą piosenką? Daj tylko melodia.mp3 i pomiń podkład
+   (wtedy po pudle cała piosenka tylko trochę przycichnie).
+
+3. Skopiuj piosenki/materacci/piosenka.js do swojego folderu i zmień w nim:
+     id       – dokładnie nazwa folderu, np. 'moja-piosenka'
+     nazwa    – tytuł widoczny w menu
+     autor    – wykonawca
+     tempo    – 60 podzielone przez BPM piosenki (np. 120 BPM -> 0.5)
+     dlugosc  – długość piosenki w sekundach
+     wstep    – ile sekund czekać przed muzyką (0.25 wystarczy; więcej,
+                jeśli pierwsze nuty są w pierwszej sekundzie piosenki)
+     melodia  – 'melodia.mp3'
+     podklad  – 'podklad.mp3' (albo usuń tę linijkę)
+     nuty     – nuty na poziomy easy, medium, hard, expert.
+                Każda nuta to [czas w sekundach, tor 0-4, długość przytrzymania].
+                Tor 0 to pierwszy klawisz (domyślnie D), tor 4 ostatni (L).
+                Długość 0 = zwykła nuta. Nuty muszą być po kolei według czasu.
+                Brakujący poziom gra weźmie z najbliższego, który jest.
+     tekst    – możesz zostawić pusty: tekst: []
+
+4. W gry/starmery/index.html znajdź listę piosenek:
+     <script src="piosenki/materacci/piosenka.js"></script>
+     <script src="piosenki/rezerwisci/piosenka.js"></script>
+   i dopisz pod nią linijkę ze swoim folderem:
+     <script src="piosenki/moja-piosenka/piosenka.js"></script>
+
+Gotowe. Piosenka pojawi się w menu gry, a rekordy zapiszą się osobno.
+
+Uwaga: pliki .mp3 działają, gdy gra jest na serwerze (na stronie).
+Po otwarciu index.html prosto z dysku przeglądarka ich nie wczyta.
+Materacci i Rezerwiści mają muzykę w plikach .js, które działają wszędzie.
+
+Tekst do śpiewania (karaoke) jest w tekst-do-gry.txt: dopisz tam sekcję
+[Tytuł piosenki] z linijkami. Działa tylko, jeśli piosenka.js ma też czasy
+sylab w polu tekst.

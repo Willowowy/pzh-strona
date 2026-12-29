@@ -25,7 +25,7 @@ body {
   font-family: Verdana, Tahoma, Arial, sans-serif;
   font-size: 12px;
   color: var(--tekst);
-  background: #0e7a3c url("backgrond.png") center / cover fixed;
+  background: #0e7a3c url("obrazki/backgrond.png") center / cover fixed;
 }
 a { color: var(--link); }
 a:hover { color: var(--czerwony); }
@@ -270,7 +270,7 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
 }
 #tadziennik-newsy::-webkit-scrollbar { width: 14px; }
 #tadziennik-newsy::-webkit-scrollbar-thumb {
-  background: #ffd84a url('SCROLLMERRY.png') center / contain no-repeat;
+  background: #ffd84a url('obrazki/SCROLLMERRY.png') center / contain no-repeat;
   border-radius: 7px;
 }
 #tadziennik-newsy::-webkit-scrollbar-track { background-color: var(--tadzio-jasny); }
@@ -455,7 +455,7 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
 }
 .info-przewijane::-webkit-scrollbar { width: 14px; }
 .info-przewijane::-webkit-scrollbar-thumb {
-  background: var(--zielony-jasny) url('SCROLLMERRY.png') center / contain no-repeat;
+  background: var(--zielony-jasny) url('obrazki/SCROLLMERRY.png') center / contain no-repeat;
   border-radius: 7px;
 }
 .info-przewijane::-webkit-scrollbar-track { background-color: var(--mieta); }
@@ -577,14 +577,16 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
   overflow: hidden;
 }
 .legitymacja::before {
-  content: "LEGITYMACJA SŁUŻBOWA PZH";
+  content: "PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH PZH ";
   position: absolute;
   top: 0; left: 0; right: 0;
   padding: 2px 0;
+  white-space: nowrap;
+  overflow: hidden;
   font-size: 8px;
   font-weight: bold;
   letter-spacing: 2px;
-  text-align: center;
+  text-align: left;
   color: #fff;
   background: var(--zielony);
 }
@@ -605,22 +607,28 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
   font-size: 15px;
   color: var(--zielony-ciemny);
 }
-.legitymacja .stanowisko { font-weight: bold; color: var(--czerwony); }
-.legitymacja .opis { margin: 4px 0 0; font-style: italic; color: #555; }
-.legitymacja .pieczatka {
-  position: absolute;
-  right: 8px;
-  bottom: 6px;
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
+.legitymacja .linki { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.legitymacja .linki a {
+  padding: 3px 8px;
   font-size: 10px;
   font-weight: bold;
-  color: rgba(214,0,0,.6);
-  border: 2px solid rgba(214,0,0,.5);
-  border-radius: 50%;
-  transform: rotate(-15deg);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.legitymacja .linki a:hover { filter: brightness(1.15); }
+.legitymacja .link-discord { background: linear-gradient(to bottom, #7d88f5, #5865f2 50%, #4752c4 51%, #4f5bd9); }
+.legitymacja .link-twitter { background: linear-gradient(to bottom, #5cc3f7, #1d9bf0 50%, #1580c9 51%, #1a8edb); }
+.legitymacja .pieczatka {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  width: 58px;
+  height: auto;
+  opacity: .75;
+  transform: rotate(-12deg);
+  pointer-events: none;
 }
 
 .plik {
@@ -1295,7 +1303,7 @@ body.paliwo #baner > img, body.paliwo #baner .kropki { visibility: hidden; }
   height: 170px;
   z-index: 0;
   pointer-events: none;
-  background: url("lord-ogien.png") 0 100% / auto 170px repeat-x;
+  background: url("obrazki/lord-ogien.png") 0 100% / auto 170px repeat-x;
   animation: plomien .35s steps(2) infinite;
   transform-origin: bottom;
 }
@@ -1493,7 +1501,7 @@ body.paliwo-wstrzas #strona { animation: intro-trzes .1s steps(2) 6; }
   position: absolute;
   z-index: 3;
   inset: -2px;
-  background: #0e7a3c url("backgrond.png") center / cover fixed;
+  background: #0e7a3c url("obrazki/backgrond.png") center / cover fixed;
   transform-origin: 85% 0;
 }
 .domofon-rysy { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -1606,7 +1614,7 @@ body.gula-spada::before, body.gula-wraca::before {
   z-index: -1;
   width: 100vw;
   height: 100vh;
-  background: #0e7a3c url("backgrond.png") center / cover;
+  background: #0e7a3c url("obrazki/backgrond.png") center / cover;
 }
 @keyframes gula-spada {
   0%   { transform: translateY(0); }
@@ -2508,7 +2516,7 @@ body.paliwo .ekran { display: none; }
 }
 
 .mh { background: #0b5a2b; border-radius: 6px; overflow: hidden; }
-.mh-gra { display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 420px; border: 0; background: #10b4cb; }
+.mh-gra { display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 420px; border: 0; background: #0b5a2b; }
 .mh-gra:fullscreen { aspect-ratio: auto; }
 .mh .cn-pasek { background: linear-gradient(to bottom, #17964a, #0b5a2b); }
 .mh .cn-muzyka { color: #3a2a00; background: linear-gradient(to bottom, #ffe066 0%, #ffc61a 50%, #f0a800 51%, #ffcc33 100%); border-color: #c98f00; }
