@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><title>Guitar Star-mery</title>
-<meta name="claude:search" content="Guitar Star-mery: gra rytmiczna w stylu Guitar Hero z czterema piosenkami: Materacci, Rezerwiści, Lodołamacz i Arab Money. Kolorowe nuty jadą po torze, a gracz trafia je klawiszami D F J K L lub dotykiem. Cztery poziomy trudności, turbo, mnożnik, gwiazdki i najlepsze wyniki. Rhythm game, note highway, keyboard.">
+<meta name="claude:search" content="Guitar Star-mery: gra rytmiczna w stylu Guitar Hero z czterema piosenkami: Materacci, Rezerwiści, Lodołamacz i Arab Money. Retro pikselowa grafika, tryb 5 torów (D F J K L) i 4 torów (D F J K), kalibracja opóźnienia, cztery poziomy trudności, turbo, mnożnik, gwiazdki i najlepsze wyniki. Rhythm game, note highway, keyboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--navy:#0b2a5b;--sun:#ffe066;--ziel:#0b5a2b;--ramka:#8fcca3;--mieta:#e8f8ee;--pool:#0b5a2b}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:var(--pool);color:#222;font:12px/1.45 Verdana,Tahoma,Arial,sans-serif}
-h1,h2,.big{font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:bold;line-height:1.1;margin:0}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+h1,h2,#score,#mult,#judge{font-family:"Trebuchet MS",Verdana,sans-serif;font-weight:bold;line-height:1.1;margin:0}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px dotted #ffcc00;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<canvas id="cv" aria-label="Plansza gry"></canvas>
-
-<style>
 #hud{position:fixed;inset:0;pointer-events:none;color:#fff;text-shadow:0 2px 0 #062f17,0 0 6px #062f17aa}
 #hud .l,#hud .r{position:absolute;top:14px}
 #hud .l{left:14px}#hud .r{right:14px;text-align:right}
@@ -40,20 +36,9 @@ body.turbo #prog i{background:linear-gradient(to bottom,#fff6c2,#ffd21f)}
 #judge.hop{animation:pop .5s ease-out}
 @keyframes pop{0%{opacity:1;transform:scale(.7)}25%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:translateY(-24px)}}
 #turboB{pointer-events:auto;position:absolute;right:14px;bottom:14px;min-height:40px;padding:0 16px;border:1px solid #c98f00;border-radius:4px;background:linear-gradient(to bottom,#ffe066 0%,#ffc61a 50%,#f0a800 51%,#ffcc33 100%);color:#3a2a00;font:bold 12px "Trebuchet MS",Verdana,sans-serif;text-transform:uppercase;letter-spacing:1px;text-shadow:0 1px 0 rgba(255,255,255,.6);cursor:pointer}
-</style>
-<div id="hud" hidden>
- <div id="prog"><i></i></div>
- <div class="l"><div id="score" class="big">0</div><div id="streak"></div><div id="nextBar"><i></i></div><div id="next"></div></div>
- <div class="r"><div id="mult" class="big">x1</div><button id="pauseB">Pauza</button></div>
- <div id="kar" hidden><div id="k1"></div><div id="k2"></div></div>
- <div id="judge" class="big" aria-hidden="true"></div>
- <button id="turboB" hidden>Turbo (spacja)</button>
-</div>
-
-<style>
 .panel{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);overflow:auto;padding:12px}
 .panel[hidden]{display:none}
-.card{margin:auto;width:min(500px,100%);background:#fff;border:1px solid #0a4a24;border-radius:6px;padding:0 14px 14px;box-shadow:0 0 25px rgba(0,0,0,.5);overflow:hidden}
+.card{margin:auto;width:100%;background:#fff;border:1px solid #0a4a24;border-radius:6px;padding:0 14px 14px;box-shadow:0 0 25px rgba(0,0,0,.5);overflow:hidden}
 .card h1,.card h2{margin:0 -14px 10px;padding:6px 12px;font-size:14px;color:#fff;text-transform:uppercase;letter-spacing:1px;background:linear-gradient(to bottom,#3cc06f 0%,#17964a 50%,#0f8040 51%,#129048 100%);text-shadow:0 -1px 0 rgba(0,0,0,.4)}
 .card h1::before,.card h2::before{content:"» ";color:var(--sun)}
 .card p{margin:6px 0 0}
@@ -86,9 +71,6 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .nums div{line-height:1.2;padding:6px;border:1px solid var(--ramka);border-radius:4px;background:var(--mieta)}.nums b{display:block;font:bold clamp(17px,4vw,22px) "Trebuchet MS",Verdana,sans-serif;color:var(--ziel)}
 .card.wide{width:min(620px,100%)}
-#menu{isolation:isolate}
-#menu::before{content:"";position:fixed;inset:-40px;z-index:-2;background:var(--okl,none) center/cover;filter:blur(22px) saturate(1.3) brightness(.7);transition:opacity .3s}
-#menu::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0b5a2b55 0%,#062f17dd 100%)}
 .karu{position:relative;display:flex;align-items:center;gap:6px;margin-top:2px}
 .scena{--c:clamp(104px,27vw,180px);position:relative;flex:1;height:calc(var(--c) + 20px);perspective:900px;touch-action:pan-y;user-select:none}
 .scena .tile{position:absolute;left:50%;top:10px;width:var(--c);height:var(--c);margin-left:calc(var(--c) / -2);padding:0;border:3px solid #fff;border-radius:6px;overflow:hidden;background:#0b5a2b;box-shadow:0 6px 16px rgba(0,0,0,.35);cursor:pointer;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s,border-color .2s}
@@ -113,39 +95,86 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
 .endSong b{display:block;font:bold 14px "Trebuchet MS",Verdana,sans-serif;color:var(--ziel)}.endSong span{font-size:11px;color:#555}
 @media(max-height:560px){.scena{--c:clamp(100px,24vw,132px)}}
 #stars{font-size:32px;letter-spacing:4px;color:#f0a800;line-height:1.1;margin-top:4px}
-</style>
-<main class="panel" id="menu"><div class="card wide">
- <h1 id="ttl">Guitar Star-mery</h1>
- <div class="karu">
-  <button type="button" class="strz" id="prev" aria-label="Poprzednia piosenka">‹</button>
-  <div class="scena" id="sg" aria-label="Wybór piosenki"></div>
-  <button type="button" class="strz" id="nxt" aria-label="Następna piosenka">›</button>
- </div>
- <div class="ktyt" aria-live="polite"><b id="sgT"></b><span id="sgA"></span></div>
- <div class="kropki" id="dots" aria-hidden="true"></div>
- <div class="info" id="best"></div>
- <fieldset><legend>Poziom</legend><div class="seg" id="lv"></div></fieldset>
- <button class="go" id="play" disabled>Wczytuję muzykę 0%</button>
- <div class="keys" id="keys"></div>
- <p id="how"></p>
- <details><summary>Ustawienia</summary>
-  <div class="set">
-   <label for="spd">Prędkość nut <span id="spdV"></span></label><input id="spd" type="range" min="1" max="10" step="1">
-   <label for="off">Korekta opóźnienia <span id="offV"></span></label><input id="off" type="range" min="-150" max="300" step="5">
-   <label for="vol">Głośność <span id="volV"></span></label><input id="vol" type="range" min="0" max="100" step="5">
+.card.wide,.card{padding-top:10px}
+.card h2{margin-top:-10px}
+#pause .card,#end .card,#cal .card{width:min(500px,100%)}
+#pause,#end,#cal{background:#062f1799}
+.mbox{margin:auto;width:min(500px,100%)}
+/* logo: jedyny pikselowy akcent */
+@font-face{font-family:PZHPixel;font-display:swap;src:url(font/press-start-2p-latin.woff2) format('woff2')}
+.logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:5px}
+.logo img{width:42px;height:42px;flex:none}
+.logo h1{font:normal clamp(16px,4.6vw,24px)/1.3 PZHPixel,"Trebuchet MS",sans-serif;text-transform:uppercase;text-align:center;color:var(--sun);text-shadow:3px 3px 0 #062f17}
+.seg.dwa{grid-template-columns:1fr 1fr}
+.seg.dwa label{grid-auto-flow:column;justify-content:center;gap:8px}
+.kl{display:flex;gap:3px}
+.kl b{min-width:20px;height:20px;padding:0 3px;border:1px solid #0a4a24;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#222}
+.go[hidden],.alt[hidden]{display:none}
+#timing{margin-top:10px;text-align:center;color:#555}
+#calPad{display:block;width:100%;height:88px;margin-top:10px;border:1px solid #900;border-radius:6px;background:linear-gradient(to bottom,#ff5a5a 0%,#e01010 50%,#c00000 51%,#e02020 100%);color:#fff;font:bold 20px "Trebuchet MS",Verdana,sans-serif;letter-spacing:2px;text-shadow:0 -1px 0 rgba(0,0,0,.4);cursor:pointer;touch-action:manipulation;user-select:none}
+#calPad.tap{filter:brightness(1.35);transform:translateY(1px)}
+#calPad[disabled]{background:#c9b3b3;border-color:#a89090;cursor:default}
+#calPlot{display:block;width:100%;height:auto;margin-top:10px;border:1px solid var(--ramka);border-radius:4px;background:#062f17}
+#calRes{min-height:2.6em;margin-top:6px;text-align:center}
+#calRes b{font:bold 20px "Trebuchet MS",Verdana,sans-serif;color:var(--ziel)}
+</style></head><body>
+<canvas id="cv" aria-label="Plansza gry"></canvas>
+
+<div id="hud" hidden>
+ <div id="prog"><i></i></div>
+ <div class="l"><div id="score">0</div><div id="streak"></div><div id="nextBar"><i></i></div><div id="next"></div></div>
+ <div class="r"><div id="mult">x1</div><button id="pauseB">Pauza</button></div>
+ <div id="kar" hidden><div id="k1"></div><div id="k2"></div></div>
+ <div id="judge" aria-hidden="true"></div>
+ <button id="turboB" hidden>Turbo (spacja)</button>
+</div>
+
+<main class="panel" id="menu"><div class="mbox">
+ <header class="logo"><img src="starmery.png" alt=""><h1>Guitar Star-mery</h1><img src="starmery.png" alt=""></header>
+ <div class="card">
+  <div class="karu">
+   <button type="button" class="strz" id="prev" aria-label="Poprzednia piosenka">‹</button>
+   <div class="scena" id="sg" aria-label="Wybór piosenki"></div>
+   <button type="button" class="strz" id="nxt" aria-label="Następna piosenka">›</button>
   </div>
-  <fieldset><legend>Klawisze</legend><div class="binds" id="binds"></div><p id="bindTip" aria-live="polite"></p><button type="button" class="alt" id="bindReset">Przywróć domyślne (D F J K L, spacja)</button></fieldset>
-  <label class="chk" for="kary" id="karL" hidden><input type="checkbox" id="kary">Tekst do śpiewania</label>
-  <label class="chk" for="nof"><input type="checkbox" id="nof">Bez przegranej: gram do końca mimo pudeł</label>
-  <label class="chk" for="auto"><input type="checkbox" id="auto">Pokaz: gra sama, bez zapisu wyniku</label>
-  <p>Trafiasz równo, a gra pokazuje „za późno”? Zwiększ korektę, zwykle pomaga przy słuchawkach Bluetooth.</p>
- </details>
+  <div class="ktyt" aria-live="polite"><b id="sgT"></b><span id="sgA"></span></div>
+  <div class="kropki" id="dots" aria-hidden="true"></div>
+  <div class="info" id="best"></div>
+  <fieldset><legend>Poziom</legend><div class="seg" id="lv"></div></fieldset>
+  <fieldset><legend>Tory</legend><div class="seg dwa" id="fr">
+   <label><input type="radio" name="fr" id="fr-5" value="5">5<span class="kl" id="kl5"></span></label>
+   <label><input type="radio" name="fr" id="fr-4" value="4">4<span class="kl" id="kl4"></span></label>
+  </div></fieldset>
+  <button class="go" id="play" disabled>Wczytuję muzykę 0%</button>
+  <button type="button" class="alt" id="calB"></button>
+  <details><summary>Ustawienia</summary>
+   <p id="how"></p>
+   <div class="set">
+    <label for="spd">Prędkość nut <span id="spdV"></span></label><input id="spd" type="range" min="1" max="10" step="1">
+    <label for="off">Korekta opóźnienia <span id="offV"></span></label><input id="off" type="range" min="-200" max="500" step="1">
+    <label for="vol">Głośność <span id="volV"></span></label><input id="vol" type="range" min="0" max="100" step="5">
+   </div>
+   <fieldset><legend>Klawisze</legend><div class="binds" id="binds"></div><p id="bindTip" aria-live="polite"></p><button type="button" class="alt" id="bindReset">Przywróć domyślne</button></fieldset>
+   <label class="chk" for="kary" id="karL" hidden><input type="checkbox" id="kary">Tekst do śpiewania</label>
+   <label class="chk" for="nof"><input type="checkbox" id="nof">Bez przegranej: gram do końca mimo pudeł</label>
+   <label class="chk" for="auto"><input type="checkbox" id="auto">Pokaz: gra sama, bez zapisu wyniku</label>
+  </details>
+ </div>
 </div></main>
 <div class="panel" id="pause" hidden><div class="card"><h2>Pauza</h2>
- <button class="go" id="res">Graj dalej</button><button class="alt" id="again1">Od początku</button><button class="alt" id="quit1">Menu</button></div></div>
+ <button class="go" id="res">Graj dalej</button><button class="alt" id="again1">Od początku (R)</button><button class="alt" id="quit1">Menu</button></div></div>
 <div class="panel" id="end" hidden><div class="card"><h2 id="endT"></h2><div class="endSong" id="endSong"></div><div id="stars"></div>
  <div class="nums" id="nums"></div><p id="tip"></p>
- <button class="go" id="again2">Jeszcze raz</button><button class="alt" id="quit2">Menu</button></div></div>
+ <div id="timing"></div><button type="button" class="alt" id="fixOff" hidden></button>
+ <button class="go" id="again2">Jeszcze raz (R)</button><button class="alt" id="quit2">Menu</button></div></div>
+<div class="panel" id="cal" hidden><div class="card"><h2>Kalibracja opóźnienia</h2>
+ <p>Usłyszysz 4 niskie piknięcia na rozbieg, potem 20 wysokich. Przy każdym wysokim stuknij: klawiszem gry, spacją albo w czerwony przycisk. Stukaj na słuch, nie na oko, na tych słuchawkach lub głośnikach, na których grasz.</p>
+ <button type="button" id="calPad" disabled>STUKAJ</button>
+ <canvas id="calPlot" width="420" height="72" role="img" aria-label="Wykres twoich stuknięć"></canvas>
+ <div id="calRes" aria-live="polite"></div>
+ <button type="button" class="go" id="calSave" hidden>Zapisz</button>
+ <button type="button" class="go" id="calGo">Start</button>
+ <button type="button" class="alt" id="calQuit">Wróć do menu</button></div></div>
 
 <script>window.PIOSENKI=[];function PIOSENKA(p){PIOSENKI.push(p)}</script>
 <!-- lista piosenek: nowa piosenka = nowy folder w piosenki/ i jedna linijka tutaj -->
@@ -169,6 +198,7 @@ for(const p of window.PIOSENKI||[]){
 }
 let SG,CHART,SPB,LEN;
 const DEFK={lanes:[['KeyD','D'],['KeyF','F'],['KeyJ','J'],['KeyK','K'],['KeyL','L']],turbo:['Space','Spacja']}; // domyślne klawisze: [kod, napis]
+const DEFK4={lanes:[['KeyD','D'],['KeyF','F'],['KeyJ','J'],['KeyK','K']],turbo:['Space','Spacja']};
 const COL=['#f4364c','#ffd21f','#35e3ee','#ff8a1f','#ff6fc4'], DARK=['#a5152b','#c99300','#0b94a8','#b95400','#b92f84'];
 const LV={easy:'Łatwy',medium:'Średni',hard:'Trudny',expert:'Ekspert'};
 const WIN={perf:.045,good:.09,ok:.135};
@@ -176,7 +206,7 @@ const $=i=>document.getElementById(i), cv=$('cv'), g=cv.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // --- ustawienia i rekordy ---
-let S={song:'',lv:'medium',spd:5,off:0,vol:80,nof:false,kar:true,best:{},keys:null};
+let S={song:'',lv:'medium',spd:5,off:0,vol:80,nof:false,kar:true,fr:5,best:{},keys:null,keys4:null};
 try{S={...S,...JSON.parse(localStorage.getItem('materacci')||'{}')}}catch(e){}
 if(!LV[S.lv])S.lv='medium';
 // dawne nazwy piosenek i rekordów, sprzed folderu piosenki/
@@ -186,29 +216,36 @@ for(const k of Object.keys(LV)){
   if(S.best['rez-'+k]){S.best['rezerwisci-'+k]??=S.best['rez-'+k];delete S.best['rez-'+k]}
 }
 if(!SONGS[S.song])S.song=Object.keys(SONGS)[0];
-const bk=()=>S.song+'-'+S.lv;
+if(S.fr!=4)S.fr=5;
+// rekordy 4 torów trzymane osobno od 5
+const rk=id=>id+'-'+S.lv+(S.fr==4?'-4k':''), bk=()=>rk(S.song);
 const save=()=>{try{localStorage.setItem('materacci',JSON.stringify(S))}catch(e){}};
 // --- klawisze: można je zmienić w Ustawieniach ---
-const okK=k=>k&&Array.isArray(k.lanes)&&k.lanes.length==5&&[...k.lanes,k.turbo].every(x=>Array.isArray(x)&&typeof x[0]=='string'&&typeof x[1]=='string');
-if(!okK(S.keys))S.keys=JSON.parse(JSON.stringify(DEFK));
+const okK=(k,n)=>k&&Array.isArray(k.lanes)&&k.lanes.length==n&&[...k.lanes,k.turbo].every(x=>Array.isArray(x)&&typeof x[0]=='string'&&typeof x[1]=='string');
+const kopia=o=>JSON.parse(JSON.stringify(o));
+if(!okK(S.keys,5))S.keys=kopia(DEFK);
+if(!okK(S.keys4,4))S.keys4=kopia(DEFK4);
 const escK=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-let KEYS,LET,TKEY,TLAB,bindI=null;
+const cfg=()=>S.fr==4?S.keys4:S.keys; // zestaw klawiszy dla wybranej liczby torów
+let KEYS,LET,TKEY,TLAB,NL,bindI=null;
 function applyKeys(){
-  KEYS=S.keys.lanes.map(x=>x[0]);LET=S.keys.lanes.map(x=>x[1]);TKEY=S.keys.turbo[0];TLAB=S.keys.turbo[1];
-  $('keys').innerHTML=LET.map((l,i)=>`<b style="background:${COL[i]}">${escK(l)}</b>`).join('');
+  const K=cfg();NL=K.lanes.length;
+  KEYS=K.lanes.map(x=>x[0]);LET=K.lanes.map(x=>x[1]);TKEY=K.turbo[0];TLAB=K.turbo[1];
+  for(const[id,set]of[['kl5',S.keys],['kl4',S.keys4]])$(id).innerHTML=set.lanes.map((x,i)=>`<b style="background:${COL[i]}">${escK(x[1])}</b>`).join('');
   $('turboB').textContent=`Turbo (${TLAB.toLowerCase()})`;
-  $('binds').innerHTML=LET.map((l,i)=>`<button type="button" data-b="${i}" style="background:${COL[i]}" class="${bindI==i?'czeka':''}" aria-label="Tor ${i+1}: ${escK(l)}">${bindI==i?'…':escK(l)}</button>`).join('')
+  $('binds').style.gridTemplateColumns=`repeat(${NL},minmax(0,1fr)) minmax(0,2fr)`;
+  $('binds').innerHTML=LET.map((l,i)=>`<button type="button" data-b="${i}" style="background:${COL[i]}" class="${bindI===i?'czeka':''}" aria-label="Tor ${i+1}: ${escK(l)}">${bindI===i?'…':escK(l)}</button>`).join('')
     +`<button type="button" data-b="t" class="bt ${bindI=='t'?'czeka':''}">${bindI=='t'?'…':'Turbo: '+escK(TLAB)}</button>`;
 }
 applyKeys();
 $('binds').onclick=e=>{const b=e.target.closest('button');if(!b)return;bindI=b.dataset.b=='t'?'t':+b.dataset.b;applyKeys();$('bindTip').textContent='Naciśnij nowy klawisz (Esc anuluje)'};
-$('bindReset').onclick=()=>{bindI=null;S.keys=JSON.parse(JSON.stringify(DEFK));save();applyKeys();$('bindTip').textContent=''};
+$('bindReset').onclick=()=>{bindI=null;if(S.fr==4)S.keys4=kopia(DEFK4);else S.keys=kopia(DEFK);save();applyKeys();$('bindTip').textContent=''};
 const keyLab=e=>e.key==' '?'Spacja':e.key.length==1?e.key.toUpperCase():({ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓'}[e.key]||e.key);
 function bindKey(e){ // nowy klawisz dla wybranego toru albo turbo; zajęty klawisz zamienia się miejscami
   e.preventDefault();e.stopPropagation();
   if(e.code=='Escape'){bindI=null;applyKeys();$('bindTip').textContent='';return}
-  if(e.code=='KeyP'||e.code=='Tab'){$('bindTip').textContent='Tego klawisza nie można użyć (P to pauza).';return}
-  const all=[...S.keys.lanes,S.keys.turbo],cur=bindI=='t'?S.keys.turbo:S.keys.lanes[bindI],was=[...cur],j=all.findIndex(x=>x[0]==e.code);
+  if(e.code=='KeyP'||e.code=='KeyR'||e.code=='Tab'){$('bindTip').textContent='Tego klawisza nie można użyć (P to pauza, R to restart).';return}
+  const K=cfg(),all=[...K.lanes,K.turbo],cur=bindI=='t'?K.turbo:K.lanes[bindI],was=[...cur],j=all.findIndex(x=>x[0]==e.code);
   cur[0]=e.code;cur[1]=keyLab(e);if(j>=0&&all[j]!==cur){all[j][0]=was[0];all[j][1]=was[1]}
   bindI=null;save();applyKeys();$('bindTip').textContent='';
 }
@@ -234,23 +271,24 @@ $('sg').onclick=e=>{if(swip){swip=false;return}const t=e.target.closest('.tile')
 {let sx=null;$('sg').onpointerdown=e=>{sx=e.clientX;swip=false};$('sg').onpointerup=e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40){swip=true;krok(e.clientX<sx?1:-1)}sx=null}}
 const czas=t=>Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0');
 const gw=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const offTxt=ms=>(ms>0?'+':'')+ms+' ms';
 $('lv').innerHTML=Object.entries(LV).map(([k,v])=>`<label><input type="radio" name="lv" id="lv-${k}" value="${k}">${v}</label>`).join('');
 const showSet=()=>{
-  $('lv-'+S.lv).checked=true;karu();$('ttl').textContent='Guitar Star-mery';$('how').textContent=SG.how;
+  $('lv-'+S.lv).checked=true;$('fr-'+S.fr).checked=true;karu();$('how').textContent=SG.how;
   for(const k of['spd','off','vol'])$(k).value=S[k];
   $('nof').checked=S.nof;$('kary').checked=S.kar;
-  $('spdV').textContent=S.spd;$('offV').textContent=S.off+' ms';$('volV').textContent=S.vol+'%';
+  $('spdV').textContent=S.spd;$('offV').textContent=S.off+' ms';$('calB').textContent=`Kalibruj opóźnienie (${offTxt(S.off)})`;$('volV').textContent=S.vol+'%';
   const b=S.best[bk()];
   $('best').innerHTML=`<span>Czas: <b>${czas(LEN)}</b></span><span>Tempo: <b>${Math.round(60/SPB)} BPM</b></span><span>Nut: <b>${CHART[S.lv].length}</b></span>`
     +(b?`<span>Rekord: <b>${fmt(b.score)} pkt</b>, ${b.acc}%${b.s!=null?` <span class="gw" aria-label="${b.s} z 5 gwiazdek">${gw(b.s)}</span>`:''}</span>`:'<span>Rekordu jeszcze nie ma</span>');
-  for(const k in SONGS){const r=S.best[k+'-'+S.lv];$('rk-'+k).textContent=r?(r.s!=null?'★'.repeat(r.s)||'✓':'✓'):''}
-  $('menu').style.setProperty('--okl',`url("${SG.cover}")`);
+  for(const k in SONGS){const r=S.best[rk(k)];$('rk-'+k).textContent=r?(r.s!=null?'★'.repeat(r.s)||'✓':'✓'):''}
 };
 function useSong(){SG=SONGS[S.song];CHART=SG.chart;SPB=SG.spb;LEN=SG.len;document.body.className=S.song}
 useSong();
 const fmt=n=>Math.round(n).toLocaleString('pl-PL');
 showSet();
 $('lv').onchange=e=>{S.lv=e.target.value;save();showSet()};
+$('fr').onchange=e=>{S.fr=+e.target.value;bindI=null;save();applyKeys();showSet();size()};
 for(const k of['spd','off','vol'])$(k).oninput=e=>{S[k]=+e.target.value;save();showSet();if(master)master.gain.value=S.vol/118};
 $('kary').onchange=e=>{S.kar=e.target.checked;save()};
 $('nof').onchange=e=>{S.nof=e.target.checked;save()};
@@ -283,11 +321,14 @@ async function fetchAll(){
   tr.forEach(([n],i)=>raw[n]=r[i]);$('play').disabled=false;$('play').textContent='Graj';
 }
 fetchAll();
-async function prep(){
+async function initAc(){
   ac??=new (window.AudioContext||webkitAudioContext)({latencyHint:'interactive'});
   if(!master){master=ac.createGain();master.connect(ac.destination)}
   master.gain.value=S.vol/118;
   await ac.resume();
+}
+async function prep(){
+  await initAc();
   for(const n of Object.keys(SG.tracks))if(!buf[n]){buf[n]=await ac.decodeAudioData(raw[n]);raw[n]=null}
 }
 function stopSrc(){for(const s of src){s.onended=null;try{s.stop()}catch(e){}}src=[]}
@@ -312,8 +353,25 @@ function now(){
 
 // --- stan gry ---
 let turboAt=-99,TON=false,st='menu',N=[],head=0,score=0,streak=0,maxS=0,cnt,press=.6,turbo=0,turboEnd=-99,held=[0,0,0,0,0],flash=[0,0,0,0,0],holdN=[null,null,null,null,null],bub=[],T=-9,auto=false,phr=[];
+// Przekłada nuty z 5 torów na 4: zachowuje kierunek melodii, nie robi sztucznych powtórek
+// na jednym klawiszu i nie kładzie dwóch nut akordu (ani nuty na przytrzymaniu) w tym samym torze.
+function na4(nuty){
+  const out=[],trzyma=[-1,-1,-1,-1];let po=null,pn=0,akordT=-9,zajete=new Set();
+  for(const[t,l,d]of nuty){
+    if(t-akordT>=.02){akordT=t;zajete=new Set()}
+    let w=Math.round(l*.75);
+    if(po!==null){
+      if(l==po)w=pn;
+      else if(w==pn){const k=Math.sign(l-po);w=w+k>=0&&w+k<=3?w+k:w-k}
+    }
+    const wolny=x=>!zajete.has(x)&&trzyma[x]<t+.02;
+    if(!wolny(w)){w=[0,1,2,3].filter(wolny).sort((a,b)=>Math.abs(a-w)-Math.abs(b-w))[0];if(w===undefined)continue}
+    zajete.add(w);if(d)trzyma[w]=t+d;po=l;pn=w;out.push([t,w,d]);
+  }
+  return out;
+}
 function build(){
-  N=CHART[S.lv].map(([t,l,d])=>({t,l,d,s:0,ph:-1}));
+  N=(NL==4?na4(CHART[S.lv]):CHART[S.lv]).map(([t,l,d])=>({t,l,d,s:0,ph:-1}));
   // co 9 taktów fraza z gwiazdkami, 2 takty długości
   phr=[];const bar=SPB*4;
   for(let b=6;b*bar<LEN-20;b+=9){const id=phr.length,ns=N.filter(n=>n.t>=b*bar-.05&&n.t<(b+2)*bar-.05);if(ns.length>2){ns.forEach(n=>n.ph=id);phr.push({n:ns.length,hit:0,bad:false})}}
@@ -325,7 +383,7 @@ async function start(){
   try{await prep()}catch(e){st='menu';$('play').textContent='Nie udało się włączyć dźwięku, spróbuj ponownie';return}
   $('play').textContent='Graj';
   build();head=0;score=streak=maxS=0;cnt={perf:0,good:0,ok:0,miss:0};press=.6;turbo=0;turboEnd=-99;bub=[];
-  held.fill(0);flash.fill(-9);holdN.fill(null);auto=$('auto').checked;
+  held.fill(0);flash.fill(-9);holdN.fill(null);auto=$('auto').checked;errs=[];
   for(const p of['menu','pause','end'])$(p).hidden=true;
   setLy();kl=-2;$('kar').hidden=true;$('hud').hidden=false;document.activeElement?.blur();hud();startSrc();st='play';
 }
@@ -342,7 +400,7 @@ const base=()=>streak>=30?4:streak>=20?3:streak>=10?2:1, mult=()=>base()*(T<turb
 function say(t,c){const j=$('judge');j.textContent=t;j.style.color=c;j.classList.remove('hop');void j.offsetWidth;j.classList.add('hop')}
 function hit(n,dt){
   const a=Math.abs(dt),k=a<=WIN.perf?'perf':a<=WIN.good?'good':'ok';
-  n.s=1;cnt[k]++;streak++;maxS=Math.max(maxS,streak);
+  n.s=1;if(!auto)errs.push(dt);cnt[k]++;streak++;maxS=Math.max(maxS,streak);
   score+=(k=='perf'?100:k=='good'?70:40)*mult();press=Math.min(1,press+.022);duck(true);flash[n.l]=T;splash(n.l,k=='perf'?9:5);
   if(n.d){holdN[n.l]=n;n.from=T}
   if(n.ph>=0){const p=phr[n.ph];if(++p.hit==p.n&&!p.bad){turbo=Math.min(1,turbo+.34);say(turbo>=.5?'Turbo gotowe!':SG.up,'#ffd21f');hud();return}}
@@ -355,6 +413,7 @@ function miss(n){
 }
 function down(l){
   held[l]=1;if(st!='play'||auto)return;
+  T=now(); // czas z chwili naciśnięcia, nie z ostatniej klatki
   let b=null;
   for(let i=head;i<N.length&&N[i].t<T+WIN.ok;i++){const n=N[i];if(n.l==l&&!n.s&&Math.abs(n.t-T)<=WIN.ok){b=n;break}}
   if(b)hit(b,T-b.t);
@@ -376,19 +435,91 @@ function finish(ok){
   const rec=ok&&!auto&&score>(S.best[bk()]?.score||0);
   if(rec){S.best[bk()]={score:Math.round(score),acc,s};save()}
   $('endT').textContent=!ok?SG.fail:cnt.miss==0?'Bez pudła!':rec?'Nowy rekord!':SG.win;
-  $('endSong').innerHTML=`<img src="${escK(SG.cover)}" alt=""><div><b>${escK(SG.name)}</b><span>${escK(SG.by)} · ${LV[S.lv]}</span></div>`;
+  $('endSong').innerHTML=`<img src="${escK(SG.cover)}" alt=""><div><b>${escK(SG.name)}</b><span>${escK(SG.by)} · ${LV[S.lv]}${NL==4?' · 4 tory':''}</span></div>`;
   $('stars').textContent='★'.repeat(s)+'☆'.repeat(5-s);$('stars').setAttribute('aria-label',s+' z 5 gwiazdek');
   $('nums').innerHTML=[['Punkty',fmt(score)],['Trafione',acc+'%'],['Najdłuższa seria',maxS],['Idealnie',cnt.perf],['Dobrze i blisko',cnt.good+cnt.ok],['Pudła',ok?cnt.miss:N.length-h]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
+  czasy();
   $('tip').textContent=ok?LV[S.lv]+(auto?', pokaz':''):`${SG.far} ${Math.max(0,Math.floor(T/LEN*100))}% piosenki. W ustawieniach możesz wyłączyć przegraną.`;
   $('again2').focus();
 }
+
+// --- wyczucie czasu i kalibracja ---
+let errs=[],C=null;
+const MINOFF=-200,MAXOFF=500,PER=.75,IN=4,ILE=20;
+const mediana=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const ogranicz=v=>Math.max(MINOFF,Math.min(MAXOFF,Math.round(v)));
+function czasy(){ // po piosence: średni błąd trafień i gotowa poprawka
+  const b=$('fixOff');b.hidden=true;$('timing').textContent='';
+  if(auto||errs.length<20)return;
+  const m=Math.round(mediana(errs)*1000),nowa=ogranicz(S.off+m);
+  if(Math.abs(m)<15||nowa==S.off){$('timing').textContent=`Wyczucie czasu: w punkt (${offTxt(m)})`;return}
+  $('timing').textContent=`Trafiasz zwykle ${Math.abs(m)} ms za ${m>0?'późno':'wcześnie'}.`;
+  b.hidden=false;b.disabled=false;b.textContent=`Ustaw korektę na ${offTxt(nowa)}`;
+  b.onclick=()=>{S.off=nowa;save();showSet();b.disabled=true;b.textContent='Zapisane!'};
+}
+function calPlot(wynik){
+  const c=$('calPlot'),x=c.getContext('2d'),w=c.width,h=c.height,X=ms=>Math.round((ms+250)/750*w);
+  x.clearRect(0,0,w,h);x.font='11px Verdana,sans-serif';x.textAlign='center';
+  for(let ms=-200;ms<=400;ms+=100){x.fillStyle=ms?'#1d5c38':'#8fcca3';x.fillRect(X(ms),0,2,h-16);x.fillStyle='#8fcca3';x.fillText(ms,X(ms),h-3)}
+  x.fillStyle='#ffffff';(C?C.d:[]).forEach((d,i)=>x.fillRect(X(d*1000)-3,6+(i*11)%40,6,6));
+  if(wynik!=null){x.fillStyle='#ffe066';x.fillRect(X(wynik)-2,0,4,h-16)}
+}
+function calStop(){if(!C)return;C.tm.forEach(clearTimeout);C.out.disconnect();C.run=false;$('calPad').disabled=true}
+function calOpen(){
+  if(st!='menu')return;
+  st='cal';C=null;$('menu').hidden=true;$('cal').hidden=false;
+  $('calSave').hidden=true;$('calGo').hidden=false;$('calGo').textContent='Start';
+  $('calRes').textContent=`Teraz ustawione: ${offTxt(S.off)}`;calPlot();$('calGo').focus();
+}
+function calClose(){calStop();C=null;$('cal').hidden=true;$('menu').hidden=false;st='menu';showSet();$('calB').focus()}
+async function calStart(){
+  calStop();await initAc();if(st!='cal')return;
+  const out=ac.createGain(),t0=ac.currentTime+.6;out.connect(master);
+  C={t0,out,d:[],used:new Set(),run:true,tm:[]};
+  $('calSave').hidden=true;$('calGo').hidden=true;$('calPad').disabled=false;$('calPad').focus();calPlot();
+  for(let i=0;i<IN+ILE;i++){
+    const o=ac.createOscillator(),v=ac.createGain(),t=t0+i*PER;
+    o.type='square';o.frequency.value=i<IN?660:1320;
+    v.gain.setValueAtTime(.4,t);v.gain.exponentialRampToValueAtTime(.001,t+.06);
+    o.connect(v).connect(out);o.start(t);o.stop(t+.07);
+    C.tm.push(setTimeout(()=>{$('calRes').textContent=i<IN?`Rozbieg ${IN-i}…`:`Stukaj! ${i-IN+1} / ${ILE}`},(.6+i*PER)*1000));
+  }
+  C.tm.push(setTimeout(calEnd,(.6+(IN+ILE)*PER+.3)*1000));
+}
+function calTap(){
+  const p=$('calPad');p.classList.add('tap');setTimeout(()=>p.classList.remove('tap'),90);
+  if(!C||!C.run)return;
+  const t=ac.currentTime-(ac.outputLatency||ac.baseLatency||0), // ten sam zegar co w grze
+    k=Math.floor((t-C.t0+.25)/PER);
+  if(k<IN||k>=IN+ILE||C.used.has(k))return;
+  C.used.add(k);C.d.push(t-C.t0-k*PER);calPlot();
+}
+function calEnd(){
+  calStop();
+  $('calGo').hidden=false;$('calGo').textContent='Jeszcze raz';
+  const d=C.d,m=d.length?mediana(d):0,ok=d.filter(x=>Math.abs(x-m)<=.1);
+  if(ok.length<8){$('calRes').textContent='Za mało równych stuknięć, spróbuj jeszcze raz.';$('calGo').focus();return}
+  const sr=ok.reduce((a,x)=>a+x,0)/ok.length,rozrzut=Math.round(Math.sqrt(ok.reduce((a,x)=>a+(x-sr)**2,0)/ok.length)*1000),wynik=ogranicz(sr*1000);
+  calPlot(wynik);
+  $('calRes').innerHTML=`<b>${offTxt(wynik)}</b><br>${rozrzut<=35?'Równo, można zapisać.':'Trochę nierówno (±'+rozrzut+' ms), warto powtórzyć.'} Było: ${offTxt(S.off)}`;
+  const b=$('calSave');b.hidden=false;b.textContent=`Zapisz ${offTxt(wynik)}`;b.onclick=()=>{S.off=wynik;save();calClose()};b.focus();
+}
+function calKey(e){
+  if(e.code=='Escape'){e.preventDefault();calClose();return}
+  if(!C||!C.run||e.code=='Tab'||/^F\d/.test(e.code))return;
+  e.preventDefault();if(!e.repeat)calTap();
+}
+$('calB').onclick=calOpen;$('calGo').onclick=calStart;$('calQuit').onclick=calClose;
+$('calPad').onpointerdown=e=>{e.preventDefault();calTap()};
 
 // --- sterowanie ---
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(bindI!==null)return bindKey(e);
+  if(st=='cal')return calKey(e);
   if(st=='menu'&&!$('menu').hidden&&(e.code=='ArrowLeft'||e.code=='ArrowRight')&&document.activeElement?.type!='range'&&!document.activeElement?.closest?.('.seg')){e.preventDefault();krok(e.code=='ArrowLeft'?-1:1);$('sg').querySelector('.on')?.focus({preventScroll:true});return}
   const l=KEYS.indexOf(e.code);
+  if(e.code=='KeyR'&&l<0&&TKEY!='KeyR'&&['play','count','pause','end'].includes(st)){e.preventDefault();if(!e.repeat)start();return}
   if(st=='play'){
     if(l>=0){e.preventDefault();if(!e.repeat)down(l)}
     else if(e.code==TKEY){e.preventDefault();if(!e.repeat)fireTurbo()}
@@ -398,9 +529,9 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{const l=KEYS.indexOf(e.code);if(l>=0)up(l)});
 addEventListener('blur',()=>{for(let l=0;l<5;l++)up(l);pause()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(C&&C.run){calStop();$('calGo').hidden=false;$('calRes').textContent='Przerwane, kliknij Start.'}}});
 const ptr={};
-cv.addEventListener('pointerdown',e=>{if(st!='play')return;e.preventDefault();const l=Math.max(0,Math.min(4,Math.floor((e.clientX-(cx-HW))/(2*HW)*5)));ptr[e.pointerId]=l;down(l)});
+cv.addEventListener('pointerdown',e=>{if(st!='play')return;e.preventDefault();const l=Math.max(0,Math.min(NL-1,Math.floor((e.clientX-(cx-HW))/(2*HW)*NL)));ptr[e.pointerId]=l;down(l)});
 for(const v of['pointerup','pointercancel'])addEventListener(v,e=>{if(e.pointerId in ptr){up(ptr[e.pointerId]);delete ptr[e.pointerId]}});
 $('play').onclick=start;$('again1').onclick=start;$('again2').onclick=start;$('quit1').onclick=menu;$('quit2').onclick=menu;
 $('res').onclick=resume;$('pauseB').onclick=pause;$('turboB').onclick=e=>{e.currentTarget.blur();fireTurbo()};
@@ -411,6 +542,7 @@ const DEP=4.6; // głębia: 0 = linia trafień, 1 = daleko
 const pj=z=>1/(1+z*DEP), PY=z=>yT+(yH-yT)*(pj(z)-pj(1))/(1-pj(1));
 const PX=(u,z)=>cx+u*HW*(pj(z)*.94+.06);   // u: -1..1
 const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w*R;c.height=h*R;const x=c.getContext('2d');x.scale(R,R);f(x);return c};
+const lu=l=>-1+(2*l+1)/NL; // środek toru
 // Star-mery: gwiazdka z ikonki, siedzi na nutach z gwiazdką
 const STAR=new Image();STAR.onload=()=>size();STAR.src='starmery.png';
 const starOk=()=>STAR.complete&&STAR.naturalWidth>0;
@@ -425,24 +557,25 @@ function note(c,d,star){return mk(200,130,x=>{ // nuta: kolorowy krążek z bia�
 })}
 function size(){
   R=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;
-  cx=W/2;HW=Math.min(W*.47,H*.52,430);yT=H*.2;yH=H-Math.max(74,H*.13);
+  cx=W/2;HW=Math.min(W*.47,H*.52,430)*(NL==4?.86:1);yT=H*.2;yH=H-Math.max(74,H*.13);
   notes=COL.map((c,i)=>[note(c,DARK[i]),note(c,DARK[i],1)]);
   bg=mk(W,H,x=>{const q=x.createLinearGradient(0,0,0,H);q.addColorStop(0,'#138a43');q.addColorStop(1,'#062f17');x.fillStyle=q;x.fillRect(0,0,W,H)});
   trk=mk(W,H,x=>{ // tor z nutami
-    const n0=-.075;
+    const n0=-.075,w=2/NL;
     band(x,-1.06,1.06,n0,1,'#ffe066');
-    for(let i=0;i<5;i++){const a=-1+i*.4,b=a+.4;band(x,a,b,n0,1,'#0a2a17');band(x,a+.012,b-.012,n0,1,i%2?'#14402a':'#103622')}
+    for(let i=0;i<NL;i++){const a=-1+i*w,b=a+w;band(x,a,b,n0,1,'#0a2a17');band(x,a+.012,b-.012,n0,1,i%2?'#14402a':'#103622')}
   });
   floats=[];
 }
-function splash(l,n){const x=PX(-.8+l*.4,0);for(let i=0;i<n;i++)bub.push({x:x+(Math.random()-.5)*HW*.2,y:yH,vx:(Math.random()-.5)*260,vy:-160-Math.random()*300,a:1,r:3+Math.random()*7,c:Math.random()<.5?'#fff':COL[l]})}
+
+function splash(l,n){const x=PX(lu(l),0);for(let i=0;i<n;i++)bub.push({x:x+(Math.random()-.5)*HW*.2,y:yH,vx:(Math.random()-.5)*260,vy:-160-Math.random()*300,a:1,r:3+Math.random()*7,c:COL[l]})}
 function drawNote(l,z,star,al=1){
-  const w=(PX(.2,z)-PX(-.2,z))*1.02,h=w*.65;g.save();g.globalAlpha=al;g.translate(PX(-.8+l*.4,z),PY(z));
+  const w=(PX(1/NL,z)-PX(-1/NL,z))*1.02,h=w*.65;g.save();g.globalAlpha=al;g.translate(PX(lu(l),z),PY(z));
   if(TON)ell(g,0,0,w*.64,h*.68,'#ffd21f40');
   g.drawImage(notes[l][star?1:0],-w/2,-h*.5,w,h);g.restore();
 }
 function band(x,a,b,z1,z2,c){x.fillStyle=c;x.beginPath();x.moveTo(PX(a,z1),PY(z1));x.lineTo(PX(b,z1),PY(z1));x.lineTo(PX(b,z2),PY(z2));x.lineTo(PX(a,z2),PY(z2));x.fill()}
-function tail(l,a,b,c,w){const u=-.8+l*.4;band(g,u-w,u+w,a,b,c)}
+function tail(l,a,b,c,w){const u=lu(l);band(g,u-w,u+w,a,b,c)}
 function edge(u,z1,z2){g.beginPath();g.moveTo(PX(u,z1),PY(z1));g.lineTo(PX(u,z2),PY(z2));g.stroke()}
 function spark(x,y,r,c){g.fillStyle=c;g.beginPath();for(let i=0;i<8;i++){const q=i%2?r*.32:r,a=i*Math.PI/4;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()}
 let last=0;
@@ -450,7 +583,7 @@ function frame(ms){
   requestAnimationFrame(frame);
   const dt=Math.min(.05,(ms-last)/1000);last=ms;
   if(st=='play'){T=now();step(dt)}
-  draw(st=='menu'||st=='load'?ms/1000:T,dt);
+  draw(st=='menu'||st=='load'||st=='cal'?ms/1000:T,dt);
 }
 // Tekst wczytuje się sam z pliku o tej nazwie, leżącego na serwerze obok index.html.
 // Gdy go nie ma albo jest pusty, pasek z tekstem się nie pokazuje.
@@ -520,37 +653,39 @@ function step(dt){
   if(T>=LEN||(head>=N.length&&T>N[N.length-1].t+7))finish(true);
 }
 function draw(t,dt){
-  g.setTransform(R,0,0,R,0,0);g.drawImage(bg,0,0,W,H);
-  const beat=t/SPB,pul=calm?0:Math.max(0,1-(beat%1+1)%1*2.2),menuOn=st=='menu'||st=='load';
+  g.setTransform(R,0,0,R,0,0);
+  const beat=t/SPB,menuOn=st=='menu'||st=='load'||st=='cal';
   TON=!menuOn&&st!='end'&&t<turboEnd;
+  if(menuOn){g.fillStyle='#07140d';g.fillRect(0,0,W,H);return} // za menu samo jednolite tło
+  g.drawImage(bg,0,0,W,H);
   g.drawImage(trk,0,0,W,H);
   if(TON){ // turbo: tor pulsuje na złoto, krawędzie świecą
     g.globalAlpha=.08;band(g,-1.06,1.06,-.075,1,'#ffd21f');g.globalAlpha=1;
     g.save();g.shadowColor='#ffd21f';g.shadowBlur=8;g.strokeStyle='#ffd21f';g.lineWidth=4;g.lineCap='round';for(const s of[-1.08,1.08])edge(s,-.07,1);g.restore();
     if(!calm&&Math.random()<dt*6){const s=Math.random()<.5?-1.08:1.08,z=Math.random()*.9;bub.push({x:PX(s,z),y:PY(z),vx:(Math.random()-.5)*60,vy:-60-Math.random()*90,gr:-120,a:1,r:3+Math.random()*4*pj(z),c:'#ffe066',st:1})}
   }
-  for(const f of floats){const b=calm?0:Math.sin(beat*Math.PI/2+f.p);g.save();g.translate(f.x,f.y+b*6);g.rotate(b*.05);const s=f.s*(1+pul*.04);g.drawImage(f.c,-f.w*s/2,-f.h*s/2,f.w*s,f.h*s);g.restore()}
   const vis=2.9-S.spd*.22;  // ile sekund widać na torze
   const Z=q=>{const f=(q-t)/vis;return f<0?f*.35:f*(.35+.65*f)}; // równiejszy ruch w perspektywie
   // szwy na każdą miarę
   for(let b=Math.ceil(beat-.2);b*SPB<t+vis;b++){const z=Z(b*SPB);if(z>1||z<-.07)continue;g.strokeStyle=b%4?'#ffffff2b':'#ffffff80';g.lineWidth=(b%4?2:4)*pj(z)+.5;g.beginPath();g.moveTo(PX(-1,z),PY(z));g.lineTo(PX(1,z),PY(z));g.stroke()}
-  // pola trafienia
-  const rw=HW*.2,rh=rw*.56;
-  for(let l=0;l<5;l++){
-    if(held[l])tail(l,-.07,.9,COL[l]+'30',.18);
-    const x=PX(-.8+l*.4,0),k=held[l]?.9:1;
-    ell(g,x,yH+4,rw*.98*k,rh*k,'#06204a');ell(g,x,yH,rw*.98*k,rh*k,TON?'#ffd21f':'#fff');ell(g,x,yH,rw*.86*k,rh*.84*k,held[l]?COL[l]:DARK[l]);ell(g,x,yH,rw*.6*k,rh*.58*k,'#0b2a5b');
-    g.fillStyle='#fff';g.font=`bold ${rh*.8*Math.min(1,1.6/Math.max(1,LET[l].length))}px "Trebuchet MS",Verdana,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(LET[l],x,yH+1);
+  // pola trafienia: warstwowe prostokąty w kolorze toru
+  const rw=HW/NL,rh=rw*.56;
+  for(let l=0;l<NL;l++){
+    if(held[l])tail(l,-.07,.9,COL[l]+'30',.9/NL);
+    const x=PX(lu(l),0),k=held[l]?.9:1,pole=(w,h,dy,c)=>{g.fillStyle=c;g.fillRect(x-rw*w*k/2,yH+dy-rw*h*k/2,rw*w*k,rw*h*k)};
+    pole(1.8,.84,4,'#06204a');pole(1.8,.84,0,TON?'#ffd21f':COL[l]);pole(1.6,.68,0,held[l]?COL[l]:DARK[l]);pole(1.18,.5,0,'#0b2a5b');
+    g.fillStyle=COL[l];g.font=`bold ${rh*.8*Math.min(1,1.6/Math.max(1,LET[l].length))}px "Trebuchet MS",Verdana,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(LET[l],x,yH+1);
   }
   // nuty, od najdalszych
-  const list=menuOn?demo(t):N,h0=menuOn?0:head;let e=h0;while(e<list.length&&list[e].t<t+vis)e++;
-  for(let i=e-1;i>=h0;i--){const n=list[i];
-    if(n.d&&n.s!=2&&t<n.t+n.d){const on=holdN[n.l]==n,a=on?0:Math.max(-.06,Z(n.t)),b=Math.min(1,Z(n.t+n.d));if(b>a){tail(n.l,a,b,n.s==3?'#5b7299':DARK[n.l],.09);tail(n.l,a,b,n.s==3?'#8296b5':COL[n.l],.065);tail(n.l,a,b,'#ffffff70',.015)}}
+  let e=head;while(e<N.length&&N[e].t<t+vis)e++;
+  for(let i=e-1;i>=head;i--){const n=N[i];
+    if(n.d&&n.s!=2&&t<n.t+n.d){const on=holdN[n.l]==n,a=on?0:Math.max(-.06,Z(n.t)),b=Math.min(1,Z(n.t+n.d));if(b>a){tail(n.l,a,b,n.s==3?'#5b7299':DARK[n.l],.45/NL);tail(n.l,a,b,n.s==3?'#8296b5':COL[n.l],.325/NL);tail(n.l,a,b,'#ffffff70',.075/NL)}}
     if(n.s==1||n.s==3)continue;
     const z=Z(n.t);if(z<-.085)continue;
     drawNote(n.l,z,n.ph>=0&&!phr[n.ph]?.bad,n.s==2?.35:z>.88?(1-z)/.12:1);
   }
-  for(let l=0;l<5;l++){const a=(t-flash[l])/.22;if(st!='menu'&&a>=0&&a<1){g.globalAlpha=1-a;g.strokeStyle=TON?'#ffd21f':'#fff';g.lineWidth=8*(1-a)+1;g.beginPath();g.ellipse(PX(-.8+l*.4,0),yH,rw*(1+a*.7),rh*(1+a*.7),0,0,7);g.stroke();g.globalAlpha=1}}
+  // trafienie: rozchodząca się ramka w kolorze toru
+  for(let l=0;l<NL;l++){const a=(t-flash[l])/.22;if(a>=0&&a<1){const k=1+a*.6;g.globalAlpha=1-a;g.strokeStyle=TON?'#ffd21f':COL[l];g.lineWidth=8*(1-a)+1;g.strokeRect(PX(lu(l),0)-rw*1.8*k/2,yH-rw*.84*k/2,rw*1.8*k,rw*.84*k);g.globalAlpha=1}}
   bub=bub.filter(b=>(b.a-=dt*1.7)>0);for(const b of bub){b.vy+=(b.gr??700)*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;g.globalAlpha=b.a;if(b.st)spark(b.x,b.y,b.r,b.c);else ell(g,b.x,b.y,b.r,b.r,b.c)}g.globalAlpha=1;
   g.setTransform(R,0,0,R,0,0);
   if(TON){ // złota poświata na brzegach ekranu
@@ -561,9 +696,8 @@ function draw(t,dt){
     g.globalAlpha=(1-ta)*.15;g.fillStyle='#fff6c2';g.fillRect(0,0,W,H);
     g.globalAlpha=(1-ta)*.7;g.strokeStyle='#ffd21f';g.lineWidth=10*(1-ta)+2;g.beginPath();g.ellipse(cx,yH,ta*W*.9,ta*W*.45,0,0,7);g.stroke();g.globalAlpha=1;
   }
-  if(!menuOn&&st!='end')gauges();
+  if(st!='end')gauges();
 }
-const demo=t=>{const o=[];for(let b=Math.floor(t/SPB)-0;b<t/SPB+8;b++){if(b*SPB>=t)o.push({t:b*SPB,l:[0,2,4,1,3,0,3,2][((b%8)+8)%8],d:0,s:0,ph:-1})}return o};
 function gauges(){ // wskaźnik formy i pasek turbo
   const narrow=W/2-HW<110,r=narrow?26:Math.min(54,H*.075),x=narrow?r+16:Math.max(r+20,(cx-HW)*.42),y=narrow?Math.max(H*.2,172)+r+16:H*.33;
   ell(g,x,y+5,r+6,r+6,'#062f1766');ell(g,x,y,r+6,r+6,'#062f17');ell(g,x,y,r,r,'#fff');

@@ -120,6 +120,27 @@
 
     <aside id="boczna">
 
+      <div class="tadzioradio" id="radio">
+        <h2>Tadzio Radio <small>104.2 FM</small></h2>
+        <div class="radio-wyswietlacz">
+          <div class="radio-status"><span id="radio-status" role="status">WCIŚNIJ GRAJ</span></div>
+          <div class="radio-slupki" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="radio-sterowanie">
+          <button type="button" class="radio-przycisk radio-graj" id="radio-graj">▶ GRAJ</button>
+          <button type="button" class="radio-przycisk" id="radio-wycisz" aria-pressed="false">WYCISZ</button>
+          <label class="radio-glosnosc">VOL <input type="range" id="radio-glosnosc" min="0" max="100" value="70" aria-label="Głośność radia"></label>
+        </div>
+        <!-- miejsce na kolejne przyciski: usuń "disabled", nadaj id i podepnij w radio.js -->
+        <div class="radio-dodatkowe">
+          <button type="button" class="radio-przycisk" disabled title="Wkrótce!">– – –</button>
+          <button type="button" class="radio-przycisk" disabled title="Wkrótce!">– – –</button>
+          <button type="button" class="radio-przycisk" disabled title="Wkrótce!">– – –</button>
+          <button type="button" class="radio-przycisk" disabled title="Wkrótce!">– – –</button>
+        </div>
+        <audio id="radio-dzwiek" data-src="dzwieki/radio.mp3" preload="none" loop></audio>
+      </div>
+
       <div class="tadziotv">
         <h2>TadzioTV <small>NA ANTENIE</small></h2>
         <h3 class="tadziennik">TADZIENNIK INFORMACYJNY</h3>
@@ -289,6 +310,7 @@
 </div>
 
 <script src="wspolne.js"></script>
+<script src="radio.js"></script>
 <script>
 function _z(s) {
   s = 'pzh:' + s;
