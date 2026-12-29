@@ -2,7 +2,7 @@
 PIOSENKA({
   id: 'lodolamacz',                     // musi być taka sama jak nazwa folderu
   nazwa: 'Lodołamacz',
-  autor: 'Tomasz Niecik (wersja MIDI)',
+  autor: 'Tomasz Niecik',
   tempo: 0.444444,                 // sekundy na jedno uderzenie (60 / BPM)
   dlugosc: 198.5,                  // długość piosenki w sekundach
   wstep: 2.5,                 // ile sekund czekać, zanim ruszy muzyka

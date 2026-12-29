@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><title>Guitar Star-mery</title>
-<meta name="claude:search" content="Guitar Star-mery: gra rytmiczna w stylu Guitar Hero z trzema piosenkami: Materacci, Rezerwiści i Lodołamacz. Kolorowe nuty jadą po torze, a gracz trafia je klawiszami D F J K L lub dotykiem. Cztery poziomy trudności, turbo, mnożnik, gwiazdki i najlepsze wyniki. Rhythm game, note highway, keyboard.">
+<meta name="claude:search" content="Guitar Star-mery: gra rytmiczna w stylu Guitar Hero z czterema piosenkami: Materacci, Rezerwiści, Lodołamacz i Arab Money. Kolorowe nuty jadą po torze, a gracz trafia je klawiszami D F J K L lub dotykiem. Cztery poziomy trudności, turbo, mnożnik, gwiazdki i najlepsze wyniki. Rhythm game, note highway, keyboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--navy:#0b2a5b;--sun:#ffe066;--ziel:#0b5a2b;--ramka:#8fcca3;--mieta:#e8f8ee;--pool:#0b5a2b}
@@ -63,7 +63,7 @@ fieldset{border:0;padding:0;margin:12px 0 0}legend{padding:0;margin-bottom:5px;f
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .seg label{position:relative;display:grid;place-items:center;text-align:center;min-height:38px;border:1px solid var(--ramka);border-radius:4px;background:var(--mieta);color:var(--ziel);font-weight:bold;cursor:pointer;line-height:1.15}
 .seg label:hover{background:#d4f0de}
-.two{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.two label{padding:6px;align-content:center}.two small{display:block;font-size:10px;font-weight:normal;color:#555}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}.two label{padding:6px;align-content:center}.two small{display:block;font-size:10px;font-weight:normal;color:#555}
 .seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .seg label:has(:checked){background:linear-gradient(to bottom,#ffe066 0%,#ffc61a 50%,#f0a800 51%,#ffcc33 100%);border-color:#c98f00;color:#3a2a00}
 .seg label:has(:checked) small{color:#5a4300}
@@ -122,6 +122,7 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
 <script src="piosenki/materacci/piosenka.js"></script>
 <script src="piosenki/rezerwisci/piosenka.js"></script>
 <script src="piosenki/lodolamacz/piosenka.js"></script>
+<script src="piosenki/arab-money/piosenka.js"></script>
 <script>
 {
 // Piosenki są w folderze piosenki/, każda w swoim piosenka.js (instrukcja: piosenki/JAK-DODAC-PIOSENKE.txt).
