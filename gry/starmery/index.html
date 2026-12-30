@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><title>Guitar Star-mery</title>
-<meta name="claude:search" content="Guitar Star-mery: gra rytmiczna w stylu Guitar Hero z czterema piosenkami: Materacci, Rezerwiści, Lodołamacz i Arab Money. Retro pikselowa grafika, tryb 5 torów (D F J K L) i 4 torów (D F J K), kalibracja opóźnienia, cztery poziomy trudności, turbo, mnożnik, gwiazdki i najlepsze wyniki. Rhythm game, note highway, keyboard.">
+<meta name="claude:search" content="Guitar Star-mery: gra rytmiczna w stylu Guitar Hero z pięcioma piosenkami: Materacci, Rezerwiści, Lodołamacz, Arab Money i Byrds Mylk Attic. Retro pikselowa grafika, tryb 5 torów (D F J K L) i 4 torów (D F J K), kalibracja opóźnienia, pięć poziomów trudności z trybem POPIERDOLONY, turbo, mnożnik, gwiazdki i najlepsze wyniki. Rhythm game, note highway, keyboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--navy:#0b2a5b;--sun:#ffe066;--ziel:#0b5a2b;--ramka:#8fcca3;--mieta:#e8f8ee;--pool:#0b5a2b}
@@ -100,12 +100,29 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
 #pause .card,#end .card,#cal .card{width:min(500px,100%)}
 #pause,#end,#cal{background:#062f1799}
 .mbox{margin:auto;width:min(500px,100%)}
+/* panel ze wszystkimi piosenkami */
+#lista{background:#062f17}
+#lista .card{width:min(660px,100%)}
+#lista p{margin:0;text-align:center;font-size:11px;color:#555}
+#siatka{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px;padding:3px}
+.poz{width:min(clamp(130px,25vh,200px),calc(50% - 6px));display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 5px 7px;border:1px solid var(--ramka);border-radius:6px;background:var(--mieta);text-align:center;line-height:1.25;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.poz:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.poz.on{border-color:#c98f00;box-shadow:0 0 0 3px #ffc61a;background:#fff6c2}
+.poz img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:4px;margin-bottom:4px}
+.poz b{font:bold 14px "Trebuchet MS",Verdana,sans-serif;color:var(--ziel)}
+.poz span{font-size:10px;color:#555}
+.poz small{margin-top:auto;padding-top:2px;font-size:10px;color:#333}
+.poz em{min-height:2.5em;font-style:normal;font-size:10px;color:#555}
+.poz em i{font-style:normal;color:#f0a800;letter-spacing:1px}
 /* logo: jedyny pikselowy akcent */
 @font-face{font-family:PZHPixel;font-display:swap;src:url(font/press-start-2p-latin.woff2) format('woff2')}
 .logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:5px}
 .logo img{width:42px;height:42px;flex:none}
 .logo h1{font:normal clamp(16px,4.6vw,24px)/1.3 PZHPixel,"Trebuchet MS",sans-serif;text-transform:uppercase;text-align:center;color:var(--sun);text-shadow:3px 3px 0 #062f17}
 .seg.dwa{grid-template-columns:1fr 1fr}
+/* poziom POPIERDOLONY: osobny, czerwony pasek pod resztą */
+#lv label:has([value=popierdolony]){grid-column:1/-1;border-color:#900;background:#ffe9e9;color:#b00000;text-transform:uppercase;letter-spacing:3px}
+#lv label:has([value=popierdolony]:checked){background:linear-gradient(to bottom,#ff5a5a 0%,#e01010 50%,#c00000 51%,#e02020 100%);border-color:#900;color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.4)}
 .seg.dwa label{grid-auto-flow:column;justify-content:center;gap:8px}
 .kl{display:flex;gap:3px}
 .kl b{min-width:20px;height:20px;padding:0 3px;border:1px solid #0a4a24;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#222}
@@ -139,6 +156,7 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
   </div>
   <div class="ktyt" aria-live="polite"><b id="sgT"></b><span id="sgA"></span></div>
   <div class="kropki" id="dots" aria-hidden="true"></div>
+  <button type="button" class="alt" id="listaB"></button>
   <div class="info" id="best"></div>
   <fieldset><legend>Poziom</legend><div class="seg" id="lv"></div></fieldset>
   <fieldset><legend>Tory</legend><div class="seg dwa" id="fr">
@@ -161,6 +179,9 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
   </details>
  </div>
 </div></main>
+<div class="panel" id="lista" hidden><div class="card"><h2>Wszystkie piosenki</h2>
+ <p id="listaOpis"></p><div id="siatka"></div>
+ <button type="button" class="alt" id="listaQuit">Wróć do menu</button></div></div>
 <div class="panel" id="pause" hidden><div class="card"><h2>Pauza</h2>
  <button class="go" id="res">Graj dalej</button><button class="alt" id="again1">Od początku (R)</button><button class="alt" id="quit1">Menu</button></div></div>
 <div class="panel" id="end" hidden><div class="card"><h2 id="endT"></h2><div class="endSong" id="endSong"></div><div id="stars"></div>
@@ -182,17 +203,53 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
 <script src="piosenki/rezerwisci/piosenka.js"></script>
 <script src="piosenki/lodolamacz/piosenka.js"></script>
 <script src="piosenki/arab-money/piosenka.js"></script>
+<script src="piosenki/byrds-mylk-attic/piosenka.js"></script>
 <script>
 {
 // Piosenki są w folderze piosenki/, każda w swoim piosenka.js (instrukcja: piosenki/JAK-DODAC-PIOSENKE.txt).
 // Teksty wspólne dla wszystkich piosenek:
 const STD={how:'Wciśnij klawisz, gdy nuta dojedzie do linii. Długie nuty przytrzymaj. Traf wszystkie nuty z gwiazdką, żeby naładować turbo.',
   meter:'Forma',fail:'Koniec gry',win:'Piosenka zaliczona!',far:'Udało się dojść do',load:'Wczytuję…',up:'Turbo +1'};
+// POPIERDOLONY: poziom robiony z eksperta, więc ma go każda piosenka (własny można wpisać w nuty.popierdolony).
+// Dokłada akordy (na początku taktu potrójne) i nuty między nutami, co szesnastkę, schodkami po torach.
+function popier(nuty,spb){
+  const q=spb/4,on=[];
+  for(const[t,l,d]of nuty){const o=on[on.length-1];if(o&&t-o.t<.02)o.n.push([l,d]);else on.push({t,n:[[l,d]]})}
+  const out=[],trzyma=[0,0,0,0,0]; // do kiedy tor jest zajęty przytrzymaniem
+  let przed=[],kier=1;
+  on.forEach((o,i)=>{
+    const a=on[i-1],b=on[i+1],s=Math.round(o.t/q),luz=(!a||o.t-a.t>q*1.5)&&(!b||b.t-o.t>q*1.5);
+    // akord: nowe tory nie mogą być trzymane ani zaraz obok w czasie powtarzać klawisza
+    const ile=luz?(s%16==0?3:s%4==0?2:1):1,zle=new Set([...(a&&o.t-a.t<q*2.5?przed:[]),...(b&&b.t-o.t<q*2.5?b.n.map(n=>n[0]):[])]);
+    for(const k of[2,-2,1,-1,3,-3,4,-4]){
+      if(o.n.length>=ile)break;
+      const l=o.n[0][0]+(i%2?-k:k);
+      if(l>=0&&l<=4&&!zle.has(l)&&trzyma[l]<=o.t&&!o.n.some(n=>n[0]==l))o.n.push([l,0]);
+    }
+    for(const[l,d]of o.n.sort((x,y)=>x[0]-y[0])){out.push([o.t,l,d]);if(d)trzyma[l]=o.t+d}
+    przed=o.n.map(n=>n[0]);
+    if(!b)return;
+    // dostawki: co drugi takt pełne serie szesnastek, w pozostałych tylko ósemki
+    const wolne=Math.min(3,Math.round((b.t-o.t)/q)-1),seria=Math.floor(o.t/(spb*4))%2;
+    let l=przed[przed.length-1];
+    for(let k=1;k<=wolne;k++){
+      const t=o.t+k*q;
+      if((!seria&&k!=2)||b.t-t<q*.7||trzyma.some(x=>x>t+.01))continue;
+      const ostatnia=b.t-t<q*1.5,nie=x=>przed.includes(x)||ostatnia&&b.n.some(n=>n[0]==x);
+      let x=l;
+      for(let proba=0;proba<10;proba++){if(x+kier<0||x+kier>4)kier=-kier;x+=kier;if(!nie(x))break}
+      if(nie(x))continue;
+      out.push([+t.toFixed(3),x,0]);przed=[x];l=x;
+    }
+  });
+  return out;
+}
 const SONGS={};
 for(const p of window.PIOSENKI||[]){
   const lv=['easy','medium','hard','expert'],ch={};
   // brakujący poziom bierze nuty z najbliższego, który jest
   lv.forEach((k,i)=>{ch[k]=p.nuty[k]||p.nuty[[...lv.slice(0,i).reverse(),...lv.slice(i+1)].find(x=>p.nuty[x])]||[]});
+  ch.popierdolony=p.nuty.popierdolony||popier(ch.expert,p.tempo);
   SONGS[p.id]={...STD,id:p.id,name:p.nazwa,by:p.autor||'',chart:ch,ly:p.tekst||[],cover:p.okladka?`piosenki/${p.id}/${p.okladka}`:'starmery.png',spb:p.tempo,len:p.dlugosc,start:p.wstep??.25,
     tracks:p.podklad?{lead:p.melodia,back:p.podklad}:{lead:p.melodia}};
 }
@@ -200,7 +257,7 @@ let SG,CHART,SPB,LEN;
 const DEFK={lanes:[['KeyD','D'],['KeyF','F'],['KeyJ','J'],['KeyK','K'],['KeyL','L']],turbo:['Space','Spacja']}; // domyślne klawisze: [kod, napis]
 const DEFK4={lanes:[['KeyD','D'],['KeyF','F'],['KeyJ','J'],['KeyK','K']],turbo:['Space','Spacja']};
 const COL=['#f4364c','#ffd21f','#35e3ee','#ff8a1f','#ff6fc4'], DARK=['#a5152b','#c99300','#0b94a8','#b95400','#b92f84'];
-const LV={easy:'Łatwy',medium:'Średni',hard:'Trudny',expert:'Ekspert'};
+const LV={easy:'Łatwy',medium:'Średni',hard:'Trudny',expert:'Ekspert',popierdolony:'Popierdolony'};
 const WIN={perf:.045,good:.09,ok:.135};
 const $=i=>document.getElementById(i), cv=$('cv'), g=cv.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -294,6 +351,28 @@ $('kary').onchange=e=>{S.kar=e.target.checked;save()};
 $('nof').onchange=e=>{S.nof=e.target.checked;save()};
 
 delete S.txt;save();
+
+// --- panel ze wszystkimi piosenkami ---
+function listaOpen(){
+  if(st!='menu')return;
+  $('listaOpis').textContent=`Rekordy: ${LV[S.lv]}, ${S.fr} ${S.fr==4?'tory':'torów'}. Kliknij piosenkę, żeby ją wybrać.`;
+  $('siatka').innerHTML=IDS.map(k=>{const v=SONGS[k],r=S.best[rk(k)];return `<button type="button" class="poz${k==S.song?' on':''}" data-k="${k}" aria-current="${k==S.song}"><img src="${escK(v.cover)}" alt=""><b>${escK(v.name)}</b><span>${escK(v.by)}</span><small>${czas(v.len)} · ${Math.round(60/v.spb)} BPM</small><em>${r?`${r.s!=null?`<i>${gw(r.s)}</i><br>`:''}${fmt(r.score)} pkt`:'bez rekordu'}</em></button>`}).join('');
+  $('menu').hidden=true;$('lista').hidden=false;
+  $('siatka').querySelector('.on').focus();
+}
+function listaClose(){$('lista').hidden=true;$('menu').hidden=false;$('listaB').focus()}
+function listaKey(e){ // strzałki chodzą po okładkach, Esc zamyka; Enter i spacja klikają same
+  if(e.code=='Escape'){e.preventDefault();listaClose();return}
+  const t=[...$('siatka').children],wRzedzie=t.filter(x=>x.offsetTop==t[0].offsetTop).length;
+  const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-wRzedzie,ArrowDown:wRzedzie}[e.code];
+  if(!d)return;
+  e.preventDefault();
+  const i=t.indexOf(document.activeElement);
+  t[i<0?0:Math.max(0,Math.min(t.length-1,i+d))].focus();
+}
+$('listaB').textContent=`Wszystkie piosenki (${IDS.length})`;
+$('listaB').onclick=listaOpen;$('listaQuit').onclick=listaClose;
+$('siatka').onclick=e=>{const t=e.target.closest('.poz');if(!t)return;listaClose();pick(t.dataset.k);$('sg').querySelector('.on').focus({preventScroll:true})};
 
 // --- dźwięk: dwie ścieżki, melodia cichnie po pudle ---
 let ac,master,leadG,buf={},raw={},src=[],t0=0,lat=0;
@@ -517,6 +596,7 @@ addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(bindI!==null)return bindKey(e);
   if(st=='cal')return calKey(e);
+  if(!$('lista').hidden)return listaKey(e);
   if(st=='menu'&&!$('menu').hidden&&(e.code=='ArrowLeft'||e.code=='ArrowRight')&&document.activeElement?.type!='range'&&!document.activeElement?.closest?.('.seg')){e.preventDefault();krok(e.code=='ArrowLeft'?-1:1);$('sg').querySelector('.on')?.focus({preventScroll:true});return}
   const l=KEYS.indexOf(e.code);
   if(e.code=='KeyR'&&l<0&&TKEY!='KeyR'&&['play','count','pause','end'].includes(st)){e.preventDefault();if(!e.repeat)start();return}

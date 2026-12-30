@@ -27,6 +27,8 @@ JAK DODAĆ NOWĄ PIOSENKĘ DO GUITAR STAR-MERY
                 Tor 0 to pierwszy klawisz (domyślnie D), tor 4 ostatni (L).
                 Długość 0 = zwykła nuta. Nuty muszą być po kolei według czasu.
                 Brakujący poziom gra weźmie z najbliższego, który jest.
+               Poziom POPIERDOLONY gra robi sama z eksperta (chyba że dopiszesz
+               własne nuty pod nazwą popierdolony).
                Tryb 4 torów gra przekłada z tych 5 sama, nic nie trzeba dopisywać.
      tekst    – możesz zostawić pusty: tekst: []
 
