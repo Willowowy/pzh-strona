@@ -1,5 +1,19 @@
 {
   "rules": {
+    "niecik": {
+      "$tablica": {
+        ".read": true,
+        ".indexOn": "m",
+        "$nick": {
+          ".write": "$tablica.matches(/^(wyniki|test)$/) && newData.exists() && (!data.exists() || newData.child('m').val() > data.child('m').val())",
+          ".validate": "newData.hasChildren(['nick', 'm', 'kiedy'])",
+          "nick": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16" },
+          "m": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 5000" },
+          "kiedy": { ".validate": "newData.isNumber() && newData.val() <= now" },
+          "$inne": { ".validate": false }
+        }
+      }
+    },
     "wyniki": {
       "$piosenka": {
         "$deska": {

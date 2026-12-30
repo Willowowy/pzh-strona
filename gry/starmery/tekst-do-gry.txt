@@ -321,148 +321,148 @@
 [Lodołamacz]
 
 # 0:14, sylab: 10
-1: 
+1: To Lodołamacz, oni tak wołają
 
 # 0:17, sylab: 12
-2: 
+2: Superbohatera, panny uwielbiają
 
 # 0:21, sylab: 11
-3: 
+3: To Lodołamacz, złodziej twego serca
 
 # 0:24, sylab: 11
-4: 
+4: W jego oczach jesteś zawsze najpiękniejsza
 
 # 0:28, sylab: 10
-5: 
+5: Lodołamacz, pożeracz pięknych ust
 
 # 0:32, sylab: 9
-6: 
+6: Lodołamacz, złodziej damskich serc
 
 # 0:36, sylab: 10
-7: 
+7: Lodołamacz nie porzuci
 
 # 0:39, sylab: 9
-8: 
+8: On nie zdradzi, mocno kocha
 
 # 0:42, sylab: 12
-9: 
+9: Męstwo i odwaga to jest jego znak
 
 # 0:46, sylab: 12
-10: 
+10: Zawsze z tobą szczery, nie ma żadnych wad
 
 # 0:49, sylab: 10
-11: 
+11: To Lodołamacz, oni tak wołają
 
 # 0:53, sylab: 12
-12: 
+12: Superbohatera, panny uwielbiają
 
 # 0:56, sylab: 11
-13: 
+13: To Lodołamacz, złodziej twego serca
 
 # 1:00, sylab: 11
-14: 
+14: W jego oczach jesteś zawsze najpiękniejsza
 
 # 1:04, sylab: 10
-15: 
+15: To Lodołamacz, oni tak wołają
 
 # 1:07, sylab: 12
-16: 
+16: Superbohatera, panny uwielbiają
 
 # 1:11, sylab: 11
-17: 
+17: To Lodołamacz, złodziej twego serca
 
 # 1:14, sylab: 11
-18: 
+18: W jego oczach jesteś zawsze najpiękniejsza
 
 # 1:32, sylab: 9
-19: 
+19: Chodź tu tuż tuż, chodź tu do mnie już
 
 # 1:36, sylab: 10
-20: 
+20: Chodź tu, bądź zawsze przy mnie blisko
 
 # 1:39, sylab: 9
-21: 
+21: Chodź tu tuż tuż, aż posypie kurz
 
 # 1:43, sylab: 9
-22: 
+22: Chodź tu, kochaj mnie ponad wszystko
 
 # 1:46, sylab: 9
-23: 
+23: Chodź tu tuż tuż, chodź tu do mnie już
 
 # 1:50, sylab: 10
-24: 
+24: Chodź tu, bądź zawsze przy mnie blisko
 
 # 1:53, sylab: 9
-25: 
+25: Chodź tu tuż tuż, aż posypie kurz
 
 # 1:57, sylab: 9
-26: 
+26: Chodź tu, kochaj mnie ponad wszystko
 
 # 2:00, sylab: 12
-27: 
+27: Męstwo i odwaga to jest jego znak
 
 # 2:04, sylab: 12
-28: 
+28: Zawsze z tobą szczery, nie ma żadnych wad
 
 # 2:08, sylab: 10
-29: 
+29: To Lodołamacz, oni tak wołają
 
 # 2:11, sylab: 12
-30: 
+30: Superbohatera, panny uwielbiają
 
 # 2:15, sylab: 11
-31: 
+31: To Lodołamacz, złodziej twego serca
 
 # 2:18, sylab: 11
-32: 
+32: W jego oczach jesteś zawsze najpiękniejsza
 
 # 2:22, sylab: 8
-33: 
+33: A-a-a-a, najpiękniejsza
 
 # 2:26, sylab: 8
-34: 
+34: A-a-a-a, najpiękniejsza
 
 # 2:29, sylab: 8
-35: 
+35: A-a-a-a, najpiękniejsza
 
 # 2:33, sylab: 3
-36: 
+36: A-a-a
 
 # 2:36, sylab: 10
-37: 
+37: To Lodołamacz, oni tak wołają
 
 # 2:40, sylab: 12
-38: 
+38: Superbohatera, panny uwielbiają
 
 # 2:43, sylab: 11
-39: 
+39: To Lodołamacz, złodziej twego serca
 
 # 2:47, sylab: 11
-40: 
+40: W jego oczach jesteś zawsze najpiękniejsza
 
 # 2:50, sylab: 10
-41: 
+41: To Lodołamacz, oni tak wołają
 
 # 2:54, sylab: 12
-42: 
+42: Superbohatera, panny uwielbiają
 
 # 2:57, sylab: 11
-43: 
+43: To Lodołamacz, złodziej twego serca
 
 # 3:01, sylab: 11
-44: 
+44: W jego oczach jesteś zawsze najpiękniejsza
 
 # 3:04, sylab: 9
-45: 
+45: Chodź tu tuż tuż, chodź tu do mnie już
 
 # 3:08, sylab: 9
-46: 
+46: Chodź tu tuż tuż, chodź tu do mnie już
 
 # 3:12, sylab: 9
-47: 
+47: Chodź tu tuż tuż, chodź tu do mnie już
 
 # 3:15, sylab: 4
-48:
+48: Chodź tu tuż tuż
 
 [Arab Money]
 

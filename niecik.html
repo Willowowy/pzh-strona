@@ -98,6 +98,11 @@
                 <div class="cn-wynik-tytul">NIECIK POLECIAŁ</div>
                 <div class="cn-metry" id="cn-metry">0,0 m</div>
                 <div class="cn-rekord" id="cn-rekord-info"></div>
+                <form class="cn-wpis" id="cn-wpis" hidden>
+                  <input id="cn-nick" maxlength="16" placeholder="Twoja ksywka" aria-label="Twoja ksywka" autocomplete="nickname" spellcheck="false" enterkeyhint="send">
+                  <button id="cn-wpisz">WPISZ NA TABLICĘ</button>
+                </form>
+                <div class="cn-wpis-info" id="cn-wpis-info" role="status"></div>
                 <button type="button" class="cn-guzik" id="cn-znowu">JESZCZE RAZ</button>
               </div>
 
@@ -122,6 +127,13 @@
     </main>
 
     <aside id="boczna">
+
+      <div class="tadzioramka" id="tablica">
+        <h2>Tablica wyników <small>TOP 10</small></h2>
+        <div class="srodek">
+          <ol id="tab-lista" aria-live="polite"></ol>
+        </div>
+      </div>
 
       <div class="info-box">
         <h2>Tablica Związku <small>INFO</small></h2>
@@ -174,6 +186,7 @@
 </div>
 
 <script src="wspolne.js"></script>
+<script src="niecik-tablica.js"></script>
 <script>
 (function () {
 
@@ -195,11 +208,14 @@
   function ustawNiecika() { niecik.style.transform = 'translate(' + N.x + 'px,' + N.y + 'px) rotate(' + N.r + 'deg)'; }
   function ustawReke() { reka.style.transform = 'translate(' + R.x + 'px,' + R.y + 'px) rotate(' + R.r + 'deg)'; }
   function wymiary() { return { w: scena.clientWidth, h: scena.clientHeight }; }
+  // na wąskim ekranie (telefon) Niecik i ręka są mniejsi i stoją dalej od siebie, żeby było miejsce na zamach
+  function wasko() { var w = scena.clientWidth < 480; scena.classList.toggle('wasko', w); return w; }
 
   function wstep() {
     wyczyscTimery();
     stan = 'wstep';
     var s = wymiary();
+    wasko();
     $('cn-wynik').hidden = true; $('cn-okazja').hidden = true; dymek.hidden = true; reka.hidden = true;
     $('cn-wstep').hidden = false;
     scena.classList.add('na-wstepie');
@@ -216,7 +232,7 @@
     $('cn-wstep').hidden = true;
     $('cn-wynik').hidden = true;
     scena.classList.remove('na-wstepie');
-    N = { x: 60, y: 10, r: 0 }; ustawNiecika();
+    N = { x: wasko() ? 8 : 60, y: 10, r: 0 }; ustawNiecika();
     var napis = $('cn-okazja');
     napis.hidden = false;
     napis.classList.remove('pokaz'); void napis.offsetWidth; napis.classList.add('pokaz');
@@ -226,9 +242,9 @@
   var startReki = {};
   function gra() {
     stan = 'gra';
-    var s = wymiary();
+    var s = wymiary(), odBrzegu = wasko() ? 10 : 40;
     reka.hidden = false;
-    startReki = { x: s.w - reka.offsetWidth - 40, y: s.h / 2 - reka.offsetHeight / 2 - 20 };
+    startReki = { x: s.w - reka.offsetWidth - odBrzegu, y: s.h / 2 - reka.offsetHeight / 2 - 20 };
     R = { x: startReki.x, y: startReki.y, r: 0 }; ustawReke();
     dymek.hidden = false;
   }
@@ -291,7 +307,7 @@
   function chlast(v) {
     trzyma = false;
     reka.classList.remove('trzymana');
-    var x = N.x + niecik.offsetWidth * 0.6, y = N.y + 60;
+    var x = Math.max(100, N.x + niecik.offsetWidth * 0.6), y = N.y + 60; // napis nie ucieka za lewą krawędź
 
     if (v < MIN_PREDKOSC) {
       napis('ZA SŁABO!', x, y);
@@ -328,6 +344,34 @@
     })(poprzedni);
   }
 
+  // wpis na tablicę wyników (ramka obok gry): jeden na rzut
+  var rzut = null, nrRzutu = 0;
+  function nickZapisany() { try { return localStorage.getItem('pzh-niecik-nick') || ''; } catch (e) { return ''; } }
+  $('cn-wpis').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var nick = $('cn-nick').value.trim().replace(/\s+/g, ' ').slice(0, 16), m = rzut, nr = nrRzutu;
+    if (!nick || !m) { $('cn-nick').focus(); return; }
+    rzut = null;
+    $('cn-wpis-info').textContent = 'Wysyłam…';
+    try {
+      var r = await RANKING_NIECIKA.dodaj(nick, m);
+      try { localStorage.setItem('pzh-niecik-nick', nick); } catch (er) {}
+      if (nr !== nrRzutu) return; // odpowiedź przyszła, gdy trwa już następny rzut
+      var miejsce = r.miejsce ? r.miejsce + '. miejsce' : '';
+      if (r.lepszy) {
+        $('cn-wpis').hidden = true;
+        $('cn-wpis-info').textContent = 'Wpisane! ' + nick + (miejsce && ': ' + miejsce);
+      } else {
+        rzut = m;
+        $('cn-wpis-info').textContent = nick + ' ma już lepszy rzut: ' + RANKING_NIECIKA.metry(r.m) + (miejsce && ', ' + miejsce);
+      }
+    } catch (er) {
+      if (nr !== nrRzutu) return;
+      rzut = m;
+      $('cn-wpis-info').textContent = 'Nie udało się zapisać, spróbuj jeszcze raz.';
+    }
+  });
+
   function koniec(odleglosc) {
     stan = 'wynik';
     niecik.hidden = true; reka.hidden = true; dymek.hidden = true;
@@ -339,6 +383,9 @@
         $('cn-rekord').textContent = metry(rekord);
       }
       $('cn-rekord-info').textContent = '';
+      $('cn-wpis-info').textContent = '';
+      $('cn-wpis').hidden = true;
+      rzut = odleglosc; nrRzutu++;
       $('cn-wynik').hidden = false;
 
       var start = performance.now(), czas = 1200;
@@ -347,6 +394,10 @@
         $('cn-metry').textContent = metry(odleglosc * p);
         if (p < 1) { requestAnimationFrame(licz); return; }
         $('cn-rekord-info').textContent = nowy ? '★ NOWY REKORD! ★' : 'Rekord: ' + metry(rekord);
+        $('cn-nick').value = nickZapisany();
+        $('cn-wpis').hidden = false;
+        // z myszką od razu można pisać; na telefonie klawiatura nie wyskakuje sama
+        if (matchMedia('(pointer: fine)').matches) $(nickZapisany() ? 'cn-wpisz' : 'cn-nick').focus({ preventScroll: true });
       })(start);
     }, 1200);
   }

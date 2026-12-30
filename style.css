@@ -388,14 +388,15 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
 .tadziotv .tadziennik::before, .tadziotv .tadziennik::after { content: " ★ "; color: var(--tadzio); }
 
 /* ---------- Tadzio Radio ---------- */
-.tadzioradio {
+/* .tadzioramka: zwykła ramka w tym samym stylu (boczna kolumna na starmery.html) */
+.tadzioradio, .tadzioramka {
   background: var(--tadzio-jasny);
   border: 2px solid var(--tadzio);
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 0 8px rgba(92,200,255,.6);
 }
-.tadzioradio h2 {
+.tadzioradio h2, .tadzioramka h2 {
   margin: 0;
   padding: 6px 10px;
   display: flex;
@@ -408,7 +409,7 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
   text-shadow: 0 1px 2px rgba(0,60,100,.6);
   background: linear-gradient(to bottom, #a8e4ff 0%, #5cc8ff 50%, #33b4f5 51%, #6fd0ff 100%);
 }
-.tadzioradio h2 small {
+.tadzioradio h2 small, .tadzioramka h2 small {
   padding: 1px 5px;
   font-size: 9px;
   font-style: normal;
@@ -570,13 +571,17 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
 .info-sekcja .srodek { padding: 10px; }
 .info-przewijane .uwaga { margin: 10px; }
 
+.tadzioramka .srodek { padding: 10px; }
+#tablica .srodek { background: #fff; border-top: 2px solid var(--tadzio); }
+.tadzioramka .spolecznosc img { filter: hue-rotate(60deg) saturate(1.2) brightness(1.15); }
+
 /* tablica wyników gry (starmery.html) */
 .tab-wybor { display: flex; flex-wrap: wrap; gap: 5px; }
-.tab-wybor select { flex: 1; min-width: 0; height: 26px; font-family: inherit; font-size: 11px; color: var(--tekst); background: #fff; border: 1px solid var(--ramka); border-radius: 3px; }
+.tab-wybor select { flex: 1; min-width: 0; height: 26px; font-family: inherit; font-size: 11px; color: var(--tekst); background: #fff; border: 1px solid var(--tadzio); border-radius: 3px; }
 .tab-wybor select:first-child { flex: 1 0 100%; font-weight: bold; }
 #tab-lista { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: miejsce; }
-#tab-lista li { display: flex; align-items: center; gap: 7px; padding: 4px 6px; border-bottom: 1px dotted var(--ramka); counter-increment: miejsce; }
-#tab-lista li::before { content: counter(miejsce); flex: none; display: grid; place-items: center; width: 20px; height: 20px; font-size: 10px; font-weight: bold; color: #222; background: var(--mieta); border: 1px solid var(--ramka); border-radius: 50%; }
+#tab-lista li { display: flex; align-items: center; gap: 7px; padding: 4px 6px; border-bottom: 1px dotted var(--tadzio); counter-increment: miejsce; }
+#tab-lista li::before { content: counter(miejsce); flex: none; display: grid; place-items: center; width: 20px; height: 20px; font-size: 10px; font-weight: bold; color: #222; background: var(--tadzio-jasny); border: 1px solid var(--tadzio); border-radius: 50%; }
 #tab-lista li:nth-child(1)::before { background: #ffd21f; border-color: #c98f00; }
 #tab-lista li:nth-child(2)::before { background: #dfe6ea; border-color: #93a0a8; }
 #tab-lista li:nth-child(3)::before { background: #f0b27a; border-color: #b0672a; }
@@ -1025,6 +1030,10 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
 }
 .cn-reka.trzymana { cursor: grabbing; }
 .cn-reka.wraca { transition: transform .35s ease-out; }
+.cn-scena.wasko .cn-niecik { width: 110px; height: 234px; }
+.cn-scena.wasko .cn-reka { width: 84px; height: 97px; }
+.cn-scena.wasko .cn-dymek { top: 6px; right: 6px; transform: scale(.65); transform-origin: top right; }
+.cn-scena.wasko .cn-okazja { left: 122px; font-size: 18px; }
 
 .cn-ekran {
   position: absolute;
@@ -1146,6 +1155,13 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
   text-shadow: 4px 4px 0 #6b4208;
 }
 .cn-rekord { min-height: 1.4em; margin-top: 4px; font-weight: bold; color: #ffe066; }
+.cn-wpis { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+.cn-wpis[hidden] { display: none; }
+.cn-wpis input { width: 170px; height: 32px; padding: 0 8px; font-family: inherit; font-size: 16px; font-weight: bold; color: #222; background: #fff; border: 2px solid #6b4208; border-radius: 4px; user-select: text; -webkit-user-select: text; }
+.cn-wpis button { height: 32px; padding: 0 12px; font-family: inherit; font-size: 12px; font-weight: bold; color: #3a2a00; background: #ffe066; border: 2px solid #6b4208; border-radius: 4px; cursor: pointer; }
+.cn-wpis button:hover { background: #fff6c2; }
+.cn-wpis-info { margin-top: 6px; font-size: 12px; font-weight: bold; color: #fff; }
+.cn-wpis-info:empty { display: none; }
 
 .cn-podpis-lewy, .cn-podpis-prawy {
   position: absolute;
