@@ -98,48 +98,27 @@
 
     <aside id="boczna">
 
-      <div class="info-box">
-        <h2>Tablica Związku <small>INFO</small></h2>
-        <div class="info-przewijane" id="info-przewijane">
-          <section class="info-sekcja">
-            <h3>Znajdziesz nas na</h3>
-            <div class="srodek spolecznosc">
-              <a href="https://www.twitch.tv/zwiazekhydraulikow" target="_blank" rel="noopener" title="Twitch"><img src="obrazki/ikony/ikona-twitch.png" alt="Twitch"></a>
-              <a href="https://x.com/papciosoft" target="_blank" rel="noopener" title="X (Twitter)"><img src="obrazki/ikony/ikona-x.png" alt="X (Twitter)"></a>
-              <a href="https://www.tiktok.com/@papciosoft?lang=en-GB" target="_blank" rel="noopener" title="TikTok"><img src="obrazki/ikony/ikona-tiktok.png" alt="TikTok"></a>
-              <a href="https://www.instagram.com/polskizwiazekhydraulikow/" target="_blank" rel="noopener" title="Instagram"><img src="obrazki/ikony/ikona-instagram.png" alt="Instagram"></a>
-              <a href="https://www.facebook.com/profile.php?id=61579178634518&amp;locale=pl_PL" target="_blank" rel="noopener" title="Facebook"><img src="obrazki/ikony/ikona-facebook.png" alt="Facebook"></a>
-            </div>
-          </section>
+      <div class="ramka">
+        <h2>Znajdziesz nas na</h2>
+        <div class="srodek spolecznosc">
+          <a href="https://www.twitch.tv/zwiazekhydraulikow" target="_blank" rel="noopener" title="Twitch"><img src="obrazki/ikony/ikona-twitch.png" alt="Twitch"></a>
+          <a href="https://x.com/papciosoft" target="_blank" rel="noopener" title="X (Twitter)"><img src="obrazki/ikony/ikona-x.png" alt="X (Twitter)"></a>
+          <a href="https://www.tiktok.com/@papciosoft?lang=en-GB" target="_blank" rel="noopener" title="TikTok"><img src="obrazki/ikony/ikona-tiktok.png" alt="TikTok"></a>
+          <a href="https://www.instagram.com/polskizwiazekhydraulikow/" target="_blank" rel="noopener" title="Instagram"><img src="obrazki/ikony/ikona-instagram.png" alt="Instagram"></a>
+          <a href="https://www.facebook.com/profile.php?id=61579178634518&amp;locale=pl_PL" target="_blank" rel="noopener" title="Facebook"><img src="obrazki/ikony/ikona-facebook.png" alt="Facebook"></a>
+        </div>
+      </div>
 
-          <section class="info-sekcja" id="licznik">
-            <h3>Licznik odwiedzin</h3>
-            <div class="srodek">
-              Jesteś naszym<br>
-              <div class="cyfry" id="cyfry"></div><br>
-              gościem!<br>
-              <small>od 01.01.2008</small>
-            </div>
-          </section>
-
-          <div class="uwaga">
-            Strona najlepiej wygląda w rozdzielczości <b>1024x768</b><br>
-            w przeglądarce <b>Internet Explorer 6.0</b>
+      <div class="ramka" id="tablica">
+        <h2>Tablica wyników</h2>
+        <div class="srodek">
+          <div class="tab-wybor">
+            <select id="tab-piosenka" aria-label="Piosenka"></select>
+            <select id="tab-poziom" aria-label="Poziom"></select>
+            <select id="tab-tory" aria-label="Liczba torów"><option value="5">5 torów</option><option value="4">4 tory</option></select>
           </div>
-
-          <section class="info-sekcja" id="tablica">
-            <h3>Tablica wyników</h3>
-            <div class="srodek">
-              <div class="tab-wybor">
-                <select id="tab-piosenka" aria-label="Piosenka"></select>
-                <select id="tab-poziom" aria-label="Poziom"></select>
-                <select id="tab-tory" aria-label="Liczba torów"><option value="5">5 torów</option><option value="4">4 tory</option></select>
-              </div>
-              <ol id="tab-lista"><li class="pusto">Wczytuję grę…</li></ol>
-              <small class="tab-nota" id="tab-nota">Wersja próbna: na razie widać tylko wyniki z tej przeglądarki.</small>
-            </div>
-          </section>
-
+          <ol id="tab-lista"><li class="pusto">Wczytuję grę…</li></ol>
+          <small class="tab-nota" id="tab-nota">Wersja próbna: na razie widać tylko wyniki z tej przeglądarki.</small>
         </div>
       </div>
     </aside>
