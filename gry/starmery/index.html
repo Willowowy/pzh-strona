@@ -114,6 +114,15 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
 .poz small{margin-top:auto;padding-top:2px;font-size:10px;color:#333}
 .poz em{min-height:2.5em;font-style:normal;font-size:10px;color:#555}
 .poz em i{font-style:normal;color:#f0a800;letter-spacing:1px}
+/* wpis na tablicę wyników po piosence */
+#wpis{margin-top:10px;padding:8px 10px 10px;border:1px solid #c98f00;border-radius:4px;background:#fff6c2}
+#wpis[hidden]{display:none}
+#wpis label{display:block;font:bold 11px "Trebuchet MS",Verdana,sans-serif;color:#5a4300;text-transform:uppercase;letter-spacing:1px}
+#wpis div{display:flex;gap:6px;margin-top:6px}
+#wpis input{flex:1;min-height:38px;padding:0 10px;border:1px solid #0a4a24;border-radius:4px;background:#fff;font-size:16px;font-weight:bold}
+#wpis .go{width:auto;margin:0;padding:0 18px;min-height:38px}
+#wpisInfo{margin:10px 0 0;text-align:center;font-weight:bold;color:var(--ziel)}
+#wpisInfo:empty{display:none}
 /* logo: jedyny pikselowy akcent */
 @font-face{font-family:PZHPixel;font-display:swap;src:url(font/press-start-2p-latin.woff2) format('woff2')}
 .logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:5px}
@@ -185,6 +194,9 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
 <div class="panel" id="pause" hidden><div class="card"><h2>Pauza</h2>
  <button class="go" id="res">Graj dalej</button><button class="alt" id="again1">Od początku (R)</button><button class="alt" id="quit1">Menu</button></div></div>
 <div class="panel" id="end" hidden><div class="card"><h2 id="endT"></h2><div class="endSong" id="endSong"></div><div id="stars"></div>
+ <form id="wpis" hidden><label for="nick">Wpisz się na tablicę wyników</label>
+  <div><input id="nick" maxlength="16" placeholder="Twoja ksywka" autocomplete="nickname" spellcheck="false" enterkeyhint="send"><button class="go" id="wpisB">Wpisz</button></div></form>
+ <p id="wpisInfo" role="status"></p>
  <div class="nums" id="nums"></div><p id="tip"></p>
  <div id="timing"></div><button type="button" class="alt" id="fixOff" hidden></button>
  <button class="go" id="again2">Jeszcze raz (R)</button><button class="alt" id="quit2">Menu</button></div></div>
@@ -197,6 +209,7 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
  <button type="button" class="go" id="calGo">Start</button>
  <button type="button" class="alt" id="calQuit">Wróć do menu</button></div></div>
 
+<script src="tablica.js"></script>
 <script>window.PIOSENKI=[];function PIOSENKA(p){PIOSENKI.push(p)}</script>
 <!-- lista piosenek: nowa piosenka = nowy folder w piosenki/ i jedna linijka tutaj -->
 <script src="piosenki/materacci/piosenka.js"></script>
@@ -339,7 +352,14 @@ const showSet=()=>{
   $('best').innerHTML=`<span>Czas: <b>${czas(LEN)}</b></span><span>Tempo: <b>${Math.round(60/SPB)} BPM</b></span><span>Nut: <b>${CHART[S.lv].length}</b></span>`
     +(b?`<span>Rekord: <b>${fmt(b.score)} pkt</b>, ${b.acc}%${b.s!=null?` <span class="gw" aria-label="${b.s} z 5 gwiazdek">${gw(b.s)}</span>`:''}</span>`:'<span>Rekordu jeszcze nie ma</span>');
   for(const k in SONGS){const r=S.best[rk(k)];$('rk-'+k).textContent=r?(r.s!=null?'★'.repeat(r.s)||'✓':'✓'):''}
+  doStrony();
 };
+// gra siedzi w ramce na starmery.html: mówimy panelowi z tablicą wyników, co jest wybrane
+function doStrony(nowy){
+  if(parent===window)return;
+  parent.postMessage({typ:'starmery',piosenki:IDS.map(k=>({id:k,nazwa:SONGS[k].name})),poziomy:LV,wybor:{piosenka:S.song,poziom:S.lv,tory:S.fr},nowy},'*');
+}
+addEventListener('message',e=>{if(e.source===parent&&e.data?.typ=='starmery-halo')doStrony()});
 function useSong(){SG=SONGS[S.song];CHART=SG.chart;SPB=SG.spb;LEN=SG.len;document.body.className=S.song}
 useSong();
 const fmt=n=>Math.round(n).toLocaleString('pl-PL');
@@ -518,9 +538,29 @@ function finish(ok){
   $('stars').textContent='★'.repeat(s)+'☆'.repeat(5-s);$('stars').setAttribute('aria-label',s+' z 5 gwiazdek');
   $('nums').innerHTML=[['Punkty',fmt(score)],['Trafione',acc+'%'],['Najdłuższa seria',maxS],['Idealnie',cnt.perf],['Dobrze i blisko',cnt.good+cnt.ok],['Pudła',ok?cnt.miss:N.length-h]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
   czasy();
+  przebieg++;
+  wynik=ok&&!auto&&score>0?{piosenka:S.song,poziom:S.lv,tory:NL,pkt:Math.round(score),acc,s}:null;
+  $('wpis').hidden=!wynik;$('wpisInfo').textContent='';$('nick').value=S.nick||'';
   $('tip').textContent=ok?LV[S.lv]+(auto?', pokaz':''):`${SG.far} ${Math.max(0,Math.floor(T/LEN*100))}% piosenki. W ustawieniach możesz wyłączyć przegraną.`;
-  $('again2').focus();
+  // ksywka zapamiętana: wystarczy Enter (a R dalej restartuje); pierwszy raz: od razu można pisać
+  (wynik?S.nick?$('wpisB'):$('nick'):$('again2')).focus();
 }
+let wynik=null,przebieg=0;
+$('wpis').onsubmit=async e=>{
+  e.preventDefault();
+  const nick=$('nick').value.trim().replace(/\s+/g,' ').slice(0,16),w=wynik;
+  if(!nick||!w){$('nick').focus();return}
+  wynik=null;$('wpisInfo').textContent='Wysyłam…';
+  const nr=przebieg; // odpowiedź bazy może przyjść, gdy trwa już następna piosenka
+  try{
+    const r=await TABLICA.dodaj(w.piosenka,w.poziom,w.tory,{nick,pkt:w.pkt,acc:w.acc,s:w.s,kiedy:Date.now()});
+    S.nick=nick;save();doStrony({piosenka:w.piosenka,poziom:w.poziom,tory:w.tory,nick});
+    if(nr!=przebieg)return;
+    const m=r.miejsce?`${r.miejsce}. miejsce`:'';
+    if(r.lepszy){$('wpis').hidden=true;$('wpisInfo').textContent=`Wpisane! ${nick}${m&&': '+m}`;$('again2').focus()}
+    else{wynik=w;$('wpisInfo').textContent=`Ksywka ${nick} ma już lepszy wynik: ${fmt(r.pkt)} pkt${m&&', '+m}`}
+  }catch(err){if(nr!=przebieg)return;wynik=w;$('wpisInfo').textContent='Nie udało się zapisać, spróbuj jeszcze raz.'}
+};
 
 // --- wyczucie czasu i kalibracja ---
 let errs=[],C=null;
@@ -593,7 +633,7 @@ $('calPad').onpointerdown=e=>{e.preventDefault();calTap()};
 
 // --- sterowanie ---
 addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.id=='nick')return;
   if(bindI!==null)return bindKey(e);
   if(st=='cal')return calKey(e);
   if(!$('lista').hidden)return listaKey(e);

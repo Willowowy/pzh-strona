@@ -570,6 +570,25 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
 .info-sekcja .srodek { padding: 10px; }
 .info-przewijane .uwaga { margin: 10px; }
 
+/* tablica wyników gry (starmery.html) */
+.tab-wybor { display: flex; flex-wrap: wrap; gap: 5px; }
+.tab-wybor select { flex: 1; min-width: 0; height: 26px; font-family: inherit; font-size: 11px; color: var(--tekst); background: #fff; border: 1px solid var(--ramka); border-radius: 3px; }
+.tab-wybor select:first-child { flex: 1 0 100%; font-weight: bold; }
+#tab-lista { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: miejsce; }
+#tab-lista li { display: flex; align-items: center; gap: 7px; padding: 4px 6px; border-bottom: 1px dotted var(--ramka); counter-increment: miejsce; }
+#tab-lista li::before { content: counter(miejsce); flex: none; display: grid; place-items: center; width: 20px; height: 20px; font-size: 10px; font-weight: bold; color: #222; background: var(--mieta); border: 1px solid var(--ramka); border-radius: 50%; }
+#tab-lista li:nth-child(1)::before { background: #ffd21f; border-color: #c98f00; }
+#tab-lista li:nth-child(2)::before { background: #dfe6ea; border-color: #93a0a8; }
+#tab-lista li:nth-child(3)::before { background: #f0b27a; border-color: #b0672a; }
+#tab-lista li.ja { color: #222; background: #fff6c2; }
+#tab-lista li.pusto { justify-content: center; padding: 14px 6px; font-size: 11px; }
+#tab-lista li.pusto::before { display: none; }
+#tab-lista .nick { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; }
+#tab-lista .pkt { text-align: right; font-weight: bold; font-variant-numeric: tabular-nums; }
+#tab-lista .pkt small { display: block; font-size: 9px; font-weight: normal; color: #b07800; }
+.tab-nota[hidden] { display: none; }
+.tab-nota { display: block; margin-top: 6px; font-size: 10px; text-align: center; color: #888; }
+
 
 .uwaga {
   padding: 8px;

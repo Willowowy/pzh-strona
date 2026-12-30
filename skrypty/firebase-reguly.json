@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "wyniki": {
+      "$piosenka": {
+        "$deska": {
+          ".read": true,
+          ".indexOn": "pkt",
+          "$nick": {
+            ".write": "$piosenka.matches(/^([a-z0-9]|-)+$/) && $deska.matches(/^(easy|medium|hard|expert|popierdolony)-(4|5)$/) && newData.exists() && (!data.exists() || newData.child('pkt').val() > data.child('pkt').val())",
+            ".validate": "newData.hasChildren(['nick', 'pkt', 'acc', 's', 'kiedy'])",
+            "nick": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16" },
+            "pkt": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 3000000" },
+            "acc": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+            "s": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5" },
+            "kiedy": { ".validate": "newData.isNumber() && newData.val() <= now" },
+            "$inne": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
