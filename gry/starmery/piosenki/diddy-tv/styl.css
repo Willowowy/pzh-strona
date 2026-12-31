@@ -1,0 +1,12 @@
+/* wygląd ukrytego trybu; wczytywany dopiero po wpisaniu kodu */
+body.diddy-tv{--ziel:#4a1d6b;--ramka:#b9a3e0;--mieta:#f4eefc;--pool:#140b24}
+body.diddy-tv .card h1,body.diddy-tv .card h2{background:linear-gradient(to bottom,#3fd0c0 0%,#1aa89a 50%,#128f83 51%,#16a093 100%)}
+body.diddy-tv .go:not([disabled]){background:linear-gradient(to bottom,#ff7fb0 0%,#ee3f7f 50%,#d62a69 51%,#e43a78 100%);border-color:#8f1844}
+body.diddy-tv .go:not([disabled]):hover{background:linear-gradient(to bottom,#e2f56a 0%,#c4e03a 50%,#a8c41f 51%,#bcd832 100%);border-color:#7b9010;color:#2a3300;text-shadow:none}
+body.diddy-tv .seg label:hover,body.diddy-tv .alt:hover{background:#e7dbf8}
+body.diddy-tv .seg label:has(:checked){background:linear-gradient(to bottom,#e2f56a 0%,#c4e03a 50%,#a8c41f 51%,#bcd832 100%);border-color:#7b9010;color:#2a3300}
+body.diddy-tv .logo h1{color:#e2f56a;text-shadow:3px 3px 0 #d62a69}
+body.diddy-tv .logo img,body.diddy-tv .karu,body.diddy-tv .kropki,body.diddy-tv #listaB{display:none}
+body.diddy-tv #tajnaTlo{display:block;width:100%;aspect-ratio:421/236;object-fit:cover;border-radius:4px;margin-bottom:6px}
+body.diddy-tv #kar{background:#140b24cc;border-color:#3fd0c0}
+body.diddy-tv #pause,body.diddy-tv #end{background:#140b2499}

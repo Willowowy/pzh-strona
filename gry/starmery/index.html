@@ -259,15 +259,21 @@ function popier(nuty,spb){
   });
   return out;
 }
-const SONGS={};
-for(const p of window.PIOSENKI||[]){
-  const lv=['easy','medium','hard','expert'],ch={};
+function zrob(p){
+  const lv=['easy','medium','hard','expert'],ch={},dir=`piosenki/${p.id}/`;
   // brakujący poziom bierze nuty z najbliższego, który jest
   lv.forEach((k,i)=>{ch[k]=p.nuty[k]||p.nuty[[...lv.slice(0,i).reverse(),...lv.slice(i+1)].find(x=>p.nuty[x])]||[]});
   ch.popierdolony=p.nuty.popierdolony||popier(ch.expert,p.tempo);
-  SONGS[p.id]={...STD,id:p.id,name:p.nazwa,by:p.autor||'',chart:ch,ly:p.tekst||[],cover:p.okladka?`piosenki/${p.id}/${p.okladka}`:'starmery.png',spb:p.tempo,len:p.dlugosc,start:p.wstep??.25,
-    tracks:p.podklad?{lead:p.melodia,back:p.podklad}:{lead:p.melodia}};
+  return{...STD,id:p.id,name:p.nazwa,by:p.autor||'',chart:ch,ly:p.tekst||[],cover:p.okladka?dir+p.okladka:'starmery.png',spb:p.tempo,len:p.dlugosc,start:p.wstep??.25,
+    tracks:p.podklad?{lead:p.melodia,back:p.podklad}:{lead:p.melodia},
+    // dodatki, z których korzystają ukryte piosenki
+    tytul:p.tytul,frazy:p.frazy,kolory:p.kolory,kar:p.karaoke,tlo:p.tlo&&dir+p.tlo,styl:p.styl&&dir+p.styl};
 }
+const SONGS={};
+for(const p of window.PIOSENKI||[])SONGS[p.id]=zrob(p);
+// Ukryte piosenki: nie ma ich w SONGS, więc nie trafiają na listę ani na tablicę wyników.
+const TAJNE={diddy:'diddy-tv'}; // kod wpisywany w menu -> folder w piosenki/
+let tajna=null,wpisane='';
 let SG,CHART,SPB,LEN;
 const DEFK={lanes:[['KeyD','D'],['KeyF','F'],['KeyJ','J'],['KeyK','K'],['KeyL','L']],turbo:['Space','Spacja']}; // domyślne klawisze: [kod, napis]
 const DEFK4={lanes:[['KeyD','D'],['KeyF','F'],['KeyJ','J'],['KeyK','K']],turbo:['Space','Spacja']};
@@ -290,7 +296,7 @@ for(const k of Object.keys(LV)){
 if(!SONGS[S.song])S.song=Object.keys(SONGS)[0];
 if(S.fr!=4)S.fr=5;
 // rekordy 4 torów trzymane osobno od 5
-const rk=id=>id+'-'+S.lv+(S.fr==4?'-4k':''), bk=()=>rk(S.song);
+const rk=id=>id+'-'+S.lv+(S.fr==4?'-4k':''), bk=()=>rk(SG.id);
 const save=()=>{try{localStorage.setItem('materacci',JSON.stringify(S))}catch(e){}};
 // --- klawisze: można je zmienić w Ustawieniach ---
 const okK=(k,n)=>k&&Array.isArray(k.lanes)&&k.lanes.length==n&&[...k.lanes,k.turbo].every(x=>Array.isArray(x)&&typeof x[0]=='string'&&typeof x[1]=='string');
@@ -335,7 +341,7 @@ function karu(){ // ustawia okładki w kółko wokół wybranej
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i==c));
   $('sgT').textContent=SG.name;$('sgA').textContent=SG.by;
 }
-function pick(k){if(st=='load'||k==S.song)return;S.song=k;save();useSong();showSet();showKar();buf={};size();fetchAll()}
+function pick(k){if(st=='load'||tajna||k==S.song)return;S.song=k;save();useSong();showSet();showKar();buf={};size();fetchAll()}
 const krok=d=>pick(IDS[(IDS.indexOf(S.song)+d+IDS.length)%IDS.length]);
 $('prev').onclick=()=>krok(-1);$('nxt').onclick=()=>krok(1);
 let swip=false;
@@ -362,7 +368,7 @@ function doStrony(nowy){
   parent.postMessage({typ:'starmery',piosenki:IDS.map(k=>({id:k,nazwa:SONGS[k].name})),poziomy:LV,wybor:{piosenka:S.song,poziom:S.lv,tory:S.fr},nowy},'*');
 }
 addEventListener('message',e=>{if(e.source===parent&&e.data?.typ=='starmery-halo')doStrony()});
-function useSong(){SG=SONGS[S.song];CHART=SG.chart;SPB=SG.spb;LEN=SG.len;document.body.className=S.song}
+function useSong(){SG=tajna||SONGS[S.song];CHART=SG.chart;SPB=SG.spb;LEN=SG.len;document.body.className=SG.id}
 useSong();
 const fmt=n=>Math.round(n).toLocaleString('pl-PL');
 showSet();
@@ -395,6 +401,30 @@ function listaKey(e){ // strzałki chodzą po okładkach, Esc zamyka; Enter i sp
 $('listaB').textContent=`Wszystkie piosenki (${IDS.length})`;
 $('listaB').onclick=listaOpen;$('listaQuit').onclick=listaClose;
 $('siatka').onclick=e=>{const t=e.target.closest('.poz');if(!t)return;listaClose();pick(t.dataset.k);$('sg').querySelector('.on').focus({preventScroll:true})};
+
+// --- ukryte piosenki: wczytują się dopiero po wpisaniu kodu ---
+const gotowe={};
+const wczytaj=id=>gotowe[id]??=new Promise((ok,no)=>{
+  const e=document.createElement('script');e.src=`piosenki/${id}/piosenka.js`;
+  e.onload=()=>{const p=PIOSENKI.find(x=>x.id==id);p?ok(zrob(p)):no()};
+  e.onerror=()=>{e.remove();delete gotowe[id];no()};document.body.append(e);
+});
+async function przelaczTajna(id){ // ten sam kod drugi raz wraca do zwykłej gry
+  let nowa;
+  try{nowa=tajna?.id==id?null:await wczytaj(id)}catch(e){return}
+  if(st!='menu'||$('menu').hidden)return;
+  tajna=nowa;useSong();wystroj();showSet();showKar();buf={};size();fetchAll();
+}
+function wystroj(){ // logo, obrazek, arkusz stylów i przycisk powrotu ukrytej piosenki
+  for(const e of document.querySelectorAll('.tajne'))e.remove();
+  document.querySelector('.logo h1').textContent=tajna?.tytul||'Guitar Star-mery';
+  if(!tajna)return;
+  const dodaj=(tag,pola,gdzie,przed)=>{const e=Object.assign(document.createElement(tag),pola);e.classList.add('tajne');gdzie.insertBefore(e,przed||null)};
+  const karta=document.querySelector('#menu .card');
+  if(tajna.styl)dodaj('link',{rel:'stylesheet',href:tajna.styl},document.head);
+  if(tajna.tlo){dodaj('img',{id:'tajnaTlo',src:tajna.tlo,alt:''},karta,karta.firstChild);tajna.img??=Object.assign(new Image(),{onload:()=>size(),src:tajna.tlo})}
+  dodaj('button',{type:'button',className:'alt',textContent:'Wróć do Star-mery',onclick:()=>przelaczTajna(tajna.id)},karta,$('play').nextSibling);
+}
 
 // --- dźwięk: dwie ścieżki, melodia cichnie po pudle ---
 let ac,master,leadG,buf={},raw={},src=[],t0=0,lat=0;
@@ -473,9 +503,9 @@ function na4(nuty){
 }
 function build(){
   N=(NL==4?na4(CHART[S.lv]):CHART[S.lv]).map(([t,l,d])=>({t,l,d,s:0,ph:-1}));
-  // co 9 taktów fraza z gwiazdkami, 2 takty długości
-  phr=[];const bar=SPB*4;
-  for(let b=6;b*bar<LEN-20;b+=9){const id=phr.length,ns=N.filter(n=>n.t>=b*bar-.05&&n.t<(b+2)*bar-.05);if(ns.length>2){ns.forEach(n=>n.ph=id);phr.push({n:ns.length,hit:0,bad:false})}}
+  // co 9 taktów fraza z gwiazdkami, 2 takty długości (krótkie piosenki ustawiają to gęściej w frazy)
+  phr=[];const bar=SPB*4,[od,co,zapas]=SG.frazy||[6,9,20];
+  for(let b=od;b*bar<LEN-zapas;b+=co){const id=phr.length,ns=N.filter(n=>n.t>=b*bar-.05&&n.t<(b+2)*bar-.05);if(ns.length>2){ns.forEach(n=>n.ph=id);phr.push({n:ns.length,hit:0,bad:false})}}
 }
 async function start(){
   if(st=='load')return;
@@ -541,7 +571,7 @@ function finish(ok){
   $('nums').innerHTML=[['Punkty',fmt(score)],['Trafione',acc+'%'],['Najdłuższa seria',maxS],['Idealnie',cnt.perf],['Dobrze i blisko',cnt.good+cnt.ok],['Pudła',ok?cnt.miss:N.length-h]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
   czasy();
   przebieg++;
-  wynik=ok&&!auto&&score>0?{piosenka:S.song,poziom:S.lv,tory:NL,pkt:Math.round(score),acc,s}:null;
+  wynik=!tajna&&ok&&!auto&&score>0?{piosenka:S.song,poziom:S.lv,tory:NL,pkt:Math.round(score),acc,s}:null;
   $('wpis').hidden=!wynik;$('wpisInfo').textContent='';$('nick').value=S.nick||'';
   $('tip').textContent=ok?LV[S.lv]+(auto?', pokaz':''):`${SG.far} ${Math.max(0,Math.floor(T/LEN*100))}% piosenki. W ustawieniach możesz wyłączyć przegraną.`;
   // ksywka zapamiętana: wystarczy Enter (a R dalej restartuje); pierwszy raz: od razu można pisać
@@ -637,6 +667,10 @@ $('calPad').onpointerdown=e=>{e.preventDefault();calTap()};
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.target.id=='nick')return;
   if(bindI!==null)return bindKey(e);
+  if(st=='menu'&&!$('menu').hidden&&!e.repeat&&e.key.length==1){ // litery wciskane po kolei, bez pola tekstowego
+    wpisane=(wpisane+e.key.toLowerCase()).slice(-16);
+    for(const[kod,id]of Object.entries(TAJNE))if(wpisane.endsWith(kod)){wpisane='';przelaczTajna(id)}
+  }
   if(st=='cal')return calKey(e);
   if(!$('lista').hidden)return listaKey(e);
   if(st=='menu'&&!$('menu').hidden&&(e.code=='ArrowLeft'||e.code=='ArrowRight')&&document.activeElement?.type!='range'&&!document.activeElement?.closest?.('.seg')){e.preventDefault();krok(e.code=='ArrowLeft'?-1:1);$('sg').querySelector('.on')?.focus({preventScroll:true});return}
@@ -681,11 +715,15 @@ function size(){
   R=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;
   cx=W/2;HW=Math.min(W*.47,H*.52,430)*(NL==4?.86:1);yT=H*.2;yH=H-Math.max(74,H*.13);
   notes=COL.map((c,i)=>[note(c,DARK[i]),note(c,DARK[i],1)]);
-  bg=mk(W,H,x=>{const q=x.createLinearGradient(0,0,0,H);q.addColorStop(0,'#138a43');q.addColorStop(1,'#062f17');x.fillStyle=q;x.fillRect(0,0,W,H)});
+  const niebo=SG.kolory?.niebo||['#138a43','#062f17'],[kraw,spod,parz,nparz]=SG.kolory?.tor||['#ffe066','#0a2a17','#14402a','#103622'];
+  bg=mk(W,H,x=>{const q=x.createLinearGradient(0,0,0,H);q.addColorStop(0,niebo[0]);q.addColorStop(1,niebo[1]);x.fillStyle=q;x.fillRect(0,0,W,H);
+    const im=tajna?.img;if(!im?.naturalWidth)return; // obrazek ukrytej piosenki, przyciemniony
+    const k=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;
+    x.drawImage(im,(W-w)/2,(H-h)/2,w,h);x.fillStyle='#0b0618b0';x.fillRect(0,0,W,H)});
   trk=mk(W,H,x=>{ // tor z nutami
     const n0=-.075,w=2/NL;
-    band(x,-1.06,1.06,n0,1,'#ffe066');
-    for(let i=0;i<NL;i++){const a=-1+i*w,b=a+w;band(x,a,b,n0,1,'#0a2a17');band(x,a+.012,b-.012,n0,1,i%2?'#14402a':'#103622')}
+    band(x,-1.06,1.06,n0,1,kraw);
+    for(let i=0;i<NL;i++){const a=-1+i*w,b=a+w;band(x,a,b,n0,1,spod);band(x,a+.012,b-.012,n0,1,i%2?parz:nparz)}
   });
   floats=[];
 }
@@ -750,8 +788,9 @@ async function autoTxt(){
     srv=o;showKar();if(st!='menu'){setLy();kl=-2}
   }catch(e){}
 }
-function setLy(){const c=srv[S.song];LY=c?SG.ly.map((l,i)=>c[i+1]?fit(l,c[i+1]):null).filter(Boolean):[]}
-function showKar(){$('karL').hidden=!srv[S.song]}
+// SG.kar: gotowe sylaby z czasami (ukryta piosenka); reszta bierze słowa z pliku .txt
+function setLy(){const c=srv[S.song];LY=SG.kar||(c?SG.ly.map((l,i)=>c[i+1]?fit(l,c[i+1]):null).filter(Boolean):[])}
+function showKar(){$('karL').hidden=!(SG.kar||srv[S.song])}
 let kl=-2,ks=-1;
 autoTxt();
 const syl=l=>l.map(([t,e,x])=>`<span>${esc(x)}</span>${e?' ':''}`).join('');
@@ -778,7 +817,7 @@ function draw(t,dt){
   g.setTransform(R,0,0,R,0,0);
   const beat=t/SPB,menuOn=st=='menu'||st=='load'||st=='cal';
   TON=!menuOn&&st!='end'&&t<turboEnd;
-  if(menuOn){g.fillStyle='#07140d';g.fillRect(0,0,W,H);return} // za menu samo jednolite tło
+  if(menuOn){if(tajna)g.drawImage(bg,0,0,W,H);else{g.fillStyle='#07140d';g.fillRect(0,0,W,H)}return} // za menu jednolite tło albo obrazek ukrytej piosenki
   g.drawImage(bg,0,0,W,H);
   g.drawImage(trk,0,0,W,H);
   if(TON){ // turbo: tor pulsuje na złoto, krawędzie świecą
