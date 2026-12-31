@@ -595,6 +595,10 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
 #tab-lista li.pusto { justify-content: center; padding: 14px 6px; font-size: 11px; }
 #tab-lista li.pusto::before { display: none; }
 #tab-lista .nick { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: bold; }
+/* Star-mery: pod ksywką poziom i liczba torów, na których zrobiony jest wynik */
+#tab-lista .kto { flex: 1; min-width: 0; }
+#tab-lista .kto .nick { display: block; }
+#tab-lista .kto small { display: block; font-size: 9px; color: #5b6b75; }
 #tab-lista .pkt { text-align: right; font-weight: bold; font-variant-numeric: tabular-nums; }
 #tab-lista .pkt small { display: block; font-size: 9px; font-weight: normal; color: #b07800; }
 .tab-nota[hidden] { display: none; }

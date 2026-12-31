@@ -2,10 +2,8 @@
 (function () {
   var gra = document.getElementById('mh-gra'), lista = document.getElementById('tab-lista');
   if (!gra || !lista || !window.TABLICA) return;
-  var polePiosenka = document.getElementById('tab-piosenka'),
-      polePoziom = document.getElementById('tab-poziom'),
-      poleTory = document.getElementById('tab-tory');
-  var zGry = '', ja = null, numer = 0;
+  var polePiosenka = document.getElementById('tab-piosenka');
+  var zGry = '', ja = null, numer = 0, poziomy = {};
 
   function opcje(pole, pary) {
     pole.textContent = '';
@@ -24,7 +22,7 @@
     var moj = ++numer, wyniki;
     if (!TABLICA.lokalna) komunikat('Wczytuję…');
     try {
-      wyniki = await TABLICA.pobierz(polePiosenka.value, polePoziom.value, +poleTory.value);
+      wyniki = await TABLICA.pobierz(polePiosenka.value);
     } catch (e) {
       if (moj === numer) komunikat('Nie udało się wczytać tablicy.');
       return;
@@ -37,9 +35,10 @@
           gwiazdki = Math.max(0, Math.min(5, w.s | 0));
       var pkt = el('span', 'pkt', Math.round(w.pkt).toLocaleString('pl-PL'));
       pkt.append(el('small', '', '★'.repeat(gwiazdki) + '☆'.repeat(5 - gwiazdki) + ' ' + w.acc + '%'));
-      var nick = el('span', 'nick', w.nick);
+      var kto = el('span', 'kto'), nick = el('span', 'nick', w.nick);
       nick.title = w.nick;
-      li.append(nick, pkt);
+      kto.append(nick, el('small', '', (poziomy[w.poziom] || w.poziom) + ' · ' + w.tory + (w.tory === 4 ? ' tory' : ' torów')));
+      li.append(kto, pkt);
       lista.append(li);
     });
   }
@@ -47,21 +46,19 @@
   addEventListener('message', function (e) {
     var m = e.data;
     if (e.source !== gra.contentWindow || !m || m.typ !== 'starmery') return;
+    poziomy = m.poziomy;
     if (!polePiosenka.options.length) {
       opcje(polePiosenka, m.piosenki.map(function (p) { return [p.id, p.nazwa]; }));
-      opcje(polePoziom, Object.entries(m.poziomy));
     }
-    // przeskakujemy tylko, gdy w grze coś się zmieniło (inaczej nie nadpisujemy wyboru w panelu)
-    var w = m.nowy || m.wybor, klucz = [m.wybor.piosenka, m.wybor.poziom, m.wybor.tory].join('|');
+    // przeskakujemy tylko, gdy w grze zmieniła się piosenka (inaczej nie nadpisujemy wyboru w panelu)
+    var w = m.nowy || m.wybor;
     if (m.nowy) ja = m.nowy.nick.toLowerCase();
-    else if (klucz === zGry) return;
-    zGry = klucz;
+    else if (m.wybor.piosenka === zGry) return;
+    zGry = m.wybor.piosenka;
     polePiosenka.value = w.piosenka;
-    polePoziom.value = w.poziom;
-    poleTory.value = w.tory;
     pokaz();
   });
-  polePiosenka.onchange = polePoziom.onchange = poleTory.onchange = pokaz;
+  polePiosenka.onchange = pokaz;
   document.getElementById('tab-nota').hidden = !TABLICA.lokalna;
 
   // gra mogła wystartować przed panelem albo po nim, więc prosimy o dane w obu momentach
