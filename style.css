@@ -393,7 +393,7 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
 .tadziotv .tadziennik::before, .tadziotv .tadziennik::after { content: " ★ "; color: var(--tadzio); }
 
 /* ---------- Tadzio Radio ---------- */
-/* .tadzioramka: zwykła ramka w tym samym stylu (boczna kolumna na starmery.html) */
+/* .tadzioramka: zwykła ramka w tym samym stylu (tablica wyników na niecik.html) */
 .tadzioradio, .tadzioramka {
   background: var(--tadzio-jasny);
   border: 2px solid var(--tadzio);
@@ -577,7 +577,11 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
 
 .tadzioramka .srodek { padding: 10px; }
 #tablica .srodek { background: #fff; border-top: 2px solid var(--tadzio); }
-.tadzioramka .spolecznosc img { filter: hue-rotate(60deg) saturate(1.2) brightness(1.15); }
+/* zielone boxy na starmery.html (ikonki i tablica wyników): tylko tyle miejsca, ile zajmują */
+#boczna > .info-box.zwarty { flex: none; }
+.info-box.zwarty .srodek { padding: 10px; }
+/* tablica wyników w zielonym boxie: reguły niżej są te same, zmieniają się tylko kolory */
+#tablica.info-box { --tadzio: var(--zielony-jasny); --tadzio-jasny: var(--mieta); }
 
 /* tablica wyników gry (starmery.html) */
 .tab-wybor { display: flex; flex-wrap: wrap; gap: 5px; }
