@@ -8,315 +8,333 @@
 [Materacci]
 
 # 0:03, sylab: 6
-1: 
+1: Słońce mocniej świeci
 
 # 0:08, sylab: 6
-2: 
+2: Podejdź do mnie tera
 
 # 0:12, sylab: 6
-3: 
+3: Witam, cześć jak leci?
 
 # 0:17, sylab: 6
-4: 
+4: Chodźmy na materac!
 
 # 0:22, sylab: 6
-5: 
+5: Słońce mocniej świeci
 
 # 0:26, sylab: 6
-6: 
+6: Podejdź do mnie tera
 
 # 0:31, sylab: 6
-7: 
+7: Witam, cześć jak leci?
 
 # 0:36, sylab: 6
-8: 
+8: Chodźmy na materac!
 
 # 0:41, sylab: 9
-9: 
+9: Materacci to był fajny gość
 
 # 0:43, sylab: 9
-10: 
+10: Wszystkie laski na materac wziął
 
 # 0:46, sylab: 9
-11: 
+11: Jego wąsy, falowały wciąż
 
 # 0:48, sylab: 14
-12: 
+12: I kusiły, i bawiły każdą z wielu fok
 
 # 0:50, sylab: 8
-13: 
+13: Materacci był królem plaż
 
 # 0:53, sylab: 8
-14: 
+14: Po skończonej randce mówił
 
 # 0:54, sylab: 3
-15: 
+15: bon voyage
 
 # 0:55, sylab: 9
-16: 
+16: Jego wąsy, falowały wciąż
 
 # 0:57, sylab: 14
-17: 
+17: I kusiły, i bawiły każdą z wielu fok
 
 # 1:01, sylab: 6
-18: 
+18: Słońce mocniej świeci
 
 # 1:06, sylab: 6
-19: 
+19: Podejdź do mnie tera
 
 # 1:11, sylab: 6
-20: 
+20: Witam, cześć jak leci?
 
 # 1:15, sylab: 6
-21: 
+21: Chodźmy na materac!
 
 # 1:20, sylab: 6
-22: 
+22: Słońce mocniej świeci
 
 # 1:25, sylab: 6
-23: 
+23: Podejdź do mnie tera
 
 # 1:29, sylab: 6
-24: 
+24: Witam, cześć jak leci?
 
 # 1:34, sylab: 6
-25: 
+25: Chodźmy na materac!
 
 # 1:39, sylab: 9
-26: 
+26: Materacci, hotelowy gość
 
 # 1:42, sylab: 8
-27: 
+27: Przy kolacji panie mdlały
 
 # 1:43, sylab: 5
-28: 
+28: kiedy wchodził on
 
 # 1:44, sylab: 9
-29: 
+29: Jego wąsy, falowały wciąż
 
 # 1:46, sylab: 14
-30: 
+30: I kusiły, i bawiły każdą z wielu fok
 
 # 1:49, sylab: 9
-31: 
+31: Materacci lovelasem był
 
 # 1:51, sylab: 8
-32: 
+32: Jego wąs wciąż się paniom śnił
 
 # 1:53, sylab: 9
-33: 
+33: Materacci wróci tu za rok
 
 # 1:56, sylab: 11
-34: 
+34: I znowu będzie królem skoku w bok
 
 # 1:58, sylab: 8
-35: 
+35: Czy to plaża czy to klubik
 
 # 2:00, sylab: 8
-36: 
+36: Każda lubi lubi lubi
 
 # 2:02, sylab: 8
-37: 
+37: Powspominać jego wąs
 
 # 2:07, sylab: 8
-38: 
+38: Się zdarzyło raz i drugi
 
 # 2:09, sylab: 9
-39: 
+39: I na plaży, i w jacuzzi
 
 # 2:12, sylab: 8
-40: 
+40: Materacci i ten wąs
 
 # 2:16, sylab: 4
-41: 
+41: (i ten wąs)
+
+# 2:18, sylab: 3
+42: I ten wąs
+
+# 2:20, sylab: 3
+43: I ten wąs
+
+# 2:23, sylab: 3
+44: I ten wąs
+
+# 2:25, sylab: 3
+45: I ten wąs
+
+# 2:27, sylab: 3
+46: I ten wąs
+
+# 2:30, sylab: 3
+47: I ten wąs
+
+# 2:32, sylab: 3
+48: I ten wąs
+
+# 2:34, sylab: 3
+49: I ten wąs
 
 # 2:37, sylab: 6
-42: 
+50: Słońce mocniej świeci
 
 # 2:41, sylab: 6
-43: 
+51: Podejdź do mnie tera
 
 # 2:46, sylab: 6
-44: 
+52: Witam, cześć jak leci?
 
 # 2:51, sylab: 6
-45: 
+53: Chodźmy na materac!
 
 # 2:55, sylab: 6
-46: 
+54: Słońce mocniej świeci
 
 # 3:00, sylab: 6
-47: 
+55: Podejdź do mnie tera
 
 # 3:05, sylab: 6
-48: 
+56: Witam, cześć jak leci?
 
 # 3:09, sylab: 6
-49: 
+57: Chodźmy na materac!
 
 # 3:16, sylab: 9
-50: 
+58:
 
 # 3:23, sylab: 1
-51: 
+59:
 
 # 3:23, sylab: 1
-52: 
+60:
 
 # 3:24, sylab: 1
-53: 
+61:
 
 [Rezerwiści]
 
 # 0:21, sylab: 10
-1: 
+1: Godzina piąta minut trzydzieści,
 
 # 0:24, sylab: 8
-2: 
+2: gdy nagle zobaczyłem Cię
 
 # 0:28, sylab: 10
-3: 
+3: Wziąłem do domu i już nikomu
 
 # 0:31, sylab: 8
-4: 
+4: nie powiem co tam działo się
 
 # 0:34, sylab: 10
-5: 
+5: Godzina szósta czuję twe usta
 
 # 0:38, sylab: 10
-6: 
+6: iskierki w oczach twych palą się
 
 # 0:41, sylab: 10
-7: 
+7: Jestem na fazie na lekkim gazie
 
 # 0:45, sylab: 10
-8: 
+8: na wyspy dziewicze zabiorę Cię
 
 # 0:49, sylab: 11
-9: 
+9: Rezerwiści witają was, ooo
 
 # 0:52, sylab: 11
-10: 
+10: Rezerwiści to dla nas czas ooo
 
 # 0:55, sylab: 10
-11: 
+11: Rezerwiści wciskamy gaz, ooo
 
 # 0:58, sylab: 8
-12: 
+12: my was a wy kochacie nas
 
 # 1:02, sylab: 11
-13: 
+13: Rezerwiści witają was, ooo
 
 # 1:05, sylab: 11
-14: 
+14: Rezerwiści to dla nas czas ooo
 
 # 1:09, sylab: 10
-15: 
+15: Rezerwiści wciskamy gaz, ooo
 
 # 1:12, sylab: 8
-16: 
+16: my was a wy kochacie nas
 
 # 1:28, sylab: 10
-17: 
+17: Godzina szósta minut trzydzieści,
 
 # 1:32, sylab: 9
-18: 
+18: ostatni taniec zatańczyć chcę
 
 # 1:35, sylab: 11
-19: 
+19: Uwierz kochana z samego rana
 
 # 1:39, sylab: 9
-20: 
+20: z półobrotu zakręcę Cię
 
 # 1:42, sylab: 10
-21: 
+21: Godzina siódma a impra równa
 
 # 1:45, sylab: 9
-22: 
+22: zamiaru nie ma nikt odejść stąd
 
 # 1:49, sylab: 10
-23: 
+23: Bo rezerwiści kawalerzyści
 
 # 1:52, sylab: 11
-24: 
+24: tej nocy bawią się i z nami są
 
 # 1:56, sylab: 11
-25: 
+25: Rezerwiści witają was, ooo
 
 # 2:00, sylab: 11
-26: 
+26: Rezerwiści to dla nas czas ooo
 
 # 2:03, sylab: 10
-27: 
+27: Rezerwiści wciskamy gaz, ooo
 
 # 2:06, sylab: 8
-28: 
+28: my was a wy kochacie nas
 
 # 2:10, sylab: 11
-29: 
+29: Rezerwiści witają was, ooo
 
 # 2:13, sylab: 11
-30: 
+30: Rezerwiści to dla nas czas ooo
 
 # 2:16, sylab: 10
-31: 
+31: Rezerwiści wciskamy gaz, ooo
 
 # 2:19, sylab: 8
-32: 
+32: my was a wy kochacie nas
 
 # 2:37, sylab: 11
-33: 
+33: Rezerwiści witają was, ooo
 
 # 2:40, sylab: 11
-34: 
+34: Rezerwiści to dla nas czas ooo
 
 # 2:43, sylab: 10
-35: 
+35: Rezerwiści wciskamy gaz, ooo
 
 # 2:46, sylab: 8
-36: 
+36: my was a wy kochacie nas
 
 # 2:50, sylab: 11
-37: 
+37: Rezerwiści witają was, ooo
 
 # 2:54, sylab: 11
-38: 
+38: Rezerwiści to dla nas czas ooo
 
 # 2:57, sylab: 10
-39: 
+39: Rezerwiści wciskamy gaz, ooo
 
 # 3:00, sylab: 8
-40: 
+40: my was a wy kochacie nas
 
 # 3:04, sylab: 11
-41: 
+41: Rezerwiści witają was, ooo
 
 # 3:07, sylab: 11
-42: 
+42: Rezerwiści to dla nas czas ooo
 
 # 3:10, sylab: 10
-43: 
+43: Rezerwiści wciskamy gaz, ooo
 
 # 3:13, sylab: 8
-44: 
+44: my was a wy kochacie nas
 
 # 3:17, sylab: 11
-45: 
+45: Rezerwiści witają was, ooo
 
 # 3:21, sylab: 11
-46: 
+46: Rezerwiści to dla nas czas ooo
 
-# 3:24, sylab: 12
-47: 
+# 3:24, sylab: 10
+47: Rezerwiści wciskamy gaz, ooo
 
-# 3:28, sylab: 1
-48: 
-
-# 3:29, sylab: 1
-49: 
-
-# 3:29, sylab: 1
-50:
+# 3:27, sylab: 5
+48: my was a wy kochacie nas
 
 [Lodołamacz]
 
@@ -467,98 +485,380 @@
 [Arab Money]
 
 # 0:10, sylab: 11
-1: 
+1: La ilaha illa-llah, ha la ili, hay yo
 
 # 0:13, sylab: 12
-2: 
+2: Hili b'Allah, hey, hili bay yo
 
 # 0:15, sylab: 7
-3: 
+3: We getting Arab money
 
 # 0:18, sylab: 6
-4: 
+4: We getting Arab money
 
 # 0:20, sylab: 8
-5: 
+5: Hala sheiki, ha lini falla
 
 # 0:23, sylab: 12
-6: 
+6: Mili ha lan shi inni mala
 
 # 0:25, sylab: 7
-7: 
+7: We getting Arab money
 
 # 0:28, sylab: 8
-8: 
+8: We getting Arab money
 
 # 0:51, sylab: 11
-9: 
+9: La ilaha illa-llah, ha la ili, hay yo
 
 # 0:54, sylab: 12
-10: 
+10: Hili b'Allah, hey, hili bay yo
 
 # 0:56, sylab: 7
-11: 
+11: We getting Arab money
 
 # 1:00, sylab: 6
-12: 
+12: We getting Arab money
 
 # 1:01, sylab: 8
-13: 
+13: Hala sheiki, ha lini falla
 
 # 1:04, sylab: 12
-14: 
+14: Mili ha lan shi inni mala
 
 # 1:06, sylab: 7
-15: 
+15: We getting Arab money
 
 # 1:09, sylab: 8
-16: 
+16: We getting Arab money
 
 # 1:32, sylab: 11
-17: 
+17: La ilaha illa-llah, ha la ili, hay yo
 
 # 1:35, sylab: 12
-18: 
+18: Hili b'Allah, hey, hili bay yo
 
 # 1:37, sylab: 7
-19: 
+19: We getting Arab money
 
 # 1:41, sylab: 6
-20: 
+20: We getting Arab money
 
 # 1:42, sylab: 8
-21: 
+21: Hala sheiki, ha lini falla
 
 # 1:45, sylab: 12
-22: 
+22: Mili ha lan shi inni mala
 
 # 1:48, sylab: 7
-23: 
+23: We getting Arab money
 
 # 1:50, sylab: 8
-24: 
+24: We getting Arab money
 
 # 2:13, sylab: 11
-25: 
+25: La ilaha illa-llah, ha la ili, hay yo
 
 # 2:16, sylab: 12
-26: 
+26: Hili b'Allah, hey, hili bay yo
 
 # 2:18, sylab: 7
-27: 
+27: We getting Arab money
 
 # 2:22, sylab: 6
-28: 
+28: We getting Arab money
 
 # 2:24, sylab: 8
-29: 
+29: Hala sheiki, ha lini falla
 
 # 2:26, sylab: 12
-30: 
+30: Mili ha lan shi inni mala
 
 # 2:29, sylab: 7
-31: 
+31: We getting Arab money
 
 # 2:31, sylab: 8
-32: 
+32: We getting Arab money
 
+[Ganja Trip]
+
+# 0:01, sylab: 12
+1: Bo tak to było, spotkało się dwóch ziomków,
+
+# 0:06, sylab: 5
+2: no i zapaliło.
+
+# 0:07, sylab: 15
+3: Rozmowa się kleiła, no i było bardzo miło,
+
+# 0:13, sylab: 14
+4: ale się skończyło, przybyło dwóch polizmanów
+
+# 0:18, sylab: 7
+5: no i zaburzyło, ha!
+
+# 0:21, sylab: 11
+6: - "Panowie to bardzo poważna sprawa,
+
+# 0:24, sylab: 14
+7: marihuanina to narkotyk nie zabawa."
+
+# 0:29, sylab: 13
+8: Okej, niech tak myśli to tylko typa sprawa,
+
+# 0:33, sylab: 14
+9: ale skończy tak jak Jozin z Bazin na morawach.
+
+# 0:37, sylab: 1
+10: Bum!
+
+# 0:39, sylab: 14
+11: Była piękna niedziela, oni zabrali worek,
+
+# 0:44, sylab: 14
+12: mieli iść na komendę, a wrócili we wtorek.
+
+# 0:48, sylab: 15
+13: Jeden czerwone usta, drugi rozpięty rozporek,
+
+# 0:53, sylab: 12
+14: nie wnikam, bo w kieszeni czeka Lolek. Ha!
+
+# 1:03, sylab: 10
+15: To jest piękna bomba, kocham ten stan.
+
+# 1:05, sylab: 14
+16: Ja nie palę, bo muszę, tylko wtedy, kiedy mam.
+
+# 1:09, sylab: 10
+17: Nowe horyzonty wciąż odkrywam.
+
+# 1:12, sylab: 8
+18: Palę blanta, Ganja trip trwa.
+
+# 1:14, sylab: 8
+19: Znowu klikam kolejny trip
+
+# 1:16, sylab: 10
+20: i weekend pięknie się zaczyna.
+
+# 1:19, sylab: 12
+21: Nie liczy się jutro, bo liczy się chwila.
+
+# 1:22, sylab: 14
+22: Wie już o tym każdy chłopak i każda dziewczyna,
+
+# 1:25, sylab: 6
+23: liczy się chillout!
+
+# 1:26, sylab: 6
+24: - "Gdzie jest ta butelka?"
+
+# 1:28, sylab: 14
+25: - "Nie wiem, sam ziomek nie mogę znaleźć tu wiaderka."
+
+# 1:31, sylab: 14
+26: Cieszę się jak dziecko, które dostało cukierka,
+
+# 1:34, sylab: 12
+27: zapalmy i pobawmy się z prawem w berka.
+
+# 1:37, sylab: 10
+28: To jest piękna bomba, kocham ten stan.
+
+# 1:40, sylab: 14
+29: Ja nie palę, bo muszę, tylko wtedy, kiedy mam.
+
+# 1:43, sylab: 10
+30: Nowe horyzonty wciąż odkrywam.
+
+# 1:46, sylab: 8
+31: Palę blanta, Ganja trip trwa.
+
+# 1:49, sylab: 10
+32: To jest piękna bomba, kocham ten stan.
+
+# 1:52, sylab: 14
+33: Ja nie palę, bo muszę, tylko wtedy, kiedy mam.
+
+# 1:56, sylab: 10
+34: Nowe horyzonty wciąż odkrywam.
+
+# 1:58, sylab: 8
+35: Palę blanta, Ganja trip trwa.
+
+# 2:00, sylab: 9
+36: Jesteśmy wolni, mamy swój kraj,
+
+# 2:03, sylab: 14
+37: chcemy legalizacji - prezydencie, nam ją daj.
+
+# 2:06, sylab: 8
+38: Polska - Wschodniej Europy kraj,
+
+# 2:09, sylab: 14
+39: ale beznadzieja tak, jak Tokio Hotel - Schrei.
+
+# 2:12, sylab: 8
+40: Bo wtedy, nawet od biedy,
+
+# 2:14, sylab: 12
+41: uciekniemy, by z pasją spełniać potrzeby.
+
+# 2:17, sylab: 11
+42: Nie chcę nic więcej prócz kawałka gleby,
+
+# 2:19, sylab: 14
+43: wydajnego drzewa, jedzenia, pięknej kobiety.
+
+# 2:24, sylab: 10
+44: To jest piękna bomba, kocham ten stan.
+
+# 2:26, sylab: 14
+45: Ja nie palę, bo muszę, tylko wtedy, kiedy mam.
+
+# 2:30, sylab: 10
+46: Nowe horyzonty wciąż odkrywam.
+
+# 2:33, sylab: 8
+47: Palę blanta, Ganja trip trwa.
+
+# 2:35, sylab: 13
+48: Bawimy się w chowanego, policjancie mam
+
+# 2:38, sylab: 8
+49: za domem pachnące drzewo.
+
+# 2:40, sylab: 12
+50: Wiem, że Ty chcesz zabrać je, ale nic z tego.
+
+# 2:42, sylab: 12
+51: Sadzę, palę, mam, no i nic Ci do tego,
+
+# 2:46, sylab: 6
+52: ja bronię swojego.
+
+# 2:47, sylab: 12
+53: Powiem Ci dlaczego, ziomek, Ty nigdy nie
+
+# 2:50, sylab: 8
+54: zostaniesz moim kolegą,
+
+# 2:54, sylab: 13
+55: dlaczego moje oczy i uszy jej strzegą.
+
+# 2:57, sylab: 6
+56: Chcesz wiedzieć dlaczego?
+
+# 2:59, sylab: 7
+57: Cała prawda tkwi w tym, że
+
+# 3:06, sylab: 10
+58: wasze życie wpada w nędzną monotonię,
+
+# 3:09, sylab: 12
+59: a w naszych sercach prawdziwy ogień płonie.
+
+[Byrds Mylk Attic]
+
+# 0:00, sylab: 9
+1: Zagram piosenkę, nie ty, ale
+
+# 0:01, sylab: 8
+2: Bądź cicho, bądź cicho Paweł
+
+# 0:23, sylab: 13
+3: W sumie chciałbym coś więcej, ale głupio mi jest
+
+# 0:26, sylab: 9
+4: Bo znam Cię już dłużej i ciekawi mnie
+
+# 0:29, sylab: 12
+5: Twój stan do tej rzeczy i czy powiesz mi: "nie"
+
+# 0:33, sylab: 7
+6: Bo poznać opinię Twoją już chcę
+
+# 0:44, sylab: 10
+7: W sumie chciałbym to rzucić i wyrwać się gdzieś
+
+# 0:46, sylab: 13
+8: Wszystkiego mam dość i często jest źle
+
+# 0:50, sylab: 9
+9: Nie układa się nic, jak domek z kart
+
+# 0:53, sylab: 10
+10: Moje życie to jest jakiś żart
+
+# 1:10, sylab: 6
+11: Im dłużej zwlekam z tym
+
+# 1:13, sylab: 7
+12: To tym bardziej się boję
+
+# 1:17, sylab: 6
+13: Że stracę szansę na
+
+# 1:20, sylab: 7
+14: Wspólne życie we dwoje
+
+# 1:23, sylab: 6
+15: I czekam, czekam wciąż
+
+# 1:27, sylab: 9
+16: I czekam, czekam, czekam na cud
+
+# 1:30, sylab: 8
+17: I czekam, czekam, czekam wciąż
+
+# 1:33, sylab: 7
+18: Daj mi tylko jakiś znak
+
+# 1:43, sylab: 11
+19: Na pewno powiesz, powiesz mi: "nie"
+
+# 1:46, sylab: 10
+20: Boję się, że wyśmiejesz mnie
+
+# 1:50, sylab: 13
+21: Obawiam się wciąż i nie wiem nic
+
+# 1:53, sylab: 9
+22: Bo w zakłamaniu boję się żyć
+
+# 2:10, sylab: 6
+23: Im dłużej zwlekam z tym
+
+# 2:13, sylab: 7
+24: To tym bardziej się boję
+
+# 2:17, sylab: 6
+25: Że stracę szansę na
+
+# 2:20, sylab: 7
+26: Wspólne życie we dwoje
+
+# 2:23, sylab: 6
+27: I czekam, czekam wciąż
+
+# 2:27, sylab: 9
+28: I czekam, czekam, czekam na cud
+
+# 2:30, sylab: 8
+29: I czekam, czekam, czekam wciąż
+
+# 2:33, sylab: 7
+30: Daj mi tylko jakiś znak
+
+# 3:10, sylab: 14
+31: W sumie chciałbym to rzucić i wyrwać się gdzieś
+
+# 3:13, sylab: 11
+32: Wszystkiego mam dość i często jest źle
+
+# 3:17, sylab: 8
+33: Nie układa się nic, jak domek z kart
+
+# 3:20, sylab: 9
+34: Moje życie to jest jakiś żart
