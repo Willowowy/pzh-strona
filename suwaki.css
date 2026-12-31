@@ -1,0 +1,26 @@
+/* Paski przewijania z buźką (obrazki/pasek-*.png) – dla wszystkich stron.
+   Ramka rozciąga się razem z długością suwaka, a buźka zostaje na środku i się nie gniecie. */
+::-webkit-scrollbar { width: 20px; height: 20px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #fff6c2; }
+::-webkit-scrollbar-thumb {
+  border-style: solid;
+  border-color: transparent;
+  background: #faf076 center / 100% auto no-repeat padding-box;
+}
+::-webkit-scrollbar-thumb:vertical {
+  min-height: 40px;
+  border-width: 7px 4px 11px 3px;
+  border-image: url(obrazki/pasek-ramka.png) 21 12 33 9 stretch;
+  background-image: url(obrazki/pasek-srodek.png);
+}
+::-webkit-scrollbar-thumb:horizontal {
+  min-width: 40px;
+  border-width: 3px 11px 4px 7px;
+  border-image: url(obrazki/pasek-ramka-poziomy.png) 9 33 12 21 stretch;
+  background-image: url(obrazki/pasek-buzka.png);
+  background-size: auto 100%;
+}
+/* Firefox nie pozwala wstawiać obrazków w paski: dostaje same kolory */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-color: #fab40f #fff6c2; }
+}

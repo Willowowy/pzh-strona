@@ -53,6 +53,7 @@
     <a href="tapety.html" class="zablokowany" title="Wkrótce!" aria-disabled="true" tabindex="-1">TAPETY</a>
     <a href="minecraft.html" class="zablokowany" title="Wkrótce!" aria-disabled="true" tabindex="-1">MINECRAFT</a>
     <a href="patroni.html" class="zablokowany" title="Wkrótce!" aria-disabled="true" tabindex="-1">PATRONI PROJEKTU</a>
+    <a class="zablokowany menu-radio" title="Wkrótce!" aria-disabled="true">RADIO<span class="nowosc">SOON?</span></a>
     <div class="menu-gry">
       <button type="button" class="menu-gry-przycisk">GRY ▾<span class="nowosc">NOWOŚĆ!!!</span></button>
       <div class="menu-gry-lista">
@@ -127,18 +128,11 @@
           <div class="radio-slupki" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="radio-sterowanie">
-          <button type="button" class="radio-przycisk radio-graj" id="radio-graj">▶ GRAJ</button>
-          <button type="button" class="radio-przycisk" id="radio-wycisz" aria-pressed="false">WYCISZ</button>
+          <button type="button" class="radio-ikona" id="radio-graj" aria-label="Graj" title="Graj"><img src="obrazki/radio/graj.png" alt=""></button>
+          <button type="button" class="radio-ikona" id="radio-wycisz" aria-label="Wycisz" title="Wycisz" aria-pressed="false"><img src="obrazki/radio/glosnik.png" alt=""></button>
           <label class="radio-glosnosc">VOL <input type="range" id="radio-glosnosc" min="0" max="100" value="70" aria-label="Głośność radia"></label>
         </div>
-        <!-- miejsce na kolejne przyciski: usuń "disabled", nadaj id i podepnij w radio.js -->
-        <div class="radio-dodatkowe">
-          <button type="button" class="radio-przycisk" disabled title="Wkrótce!">– – –</button>
-          <button type="button" class="radio-przycisk" disabled title="Wkrótce!">– – –</button>
-          <button type="button" class="radio-przycisk" disabled title="Wkrótce!">– – –</button>
-          <button type="button" class="radio-przycisk" disabled title="Wkrótce!">– – –</button>
-        </div>
-        <audio id="radio-dzwiek" data-src="dzwieki/radio.mp3" preload="none" loop></audio>
+        <audio id="radio-dzwiek" preload="none"></audio>
       </div>
 
       <div class="tadziotv">
@@ -310,6 +304,7 @@
 </div>
 
 <script src="wspolne.js"></script>
+<script src="dzwieki/radio/lista.js"></script>
 <script src="radio.js"></script>
 <script>
 function _z(s) {

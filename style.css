@@ -1,4 +1,6 @@
 
+@import url('suwaki.css');
+
 :root {
   --zielony-ciemny: #0b5a2b;
   --zielony: #138a43;
@@ -160,6 +162,16 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
   color: #fff;
   text-shadow: 0 -1px 0 rgba(0,0,0,.4);
 }
+/* RADIO w menu: wygląda jak inne zablokowane, ale plakietka SOON? zostaje w pełnym kolorze,
+   więc zamiast wyszarzać cały przycisk (opacity) przygaszamy sam napis i kreski po bokach */
+#menu a.menu-radio,
+#menu a.menu-radio:hover {
+  opacity: 1;
+  color: rgba(255,255,255,.55);
+  text-shadow: 0 -1px 0 rgba(0,0,0,.22);
+  border-left-color: rgba(255,255,255,.11);
+  border-right-color: rgba(0,0,0,.11);
+}
 
 #tasma {
   display: flex;
@@ -268,13 +280,6 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
   background: #fff;
   border-top: 2px solid var(--tadzio);
 }
-#tadziennik-newsy::-webkit-scrollbar { width: 14px; }
-#tadziennik-newsy::-webkit-scrollbar-thumb {
-  background: #ffd84a url('obrazki/SCROLLMERRY.png') center / contain no-repeat;
-  border-radius: 7px;
-}
-#tadziennik-newsy::-webkit-scrollbar-track { background-color: var(--tadzio-jasny); }
-
 .news {
   padding: 10px;
   border-bottom: 1px dashed var(--tadzio);
@@ -417,12 +422,28 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
   background: var(--tadzio-ciemny);
   border-radius: 3px;
 }
+/* samo radio ma kolory swoich ikonek: żółty, pomarańczowy i morski */
+.tadzioradio {
+  --radio-zolty: #faf076;
+  --radio-pomarancz: #fab40f;
+  --radio-morski: #00aea6;
+  --radio-morski-ciemny: #004c47;
+  background: #fffbd6;
+  border: 2px solid var(--radio-pomarancz);
+  box-shadow: 0 0 8px rgba(250,180,15,.45);
+}
+.tadzioradio h2 {
+  color: var(--radio-morski-ciemny);
+  text-shadow: none;
+  background: linear-gradient(to bottom, #fdf7ae, var(--radio-zolty) 60%, #fbd444);
+}
+.tadzioradio h2 small { color: var(--radio-zolty); background: var(--radio-morski-ciemny); }
 .radio-wyswietlacz {
   margin: 8px 8px 0;
   padding: 6px;
-  background: #04233a;
-  border: 2px inset #9fd8f5;
-  border-radius: 4px;
+  background: var(--radio-morski-ciemny);
+  border: 2px solid var(--radio-morski);
+  border-radius: 6px;
 }
 .radio-status {
   overflow: hidden;
@@ -431,15 +452,15 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
   font-size: 13px;
   font-weight: bold;
   text-align: center;
-  color: #7fe3ff;
-  text-shadow: 0 0 5px rgba(127,227,255,.8);
+  color: var(--radio-zolty);
+  text-shadow: 0 0 5px rgba(250,240,118,.7);
 }
-.tadzioradio.gra .radio-status span { display: inline-block; padding-left: 100%; animation: przewijaj 12s linear infinite; }
+.radio-status.dlugi span { display: inline-block; padding-left: 100%; animation: przewijaj 12s linear infinite; }
 .radio-slupki { display: flex; align-items: flex-end; gap: 3px; height: 22px; margin-top: 5px; }
 .radio-slupki i {
   flex: 1;
   height: 3px;
-  background: linear-gradient(to top, #33b4f5, #a8e4ff);
+  background: linear-gradient(to top, var(--radio-pomarancz), var(--radio-zolty));
 }
 .tadzioradio.gra .radio-slupki i { animation: radio-slupek .7s ease-in-out infinite alternate; }
 .radio-slupki i:nth-child(3n+1) { animation-duration: .45s !important; }
@@ -447,27 +468,13 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
 .radio-slupki i:nth-child(4n) { animation-duration: .9s !important; animation-delay: -.5s !important; }
 @keyframes radio-slupek { from { height: 3px; } to { height: 22px; } }
 
-.radio-sterowanie, .radio-dodatkowe { display: flex; align-items: center; gap: 6px; padding: 8px 8px 0; }
-.radio-dodatkowe { padding: 6px 8px 8px; }
-.radio-przycisk {
-  padding: 5px 8px;
-  font-family: "Trebuchet MS", Verdana, sans-serif;
-  font-size: 11px;
-  font-weight: bold;
-  white-space: nowrap;
-  color: #fff;
-  text-shadow: 0 -1px 0 rgba(0,60,100,.6);
-  background: linear-gradient(to bottom, #8ad8ff 0%, #33b4f5 50%, #1f8fd1 51%, #35a8e6 100%);
-  border: 1px solid #14689c;
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.4);
-  cursor: pointer;
-}
-.radio-przycisk:hover { filter: brightness(1.1); }
-.radio-przycisk:active { transform: translateY(1px); }
-.radio-przycisk:disabled { opacity: .45; cursor: not-allowed; filter: none; transform: none; }
-.radio-graj { width: 72px; }
-.radio-dodatkowe .radio-przycisk { flex: 1; }
+.radio-sterowanie { display: flex; align-items: center; gap: 6px; padding: 6px 8px; }
+/* przyciski radia: same ikonki (obrazki/radio/) */
+.radio-ikona { flex: none; display: grid; place-items: center; width: 54px; height: 52px; padding: 0; background: none; border: 0; cursor: pointer; }
+.radio-ikona img { display: block; width: 100%; transition: transform .12s; }
+#radio-graj img { width: 48px; }
+.radio-ikona:hover img { transform: scale(1.1); }
+.radio-ikona:active img { transform: scale(.93); }
 .radio-glosnosc {
   flex: 1;
   min-width: 0;
@@ -476,11 +483,15 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
   gap: 4px;
   font-size: 10px;
   font-weight: bold;
-  color: var(--tadzio-ciemny);
+  color: var(--radio-morski-ciemny);
 }
-.radio-glosnosc input { flex: 1; min-width: 0; margin: 0; accent-color: var(--tadzio-ciemny); }
+.radio-glosnosc input { flex: 1; min-width: 0; height: 28px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.radio-glosnosc input::-webkit-slider-runnable-track { height: 8px; background: var(--radio-morski); border: 1px solid #008a84; border-radius: 4px; }
+.radio-glosnosc input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 26px; margin-top: -10px; background: url(obrazki/radio/suwak.png) center / contain no-repeat; border: 0; }
+.radio-glosnosc input::-moz-range-track { height: 6px; background: var(--radio-morski); border: 1px solid #008a84; border-radius: 4px; }
+.radio-glosnosc input::-moz-range-thumb { width: 28px; height: 26px; background: url(obrazki/radio/suwak.png) center / contain no-repeat; border: 0; border-radius: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .tadzioradio.gra .radio-status span { padding-left: 0; animation: none; }
+  .radio-status.dlugi span { padding-left: 0; animation: none; }
   .tadzioradio.gra .radio-slupki i { animation: none; height: 12px; }
 }
 
@@ -548,14 +559,7 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
   overflow-y: auto;
   background: #fff;
   border-top: 2px solid var(--zielony-jasny);
-  scrollbar-color: var(--zielony-jasny) var(--mieta);
 }
-.info-przewijane::-webkit-scrollbar { width: 14px; }
-.info-przewijane::-webkit-scrollbar-thumb {
-  background: var(--zielony-jasny) url('obrazki/SCROLLMERRY.png') center / contain no-repeat;
-  border-radius: 7px;
-}
-.info-przewijane::-webkit-scrollbar-track { background-color: var(--mieta); }
 .info-sekcja { border-bottom: 1px dashed var(--ramka); }
 .info-sekcja:nth-of-type(even) { background: var(--mieta); }
 .info-sekcja > h3 {
@@ -581,10 +585,12 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 2px dotted
 .tab-wybor select:first-child { flex: 1 0 100%; font-weight: bold; }
 #tab-lista { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: miejsce; }
 #tab-lista li { display: flex; align-items: center; gap: 7px; padding: 4px 6px; border-bottom: 1px dotted var(--tadzio); counter-increment: miejsce; }
-#tab-lista li::before { content: counter(miejsce); flex: none; display: grid; place-items: center; width: 20px; height: 20px; font-size: 10px; font-weight: bold; color: #222; background: var(--tadzio-jasny); border: 1px solid var(--tadzio); border-radius: 50%; }
-#tab-lista li:nth-child(1)::before { background: #ffd21f; border-color: #c98f00; }
-#tab-lista li:nth-child(2)::before { background: #dfe6ea; border-color: #93a0a8; }
-#tab-lista li:nth-child(3)::before { background: #f0b27a; border-color: #b0672a; }
+#tab-lista li::before { content: counter(miejsce); flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin: 0 6px; font-size: 10px; font-weight: bold; color: #222; background: var(--tadzio-jasny); border: 1px solid var(--tadzio); border-radius: 50%; }
+/* podium: cyfry-ludziki zamiast kółek (numer zostaje w treści, tylko niewidoczny) */
+#tab-lista li:nth-child(-n+3)::before { width: 34px; height: 34px; margin: 0; font-size: 0; color: transparent; border: 0; border-radius: 0; background: center / contain no-repeat; }
+#tab-lista li:nth-child(1)::before { background-image: url(obrazki/miejsce-1.png); }
+#tab-lista li:nth-child(2)::before { background-image: url(obrazki/miejsce-2.png); }
+#tab-lista li:nth-child(3)::before { background-image: url(obrazki/miejsce-3.png); }
 #tab-lista li.ja { color: #222; background: #fff6c2; }
 #tab-lista li.pusto { justify-content: center; padding: 14px 6px; font-size: 11px; }
 #tab-lista li.pusto::before { display: none; }
