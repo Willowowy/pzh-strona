@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><title>Guitar Star-mery</title>
-<meta name="claude:search" content="Guitar Star-mery: gra rytmiczna w stylu Guitar Hero z sześcioma piosenkami: Materacci, Rezerwiści, Lodołamacz, Arab Money, Byrds Mylk Attic i Ganja Trip. Retro pikselowa grafika, tryb 5 torów (D F J K L) i 4 torów (D F J K), kalibracja opóźnienia, pięć poziomów trudności z trybem POPIERDOLONY, turbo, mnożnik, gwiazdki i najlepsze wyniki. Rhythm game, note highway, keyboard.">
+<meta name="claude:search" content="Guitar Star-mery: gra rytmiczna w stylu Guitar Hero z czternastoma piosenkami, codziennie o 16:00 trzy inne. Retro pikselowa grafika, tryb 5 torów (D F J K L) i 4 torów (D F J K), kalibracja opóźnienia, pięć poziomów trudności z trybem POPIERDOLONY, turbo, mnożnik, gwiazdki i najlepsze wyniki. Rhythm game, note highway, keyboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../../suwaki.css">
 <style>
@@ -115,13 +115,15 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
 .poz small{margin-top:auto;padding-top:2px;font-size:10px;color:#333}
 .poz em{min-height:2.5em;font-style:normal;font-size:10px;color:#555}
 .poz em i{font-style:normal;color:#f0a800;letter-spacing:1px}
-/* wpis na tablicę wyników po piosence */
-#wpis{margin-top:10px;padding:8px 10px 10px;border:1px solid #c98f00;border-radius:4px;background:#fff6c2}
-#wpis[hidden]{display:none}
-#wpis label{display:block;font:bold 11px "Trebuchet MS",Verdana,sans-serif;color:#5a4300;text-transform:uppercase;letter-spacing:1px}
-#wpis div{display:flex;gap:6px;margin-top:6px}
-#wpis input{flex:1;min-height:38px;padding:0 10px;border:1px solid #0a4a24;border-radius:4px;background:#fff;font-size:16px;font-weight:bold}
-#wpis .go{width:auto;margin:0;padding:0 18px;min-height:38px}
+/* ksywka przed graniem; wynik zapisuje się sam po piosence */
+.start{display:flex;gap:6px;margin-top:10px}
+.start .go{flex:1.4;width:auto;min-width:0;margin:0;line-height:1.15}
+#nick{flex:1;width:0;min-height:42px;padding:0 10px;border:1px solid #0a4a24;border-radius:4px;background:#fff;font-size:16px;font-weight:bold}
+#nick.brak{border-color:#c00000;background:#ffe9e9}
+#nickInfo{margin:4px 0 0;text-align:center;font-weight:bold;color:#b00000}
+#nickInfo:empty{display:none}
+.poz.zamk{cursor:default;opacity:.55;filter:grayscale(1)}
+.poz.zamk:hover{transform:none;box-shadow:none}
 #wpisInfo{margin:10px 0 0;text-align:center;font-weight:bold;color:var(--ziel)}
 #wpisInfo:empty{display:none}
 /* logo: jedyny pikselowy akcent */
@@ -173,7 +175,9 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
    <label><input type="radio" name="fr" id="fr-5" value="5">5<span class="kl" id="kl5"></span></label>
    <label><input type="radio" name="fr" id="fr-4" value="4">4<span class="kl" id="kl4"></span></label>
   </div></fieldset>
-  <button class="go" id="play" disabled>Wczytuję muzykę 0%</button>
+  <div class="start"><input id="nick" maxlength="16" placeholder="Twoja ksywka" aria-label="Twoja ksywka na tablicę wyników" autocomplete="nickname" spellcheck="false" enterkeyhint="go">
+   <button class="go" id="play" disabled>Wczytuję muzykę 0%</button></div>
+  <p id="nickInfo" role="alert"></p>
   <button type="button" class="alt" id="calB"></button>
   <details><summary>Ustawienia</summary>
    <p id="how"></p>
@@ -195,9 +199,8 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
 <div class="panel" id="pause" hidden><div class="card"><h2>Pauza</h2>
  <button class="go" id="res">Graj dalej</button><button class="alt" id="again1">Od początku (R)</button><button class="alt" id="quit1">Menu</button></div></div>
 <div class="panel" id="end" hidden><div class="card"><h2 id="endT"></h2><div class="endSong" id="endSong"></div><div id="stars"></div>
- <form id="wpis" hidden><label for="nick">Wpisz się na tablicę wyników</label>
-  <div><input id="nick" maxlength="16" placeholder="Twoja ksywka" autocomplete="nickname" spellcheck="false" enterkeyhint="send"><button class="go" id="wpisB">Wpisz</button></div></form>
  <p id="wpisInfo" role="status"></p>
+ <button type="button" class="alt" id="wpisB" hidden>Spróbuj zapisać jeszcze raz</button>
  <div class="nums" id="nums"></div><p id="tip"></p>
  <div id="timing"></div><button type="button" class="alt" id="fixOff" hidden></button>
  <button class="go" id="again2">Jeszcze raz (R)</button><button class="alt" id="quit2">Menu</button></div></div>
@@ -211,14 +214,23 @@ details{margin-top:10px}summary{font-weight:bold;color:var(--ziel);cursor:pointe
  <button type="button" class="alt" id="calQuit">Wróć do menu</button></div></div>
 
 <script src="tablica.js"></script>
+<script src="rotacja.js"></script>
 <script>window.PIOSENKI=[];function PIOSENKA(p){PIOSENKI.push(p)}</script>
-<!-- lista piosenek: nowa piosenka = nowy folder w piosenki/ i jedna linijka tutaj -->
+<!-- lista piosenek: nowa piosenka = nowy folder w piosenki/, linijka tutaj i linijka w rotacja.js -->
 <script src="piosenki/materacci/piosenka.js"></script>
 <script src="piosenki/rezerwisci/piosenka.js"></script>
 <script src="piosenki/lodolamacz/piosenka.js"></script>
 <script src="piosenki/arab-money/piosenka.js"></script>
 <script src="piosenki/byrds-mylk-attic/piosenka.js"></script>
 <script src="piosenki/ganja-trip/piosenka.js"></script>
+<script src="piosenki/diddy-tv/piosenka.js"></script>
+<script src="piosenki/niepowstrzymany/piosenka.js"></script>
+<script src="piosenki/moj-przyjaciel-grubas/piosenka.js"></script>
+<script src="piosenki/cma/piosenka.js"></script>
+<script src="piosenki/powiedziala-tak/piosenka.js"></script>
+<script src="piosenki/mortal-kumbia/piosenka.js"></script>
+<script src="piosenki/d-jak-dycha/piosenka.js"></script>
+<script src="piosenki/szwagry-theme/piosenka.js"></script>
 <script>
 {
 // Piosenki są w folderze piosenki/, każda w swoim piosenka.js (instrukcja: piosenki/JAK-DODAC-PIOSENKE.txt).
@@ -266,14 +278,11 @@ function zrob(p){
   ch.popierdolony=p.nuty.popierdolony||popier(ch.expert,p.tempo);
   return{...STD,id:p.id,name:p.nazwa,by:p.autor||'',chart:ch,ly:p.tekst||[],cover:p.okladka?dir+p.okladka:'starmery.png',spb:p.tempo,len:p.dlugosc,start:p.wstep??.25,
     tracks:p.podklad?{lead:p.melodia,back:p.podklad}:{lead:p.melodia},
-    // dodatki, z których korzystają ukryte piosenki
-    tytul:p.tytul,frazy:p.frazy,kolory:p.kolory,kar:p.karaoke,tlo:p.tlo&&dir+p.tlo,styl:p.styl&&dir+p.styl};
+    // dodatki, które może mieć piosenka (gęstość gwiazdek, kolory toru, karaoke, obrazek za torem)
+    frazy:p.frazy,kolory:p.kolory,kar:p.karaoke,tlo:p.tlo&&dir+p.tlo};
 }
 const SONGS={};
 for(const p of window.PIOSENKI||[])SONGS[p.id]=zrob(p);
-// Ukryte piosenki: nie ma ich w SONGS, więc nie trafiają na listę ani na tablicę wyników.
-const TAJNE={diddy:'diddy-tv'}; // kod wpisywany w menu -> folder w piosenki/
-let tajna=null,wpisane='';
 let SG,CHART,SPB,LEN;
 const DEFK={lanes:[['KeyD','D'],['KeyF','F'],['KeyJ','J'],['KeyK','K'],['KeyL','L']],turbo:['Space','Spacja']}; // domyślne klawisze: [kod, napis]
 const DEFK4={lanes:[['KeyD','D'],['KeyF','F'],['KeyJ','J'],['KeyK','K']],turbo:['Space','Spacja']};
@@ -293,7 +302,14 @@ for(const k of Object.keys(LV)){
   if(S.best[k]){S.best['materacci-'+k]??=S.best[k];delete S.best[k]}
   if(S.best['rez-'+k]){S.best['rezerwisci-'+k]??=S.best['rez-'+k];delete S.best['rez-'+k]}
 }
-if(!SONGS[S.song])S.song=Object.keys(SONGS)[0];
+// które piosenki są teraz w rotacji (przed startem rotacji: wszystkie)
+let dzien,IDS;
+function ustalRotacje(){
+  dzien=ROTACJA.numer();
+  IDS=ROTACJA.dzis().filter(id=>SONGS[id]);
+  if(!IDS.includes(S.song))S.song=IDS[0];
+}
+ustalRotacje();
 if(S.fr!=4)S.fr=5;
 // rekordy 4 torów trzymane osobno od 5
 const rk=id=>id+'-'+S.lv+(S.fr==4?'-4k':''), bk=()=>rk(SG.id);
@@ -327,9 +343,13 @@ function bindKey(e){ // nowy klawisz dla wybranego toru albo turbo; zajęty klaw
   cur[0]=e.code;cur[1]=keyLab(e);if(j>=0&&all[j]!==cur){all[j][0]=was[0];all[j][1]=was[1]}
   bindI=null;save();applyKeys();$('bindTip').textContent='';
 }
-const IDS=Object.keys(SONGS);
-$('sg').innerHTML=IDS.map(k=>{const v=SONGS[k];return `<button type="button" class="tile" data-k="${k}" aria-label="${escK(v.name)} – ${escK(v.by)}"><img src="${escK(v.cover)}" alt=""><i class="rek" id="rk-${k}"></i></button>`}).join('');
-$('dots').innerHTML=IDS.map(()=>'<i></i>').join('');
+const opis=(...a)=>a.filter(Boolean).join(' · ');
+function kafelki(){ // okładki i kropki dla piosenek, które można teraz grać
+  $('sg').innerHTML=IDS.map(k=>{const v=SONGS[k];return `<button type="button" class="tile" data-k="${k}" aria-label="${escK(opis(v.name,v.by))}"><img src="${escK(v.cover)}" alt=""><i class="rek" id="rk-${k}"></i></button>`}).join('');
+  $('dots').innerHTML=IDS.map(()=>'<i></i>').join('');
+  $('listaB').textContent=`Wszystkie piosenki (${Object.keys(SONGS).length})`+(ROTACJA.dziala()?' · nowe o 16:00':'');
+}
+kafelki();
 function karu(){ // ustawia okładki w kółko wokół wybranej
   const n=IDS.length,c=IDS.indexOf(S.song);
   [...$('sg').children].forEach((t,i)=>{
@@ -341,7 +361,14 @@ function karu(){ // ustawia okładki w kółko wokół wybranej
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i==c));
   $('sgT').textContent=SG.name;$('sgA').textContent=SG.by;
 }
-function pick(k){if(st=='load'||tajna||k==S.song)return;S.song=k;save();useSong();showSet();showKar();buf={};size();fetchAll()}
+function zmien(){useSong();showSet();showKar();buf={};size();fetchAll()} // po wybraniu innej piosenki
+function pick(k){if(st=='load'||k==S.song||!IDS.includes(k))return;S.song=k;save();zmien()}
+// o 16:00 wchodzi nowa trójka: odświeżamy menu (w trakcie grania czekamy, aż gracz skończy)
+function nowaRotacja(){
+  if(ROTACJA.numer()==dzien)return false;
+  const przed=IDS.join();ustalRotacje();if(IDS.join()==przed)return false;
+  save();kafelki();zmien();return true;
+}
 const krok=d=>pick(IDS[(IDS.indexOf(S.song)+d+IDS.length)%IDS.length]);
 $('prev').onclick=()=>krok(-1);$('nxt').onclick=()=>krok(1);
 let swip=false;
@@ -359,7 +386,7 @@ const showSet=()=>{
   const b=S.best[bk()];
   $('best').innerHTML=`<span>Czas: <b>${czas(LEN)}</b></span><span>Tempo: <b>${Math.round(60/SPB)} BPM</b></span><span>Nut: <b>${CHART[S.lv].length}</b></span>`
     +(b?`<span>Rekord: <b>${fmt(b.score)} pkt</b>, ${b.acc}%${b.s!=null?` <span class="gw" aria-label="${b.s} z 5 gwiazdek">${gw(b.s)}</span>`:''}</span>`:'<span>Rekordu jeszcze nie ma</span>');
-  for(const k in SONGS){const r=S.best[rk(k)];$('rk-'+k).textContent=r?(r.s!=null?'★'.repeat(r.s)||'✓':'✓'):''}
+  for(const k of IDS){const r=S.best[rk(k)];$('rk-'+k).textContent=r?(r.s!=null?'★'.repeat(r.s)||'✓':'✓'):''}
   doStrony();
 };
 // gra siedzi w ramce na starmery.html: mówimy panelowi z tablicą wyników, co jest wybrane
@@ -368,7 +395,10 @@ function doStrony(nowy){
   parent.postMessage({typ:'starmery',piosenki:IDS.map(k=>({id:k,nazwa:SONGS[k].name})),poziomy:LV,wybor:{piosenka:S.song,poziom:S.lv,tory:S.fr},nowy},'*');
 }
 addEventListener('message',e=>{if(e.source===parent&&e.data?.typ=='starmery-halo')doStrony()});
-function useSong(){SG=tajna||SONGS[S.song];CHART=SG.chart;SPB=SG.spb;LEN=SG.len;document.body.className=SG.id}
+function useSong(){
+  SG=SONGS[S.song];CHART=SG.chart;SPB=SG.spb;LEN=SG.len;document.body.className=SG.id;
+  if(SG.tlo&&!SG.img)SG.img=Object.assign(new Image(),{onload:()=>size(),src:SG.tlo});
+}
 useSong();
 const fmt=n=>Math.round(n).toLocaleString('pl-PL');
 showSet();
@@ -383,48 +413,27 @@ delete S.txt;save();
 // --- panel ze wszystkimi piosenkami ---
 function listaOpen(){
   if(st!='menu')return;
-  $('listaOpis').textContent=`Rekordy: ${LV[S.lv]}, ${S.fr} ${S.fr==4?'tory':'torów'}. Kliknij piosenkę, żeby ją wybrać.`;
-  $('siatka').innerHTML=IDS.map(k=>{const v=SONGS[k],r=S.best[rk(k)];return `<button type="button" class="poz${k==S.song?' on':''}" data-k="${k}" aria-current="${k==S.song}"><img src="${escK(v.cover)}" alt=""><b>${escK(v.name)}</b><span>${escK(v.by)}</span><small>${czas(v.len)} · ${Math.round(60/v.spb)} BPM</small><em>${r?`${r.s!=null?`<i>${gw(r.s)}</i><br>`:''}${fmt(r.score)} pkt`:'bez rekordu'}</em></button>`}).join('');
+  const rot=ROTACJA.dziala(),reszta=rot?Object.keys(SONGS).filter(k=>!IDS.includes(k)):[];
+  $('listaOpis').textContent=(rot?'Dziś można grać trzy pierwsze, reszta wraca w kolejnych dniach o 16:00. ':'Kliknij piosenkę, żeby ją wybrać. ')+`Rekordy: ${LV[S.lv]}, ${S.fr} ${S.fr==4?'tory':'torów'}.`;
+  const poz=(k,zamk)=>{const v=SONGS[k],r=S.best[rk(k)];return `<button type="button" class="poz${k==S.song?' on':''}${zamk?' zamk':''}" data-k="${k}" aria-current="${k==S.song}"${zamk?' disabled':''}><img src="${escK(v.cover)}" alt=""><b>${escK(v.name)}</b><span>${escK(v.by)}</span><small>${czas(v.len)} · ${Math.round(60/v.spb)} BPM</small><em>${zamk?`🔒 wraca ${ROTACJA.wraca(k)}`:r?`${r.s!=null?`<i>${gw(r.s)}</i><br>`:''}${fmt(r.score)} pkt`:'bez rekordu'}</em></button>`};
+  const kiedy=k=>ROTACJA.wraca(k).split('.').reverse().join('.'); // miesiąc.dzień, do ułożenia po kolei
+  reszta.sort((a,b)=>kiedy(a).localeCompare(kiedy(b),'pl',{numeric:true}));
+  $('siatka').innerHTML=IDS.map(k=>poz(k)).join('')+reszta.map(k=>poz(k,true)).join('');
   $('menu').hidden=true;$('lista').hidden=false;
   $('siatka').querySelector('.on').focus();
 }
 function listaClose(){$('lista').hidden=true;$('menu').hidden=false;$('listaB').focus()}
 function listaKey(e){ // strzałki chodzą po okładkach, Esc zamyka; Enter i spacja klikają same
   if(e.code=='Escape'){e.preventDefault();listaClose();return}
-  const t=[...$('siatka').children],wRzedzie=t.filter(x=>x.offsetTop==t[0].offsetTop).length;
+  const t=[...$('siatka').children].filter(x=>!x.disabled),wRzedzie=t.filter(x=>x.offsetTop==t[0].offsetTop).length;
   const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-wRzedzie,ArrowDown:wRzedzie}[e.code];
   if(!d)return;
   e.preventDefault();
   const i=t.indexOf(document.activeElement);
   t[i<0?0:Math.max(0,Math.min(t.length-1,i+d))].focus();
 }
-$('listaB').textContent=`Wszystkie piosenki (${IDS.length})`;
 $('listaB').onclick=listaOpen;$('listaQuit').onclick=listaClose;
-$('siatka').onclick=e=>{const t=e.target.closest('.poz');if(!t)return;listaClose();pick(t.dataset.k);$('sg').querySelector('.on').focus({preventScroll:true})};
-
-// --- ukryte piosenki: wczytują się dopiero po wpisaniu kodu ---
-const gotowe={};
-const wczytaj=id=>gotowe[id]??=new Promise((ok,no)=>{
-  const e=document.createElement('script');e.src=`piosenki/${id}/piosenka.js`;
-  e.onload=()=>{const p=PIOSENKI.find(x=>x.id==id);p?ok(zrob(p)):no()};
-  e.onerror=()=>{e.remove();delete gotowe[id];no()};document.body.append(e);
-});
-async function przelaczTajna(id){ // ten sam kod drugi raz wraca do zwykłej gry
-  let nowa;
-  try{nowa=tajna?.id==id?null:await wczytaj(id)}catch(e){return}
-  if(st!='menu'||$('menu').hidden)return;
-  tajna=nowa;useSong();wystroj();showSet();showKar();buf={};size();fetchAll();
-}
-function wystroj(){ // logo, obrazek, arkusz stylów i przycisk powrotu ukrytej piosenki
-  for(const e of document.querySelectorAll('.tajne'))e.remove();
-  document.querySelector('.logo h1').textContent=tajna?.tytul||'Guitar Star-mery';
-  if(!tajna)return;
-  const dodaj=(tag,pola,gdzie,przed)=>{const e=Object.assign(document.createElement(tag),pola);e.classList.add('tajne');gdzie.insertBefore(e,przed||null)};
-  const karta=document.querySelector('#menu .card');
-  if(tajna.styl)dodaj('link',{rel:'stylesheet',href:tajna.styl},document.head);
-  if(tajna.tlo){dodaj('img',{id:'tajnaTlo',src:tajna.tlo,alt:''},karta,karta.firstChild);tajna.img??=Object.assign(new Image(),{onload:()=>size(),src:tajna.tlo})}
-  dodaj('button',{type:'button',className:'alt',textContent:'Wróć do Star-mery',onclick:()=>przelaczTajna(tajna.id)},karta,$('play').nextSibling);
-}
+$('siatka').onclick=e=>{const t=e.target.closest('.poz');if(!t||t.disabled)return;listaClose();pick(t.dataset.k);$('sg').querySelector('.on').focus({preventScroll:true})};
 
 // --- dźwięk: dwie ścieżki, melodia cichnie po pudle ---
 let ac,master,leadG,buf={},raw={},src=[],t0=0,lat=0;
@@ -509,6 +518,15 @@ function build(){
 }
 async function start(){
   if(st=='load')return;
+  if(!$('auto').checked&&!ksywka()){ // bez ksywki nie ma grania (pokaz się nie zapisuje, więc jej nie potrzebuje)
+    if(st!='menu')menu();
+    $('nickInfo').textContent='Najpierw wpisz ksywkę.';$('nick').classList.add('brak');$('nick').focus();return;
+  }
+  if(ROTACJA.numer()!=dzien){ // minęła 16:00 od ostatniej piosenki
+    if(st!='menu')menu();
+    if(nowaRotacja()){$('nickInfo').textContent='Właśnie zmieniła się rotacja, są nowe piosenki.';return}
+  }
+  gracz=ksywka();
   if(!raw.lead&&!buf.lead){fetchAll();return}
   stopSrc();st='load';$('play').textContent=SG.load;
   try{await prep()}catch(e){st='menu';$('play').textContent='Nie udało się włączyć dźwięku, spróbuj ponownie';return}
@@ -558,7 +576,7 @@ async function resume(){ // odliczanie, żeby zdążyć ułożyć palce
   for(const c of['3','2','1']){say(c,'#ffd21f');await new Promise(r=>setTimeout(r,550));if(st!='count')return}
   await ac.resume();st='play';
 }
-function menu(){stopSrc();ac?.resume();st='menu';for(const p of['pause','end','hud'])$(p).hidden=true;$('menu').hidden=false;showSet();$('play').focus()}
+function menu(){stopSrc();ac?.resume();st='menu';for(const p of['pause','end','hud'])$(p).hidden=true;$('menu').hidden=false;nowaRotacja();showSet();$('play').focus()}
 function finish(ok){
   st='end';stopSrc();$('hud').hidden=true;$('end').hidden=false;
   const h=cnt.perf+cnt.good+cnt.ok,acc=Math.floor(h/N.length*100),q=(cnt.perf+cnt.good*.7+cnt.ok*.4)/N.length;
@@ -566,33 +584,38 @@ function finish(ok){
   const rec=ok&&!auto&&score>(S.best[bk()]?.score||0);
   if(rec){S.best[bk()]={score:Math.round(score),acc,s};save()}
   $('endT').textContent=!ok?SG.fail:cnt.miss==0?'Bez pudła!':rec?'Nowy rekord!':SG.win;
-  $('endSong').innerHTML=`<img src="${escK(SG.cover)}" alt=""><div><b>${escK(SG.name)}</b><span>${escK(SG.by)} · ${LV[S.lv]}${NL==4?' · 4 tory':''}</span></div>`;
+  $('endSong').innerHTML=`<img src="${escK(SG.cover)}" alt=""><div><b>${escK(SG.name)}</b><span>${escK(opis(SG.by,LV[S.lv],NL==4?'4 tory':''))}</span></div>`;
   $('stars').textContent='★'.repeat(s)+'☆'.repeat(5-s);$('stars').setAttribute('aria-label',s+' z 5 gwiazdek');
   $('nums').innerHTML=[['Punkty',fmt(score)],['Trafione',acc+'%'],['Najdłuższa seria',maxS],['Idealnie',cnt.perf],['Dobrze i blisko',cnt.good+cnt.ok],['Pudła',ok?cnt.miss:N.length-h]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
   czasy();
   przebieg++;
-  wynik=!tajna&&ok&&!auto&&score>0?{piosenka:S.song,poziom:S.lv,tory:NL,pkt:Math.round(score),acc,s}:null;
-  $('wpis').hidden=!wynik;$('wpisInfo').textContent='';$('nick').value=S.nick||'';
+  const wynik=ok&&!auto&&score>0?{piosenka:S.song,poziom:S.lv,tory:NL,nick:gracz,pkt:Math.round(score),acc,s}:null;
+  $('wpisB').hidden=true;
+  $('wpisInfo').textContent=ok||auto?'':'Na tablicę trafiają tylko piosenki dograne do końca.';
   $('tip').textContent=ok?LV[S.lv]+(auto?', pokaz':''):`${SG.far} ${Math.max(0,Math.floor(T/LEN*100))}% piosenki. W ustawieniach możesz wyłączyć przegraną.`;
-  // ksywka zapamiętana: wystarczy Enter (a R dalej restartuje); pierwszy raz: od razu można pisać
-  (wynik?S.nick?$('wpisB'):$('nick'):$('again2')).focus();
+  $('again2').focus();
+  if(wynik)zapisz(wynik);
 }
-let wynik=null,przebieg=0;
-$('wpis').onsubmit=async e=>{
-  e.preventDefault();
-  const nick=$('nick').value.trim().replace(/\s+/g,' ').slice(0,16),w=wynik;
-  if(!nick||!w){$('nick').focus();return}
-  wynik=null;$('wpisInfo').textContent='Wysyłam…';
+let gracz='',przebieg=0;
+const ksywka=()=>$('nick').value.trim().replace(/\s+/g,' ').slice(0,16);
+async function zapisz(w){ // wynik idzie na tablicę sam, bez klikania
   const nr=przebieg; // odpowiedź bazy może przyjść, gdy trwa już następna piosenka
+  $('wpisB').hidden=true;$('wpisInfo').textContent='Zapisuję wynik…';
   try{
-    const r=await TABLICA.dodaj(w.piosenka,w.poziom,w.tory,{nick,pkt:w.pkt,acc:w.acc,s:w.s,kiedy:Date.now()});
-    S.nick=nick;save();doStrony({piosenka:w.piosenka,poziom:w.poziom,tory:w.tory,nick});
+    const r=await TABLICA.dodaj(w.piosenka,w.poziom,w.tory,{nick:w.nick,pkt:w.pkt,acc:w.acc,s:w.s,kiedy:Date.now()});
+    doStrony({piosenka:w.piosenka,poziom:w.poziom,tory:w.tory,nick:w.nick});
     if(nr!=przebieg)return;
     const m=r.miejsce?`${r.miejsce}. miejsce`:'';
-    if(r.lepszy){$('wpis').hidden=true;$('wpisInfo').textContent=`Wpisane! ${nick}${m&&': '+m}`;$('again2').focus()}
-    else{wynik=w;$('wpisInfo').textContent=`Ksywka ${nick} ma już lepszy wynik: ${fmt(r.pkt)} pkt${m&&', '+m}`}
-  }catch(err){if(nr!=przebieg)return;wynik=w;$('wpisInfo').textContent='Nie udało się zapisać, spróbuj jeszcze raz.'}
-};
+    $('wpisInfo').textContent=r.lepszy?`Zapisane na tablicy! ${w.nick}${m&&': '+m}`:`${w.nick} ma już lepszy wynik: ${fmt(r.pkt)} pkt${m&&', '+m}`;
+  }catch(err){
+    if(nr!=przebieg)return;
+    $('wpisInfo').textContent='Nie udało się zapisać wyniku.';$('wpisB').hidden=false;$('wpisB').onclick=()=>zapisz(w);
+  }
+}
+$('nick').value=S.nick||'';
+$('nick').oninput=()=>{S.nick=ksywka();save();$('nickInfo').textContent='';$('nick').classList.remove('brak')};
+$('nick').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();start()}};
+setInterval(()=>{if(st=='menu'&&!$('menu').hidden)nowaRotacja()},20000);
 
 // --- wyczucie czasu i kalibracja ---
 let errs=[],C=null;
@@ -667,10 +690,6 @@ $('calPad').onpointerdown=e=>{e.preventDefault();calTap()};
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.target.id=='nick')return;
   if(bindI!==null)return bindKey(e);
-  if(st=='menu'&&!$('menu').hidden&&!e.repeat&&e.key.length==1){ // litery wciskane po kolei, bez pola tekstowego
-    wpisane=(wpisane+e.key.toLowerCase()).slice(-16);
-    for(const[kod,id]of Object.entries(TAJNE))if(wpisane.endsWith(kod)){wpisane='';przelaczTajna(id)}
-  }
   if(st=='cal')return calKey(e);
   if(!$('lista').hidden)return listaKey(e);
   if(st=='menu'&&!$('menu').hidden&&(e.code=='ArrowLeft'||e.code=='ArrowRight')&&document.activeElement?.type!='range'&&!document.activeElement?.closest?.('.seg')){e.preventDefault();krok(e.code=='ArrowLeft'?-1:1);$('sg').querySelector('.on')?.focus({preventScroll:true});return}
@@ -717,7 +736,7 @@ function size(){
   notes=COL.map((c,i)=>[note(c,DARK[i]),note(c,DARK[i],1)]);
   const niebo=SG.kolory?.niebo||['#138a43','#062f17'],[kraw,spod,parz,nparz]=SG.kolory?.tor||['#ffe066','#0a2a17','#14402a','#103622'];
   bg=mk(W,H,x=>{const q=x.createLinearGradient(0,0,0,H);q.addColorStop(0,niebo[0]);q.addColorStop(1,niebo[1]);x.fillStyle=q;x.fillRect(0,0,W,H);
-    const im=tajna?.img;if(!im?.naturalWidth)return; // obrazek ukrytej piosenki, przyciemniony
+    const im=SG.img;if(!im?.naturalWidth)return; // obrazek piosenki za torem, przyciemniony
     const k=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;
     x.drawImage(im,(W-w)/2,(H-h)/2,w,h);x.fillStyle='#0b0618b0';x.fillRect(0,0,W,H)});
   trk=mk(W,H,x=>{ // tor z nutami
@@ -788,7 +807,7 @@ async function autoTxt(){
     srv=o;showKar();if(st!='menu'){setLy();kl=-2}
   }catch(e){}
 }
-// SG.kar: gotowe sylaby z czasami (ukryta piosenka); reszta bierze słowa z pliku .txt
+// SG.kar: gotowe sylaby z czasami (Diddy TV); reszta bierze słowa z pliku .txt
 function setLy(){const c=srv[S.song];LY=SG.kar||(c?SG.ly.map((l,i)=>c[i+1]?fit(l,c[i+1]):null).filter(Boolean):[])}
 function showKar(){$('karL').hidden=!(SG.kar||srv[S.song])}
 let kl=-2,ks=-1;
@@ -817,7 +836,7 @@ function draw(t,dt){
   g.setTransform(R,0,0,R,0,0);
   const beat=t/SPB,menuOn=st=='menu'||st=='load'||st=='cal';
   TON=!menuOn&&st!='end'&&t<turboEnd;
-  if(menuOn){if(tajna)g.drawImage(bg,0,0,W,H);else{g.fillStyle='#07140d';g.fillRect(0,0,W,H)}return} // za menu jednolite tło albo obrazek ukrytej piosenki
+  if(menuOn){if(SG.img?.naturalWidth)g.drawImage(bg,0,0,W,H);else{g.fillStyle='#07140d';g.fillRect(0,0,W,H)}return} // za menu jednolite tło albo obrazek piosenki
   g.drawImage(bg,0,0,W,H);
   g.drawImage(trk,0,0,W,H);
   if(TON){ // turbo: tor pulsuje na złoto, krawędzie świecą

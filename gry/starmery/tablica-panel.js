@@ -47,8 +47,12 @@
     var m = e.data;
     if (e.source !== gra.contentWindow || !m || m.typ !== 'starmery') return;
     poziomy = m.poziomy;
-    if (!polePiosenka.options.length) {
+    // w panelu są tylko piosenki z dzisiejszej rotacji, więc po jej zmianie układamy listę od nowa
+    var ids = m.piosenki.map(function (p) { return p.id; }).join();
+    if (ids !== lista.dataset.ids) {
+      lista.dataset.ids = ids;
       opcje(polePiosenka, m.piosenki.map(function (p) { return [p.id, p.nazwa]; }));
+      zGry = '';
     }
     // przeskakujemy tylko, gdy w grze zmieniła się piosenka (inaczej nie nadpisujemy wyboru w panelu)
     var w = m.nowy || m.wybor;

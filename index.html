@@ -82,7 +82,7 @@
         </div>
         <div id="baner">
           <img src="obrazki/baner.png" alt="Baner" class="widoczny">
-          <img src="Screenshot_928.png" alt="Baner 2">
+          <a class="slajd baner-rotacja" id="baner-rotacja" href="starmery.html"></a>
           <img src="obrazki/placeholder.png" alt="Baner 3">
           <div class="kropki"></div>
         </div>
@@ -306,6 +306,8 @@
 <script src="wspolne.js"></script>
 <script src="dzwieki/radio/lista.js"></script>
 <script src="radio.js"></script>
+<script src="gry/starmery/rotacja.js"></script>
+<script src="gry/starmery/baner-rotacji.js"></script>
 <script>
 function _z(s) {
   s = 'pzh:' + s;
@@ -431,7 +433,7 @@ function _zk(bufor, dl, cel) { return bufor.length >= dl && _z(bufor.slice(-dl))
 })();
 
 (function () {
-  var obrazki = document.querySelectorAll('#baner img');
+  var obrazki = document.querySelectorAll('#baner > img, #baner > .slajd');
   var kropki = document.querySelector('#baner .kropki');
   if (obrazki.length < 2) return;
   var obecny = 0;

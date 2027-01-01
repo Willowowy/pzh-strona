@@ -1,17 +1,14 @@
-// Ukryta piosenka Guitar Star-mery. Nie ma jej na liście piosenek ani na tablicy wyników:
-// gra wczytuje ten plik dopiero po wpisaniu kodu w menu (patrz TAJNE w ../../index.html).
+// Guitar Star-mery: piosenka „Diddy TV Theme”. Jak dodać nową piosenkę: piosenki/JAK-DODAC-PIOSENKE.txt
 PIOSENKA({
   id: 'diddy-tv',
   nazwa: 'Diddy TV Theme',
   autor: 'Diddy Dick i Dom · MIDI: @Agn-1',
-  tytul: 'Diddy TV',            // napis w logo
   tempo: 0.413793,              // 145 BPM
   dlugosc: 35,
   wstep: 2,
   frazy: [3, 6, 3],             // nuty z gwiazdką: od taktu, co ile taktów, zapas na końcu w sekundach
   okladka: 'okladka.png',
   tlo: 'tlo.png',               // obrazek w menu i za torem
-  styl: 'styl.css',
   kolory: { niebo: ['#3a1650', '#0b0618'], tor: ['#c4e03a', '#140b24', '#2b1a4a', '#231540'] },
   melodia: ['melodia.js'],
   podklad: ['podklad.js'],

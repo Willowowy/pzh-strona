@@ -862,3 +862,945 @@
 
 # 3:20, sylab: 9
 34: Moje życie to jest jakiś żart
+
+[Mortal Kumbia]
+
+# 0:06, sylab: 2
+1: Round 1
+
+# 0:08, sylab: 1
+2: Fight!
+
+# 0:09, sylab: 11
+3: Yo soy Bukano y esto es
+
+# 0:13, sylab: 5
+4: Mortal Cumbión, ¡va!
+
+# 0:20, sylab: 13
+5: Busca tu mejor skin y ponte a pelear
+
+# 0:50, sylab: 7
+6: Empezó el torneo
+
+# 0:51, sylab: 6
+7: De los guerreros
+
+# 0:55, sylab: 7
+8: Escogeré al más fuerte
+
+# 0:57, sylab: 12
+9: Que te elimine con solo verte
+
+# 1:00, sylab: 7
+10: Yo seré el campeón
+
+# 1:02, sylab: 9
+11: Aquí no existe el perdón
+
+# 1:05, sylab: 7
+12: Te congelo con hielo
+
+# 1:06, sylab: 11
+13: Te destruyo con puño de hielo
+
+# 1:09, sylab: 7
+14: Escojo a Bukano
+
+# 1:11, sylab: 5
+15: O a Sub-Zero
+
+# 1:14, sylab: 2
+16: Scorpion
+
+# 1:16, sylab: 4
+17: O a Liu Kang
+
+# 1:18, sylab: 7
+18: Escojo a Raiden
+
+# 1:21, sylab: 5
+19: A Johnny Cage
+
+# 1:23, sylab: 4
+20: A Sonya
+
+# 1:25, sylab: 7
+21: Esto es Mortal Cumbión
+
+# 1:37, sylab: 1
+22: Fight!
+
+# 1:55, sylab: 7
+23: Preparen la arena
+
+# 1:57, sylab: 9
+24: Para empezar la pelea
+
+# 2:00, sylab: 14
+25: Ya viene el fatality, el brutality
+
+# 2:03, sylab: 10
+26: Millón de combates te esperan
+
+# 2:05, sylab: 7
+27: Preparen la arena
+
+# 2:07, sylab: 9
+28: Para empezar la pelea
+
+# 2:09, sylab: 14
+29: Ya viene el fatality, el brutality
+
+# 2:12, sylab: 10
+30: Millón de combates te esperan
+
+# 2:15, sylab: 7
+31: Escojo a Bukano
+
+# 2:17, sylab: 5
+32: O a Sub-Zero
+
+# 2:21, sylab: 2
+33: Scorpion
+
+# 2:22, sylab: 4
+34: O a Liu Kang
+
+# 2:23, sylab: 7
+35: Escojo a Raiden
+
+# 2:27, sylab: 5
+36: A Johnny Cage
+
+# 2:30, sylab: 4
+37: A Sonya
+
+# 2:30, sylab: 7
+38: Esto es Mortal Cumbión
+
+# 2:40, sylab: 1
+39: Fight!
+
+# 3:11, sylab: 3
+40: Excellent!
+
+# 3:13, sylab: 6
+41: Ajá, y esto fue
+
+# 3:17, sylab: 4
+42: Mortal Cumbión
+
+# 3:19, sylab: 6
+43: Bukano Records, ¡va!
+
+[Ćma]
+
+# 0:04, sylab: 0
+1: Hmm
+
+# 0:07, sylab: 0
+2: Hmm
+
+# 0:09, sylab: 0
+3: Hmm
+
+# 0:11, sylab: 0
+4: Hmm
+
+# 0:12, sylab: 14
+5: Ciągnie Cię do świateł, a ja wolę ich unikać
+
+# 0:15, sylab: 14
+6: Przecinamy miasto zatopione w niewolnikach
+
+# 0:19, sylab: 15
+7: Prawdziwa miłość, tak jak sztuka, zamknięta w fabrykach
+
+# 0:22, sylab: 16
+8: Poznaliśmy się latem, więc na zimę będziemy znikać (Hmm)
+
+# 0:28, sylab: 12
+9: Chciałaś zmienić świat, zmieniasz kraje i miasta
+
+# 0:32, sylab: 14
+10: Chowasz poza kadr, ile kosztuje lifestyle
+
+# 0:40, sylab: 10
+11: Nieszczęśliwa, ah, szczęścia namiastka
+
+# 0:44, sylab: 8
+12: Różowy neon w kałuży
+
+# 0:48, sylab: 9
+13: Rachunek sumienia nieduży
+
+# 0:50, sylab: 12
+14: W kontraście do tych, które płacisz codziennie
+
+# 0:54, sylab: 12
+15: My, biedni, pomagamy sobie wzajemnie
+
+# 1:00, sylab: 8
+16: Ta nie powstanie, rozburza
+
+# 1:03, sylab: 8
+17: Tracimy zasięg co burze
+
+# 1:06, sylab: 13
+18: Dwa-pięć na dobę chcemy polegać na sobie
+
+# 1:11, sylab: 10
+19: Niestety współczesność nie służy, oh
+
+# 1:14, sylab: 7
+20: HD online, twarze AI
+
+# 1:18, sylab: 13
+21: Choć chwilę chcę poczuć, że szukałem Cię od lat
+
+# 1:23, sylab: 13
+22: Prawda za filtrem wszystkich dzieli jeden swipe
+
+# 1:30, sylab: 13
+23: Ominąć chcę deser, ale pożreć cały świat
+
+# 1:36, sylab: 7
+24: HD online, twarze AI
+
+# 1:39, sylab: 13
+25: Choć chwilę chcę poczuć, że szukałem Cię od lat
+
+# 1:45, sylab: 13
+26: Prawda za filtrem, każdy ma dziś second life
+
+# 1:51, sylab: 13
+27: Ominąć chcę deser, ale pożreć cały świat
+
+# 1:55, sylab: 10
+28: Mówi, żeby robić tak, jak czuję
+
+# 1:58, sylab: 18
+29: Uwierz mi, że chciałbym, ale ostatnio za dużo kwestionuję
+
+# 2:07, sylab: 10
+30: Przywykłem, że zawsze już ktoś knuje
+
+# 2:10, sylab: 19
+31: Ale Ciebie nie zmarnuję, udaję, że nie żałuję na ten czas
+
+# 2:15, sylab: 20
+32: Patrzę Tobie w oczy, nie skłamię, że ufam, po prostu mnie nie zaskoczysz
+
+# 2:22, sylab: 14
+33: Kobieta tysiąca twarzy, szukam jej co nocy
+
+# 2:27, sylab: 15
+34: Myślę o niej tylko w nocy, tylko jak co nocy, ha
+
+# 2:33, sylab: 11
+35: Resztki duszy więdną, mi słabną zmysły
+
+# 2:37, sylab: 10
+36: Nasze marzenia z prądem w dół Wisły
+
+# 2:43, sylab: 11
+37: Resztki połączeń spaczą te procesy
+
+# 2:51, sylab: 9
+38: Chciałem prawdziwej (Hmm), no, niestety
+
+# 2:58, sylab: 7
+39: HD online, twarze AI
+
+# 3:02, sylab: 13
+40: Choć chwilę chcę poczuć, że szukałem Cię od lat
+
+# 3:07, sylab: 13
+41: Prawda za filtrem wszystkich dzieli jeden swipe
+
+# 3:14, sylab: 13
+42: Ominąć chcę deser, ale pożreć cały świat
+
+# 3:20, sylab: 7
+43: HD online, twarze AI
+
+# 3:23, sylab: 13
+44: Choć chwilę chcę poczuć, że szukałem Cię od lat
+
+# 3:29, sylab: 13
+45: Prawda za filtrem, każdy ma dziś second life
+
+# 3:34, sylab: 13
+46: Ominąć chcę deser, ale pożreć cały świat
+
+[Powiedziała Tak]
+
+# 0:03, sylab: 5
+1: Woah, yeah
+
+# 0:05, sylab: 5
+2: Woo, yeah
+
+# 0:08, sylab: 3
+3: Yeah
+
+# 0:16, sylab: 13
+4: Powiedziała tak, ale nie na to pytanie
+
+# 0:18, sylab: 12
+5: Wszystko jest ok, koniec świata miałem w planie
+
+# 0:21, sylab: 8
+6: Nowa twarz, stare rozstanie
+
+# 0:22, sylab: 11
+7: Jak stara książka i nowe wydanie
+
+# 0:25, sylab: 13
+8: Ostatni do wyjścia gasi tu światło (Oh, oh)
+
+# 0:28, sylab: 13
+9: Co było pierwsze, kura czy jajko? (Hahaha)
+
+# 0:31, sylab: 7
+10: Trust issues czy kłamstwo?
+
+# 0:47, sylab: 20
+11: Bo jesteś złamana jak ja, ale w inny sposób, bo znowu jest jatka
+
+# 0:51, sylab: 11
+12: O gorzkie życie, słodka licytacja
+
+# 0:53, sylab: 12
+13: Pan i Pani Smith? Może i racja, ale
+
+# 0:56, sylab: 15
+14: Odkąd kocham Twoje kłamstwa, prawda nie ma znaczenia
+
+# 0:58, sylab: 16
+15: To, co nie do opisania, jest też nie do zapomnienia
+
+# 1:02, sylab: 8
+16: (To naprawdę romantyczne)
+
+# 1:04, sylab: 16
+17: Przyciągamy się jak wzajemne powody do leczenia
+
+# 1:07, sylab: 9
+18: Destrukcja to część przeznaczenia
+
+# 1:10, sylab: 10
+19: Kto pierwszy strzela nie ma znaczenia
+
+# 1:15, sylab: 2
+20: Gdy ja
+
+# 1:18, sylab: 13
+21: Powiedziała tak, ale nie na to pytanie
+
+# 1:20, sylab: 12
+22: Wszystko jest ok, koniec świata miałem w planie
+
+# 1:22, sylab: 8
+23: Nowa twarz, stare rozstanie
+
+# 1:24, sylab: 11
+24: Jak stara książka i nowe wydanie
+
+# 1:26, sylab: 13
+25: Ostatni do wyjścia, gasi tu światło (Oh, oh)
+
+# 1:28, sylab: 13
+26: Co było pierwsze, kura czy jajko? (Hahaha)
+
+# 1:32, sylab: 7
+27: Trust issues czy kłamstwo?
+
+# 1:49, sylab: 12
+28: Moja wina, moja bardzo wielka wina
+
+# 1:50, sylab: 17
+29: Jakbym nie miał tyle wina, to bym się tak nie upijał (Ha)
+
+# 1:52, sylab: 10
+30: Cicha, nie za szczęśliwa rodzina
+
+# 1:54, sylab: 17
+31: Na terapii mnie pytają, czy mi to coś przypomina (Ha)
+
+# 1:57, sylab: 11
+32: Każda niezgoda smakuje jak finał
+
+# 1:59, sylab: 11
+33: Wkurwia Cię bardziej ta cisza czy mina?
+
+# 2:01, sylab: 16
+34: Wiele razy próbowałem zabić tego skurwysyna
+
+# 2:04, sylab: 17
+35: Ale kiedy patrzę w lustro, to mi się zawsze wywija (Ha)
+
+# 2:07, sylab: 9
+36: Z serca padlina (Yeah, ha)
+
+# 2:08, sylab: 9
+37: Słodka toksyna (Ha, yeah)
+
+# 2:10, sylab: 10
+38: Ze skóry rycina (Yeah, ha)
+
+# 2:11, sylab: 10
+39: Emocji lawina (Ha, yeah)
+
+# 2:12, sylab: 20
+40: Bardzo bym chciał tego nie przeżywać (Bardzo bym chciał umieć się zatrzymać)
+
+# 2:17, sylab: 10
+41: Bardzo bym chciał umieć zapominać
+
+# 2:19, sylab: 6
+42: Bardzo bym chciał, żeby—
+
+# 2:19, sylab: 13
+43: Powiedziała tak, ale nie na to pytanie
+
+# 2:21, sylab: 12
+44: Wszystko jest ok, koniec świata miałem w planie
+
+# 2:24, sylab: 8
+45: Nowa twarz, stare rozstanie
+
+# 2:25, sylab: 11
+46: Jak stara książka i nowe wydanie
+
+# 2:27, sylab: 13
+47: Ostatni do wyjścia gasi tu światło (Oh, oh)
+
+# 2:30, sylab: 13
+48: Co było pierwsze, kura czy jajko? (Hahaha)
+
+# 2:34, sylab: 7
+49: Trust issues czy kłamstwo?
+
+[D jak Dycha]
+
+# 0:09, sylab: 9
+1: D jak Dycha i się cieszy micha
+
+# 0:12, sylab: 9
+2: D jak Dycha, luźny kaptur mnicha
+
+# 0:16, sylab: 9
+3: D jak Dycha i się cieszy micha
+
+# 0:20, sylab: 9
+4: D jak Dycha, luźny kaptur mnicha
+
+# 0:24, sylab: 5
+5: nie nie nie nie nie
+
+# 0:25, sylab: 20
+6: nie mogę gadać booo się rozładuje mi telefon zaraz, wiesz
+
+# 0:29, sylab: 5
+7: no dobra nara
+
+# 0:30, sylab: 8
+8: D jak Dycha wiele imion ma
+
+# 0:34, sylab: 9
+9: D jak Dycha najebie cię jak psa
+
+# 0:38, sylab: 8
+10: D jak Dycha dyskoteka gra
+
+# 0:41, sylab: 4
+11: Najpierw Viagra
+
+# 0:43, sylab: 8
+12: Potem patrze która mi da
+
+# 0:45, sylab: 12
+13: Dycha to zwierz każda świnia ci to powie
+
+# 0:48, sylab: 12
+14: Sterydy jesz, bicek, klatę sobie zrobię
+
+# 0:52, sylab: 16
+15: Moja mama nic nie powie kiedy zastrzyk przy niej robie
+
+# 0:56, sylab: 13
+16: Idę z nią mieszkać bo mnie odpędza od Kobiet
+
+# 1:00, sylab: 9
+17: D jak Dycha i się cieszy micha
+
+# 1:04, sylab: 9
+18: D jak Dycha, loźny kaptur mnicha
+
+# 1:08, sylab: 9
+19: D jak Dycha i się cieszy micha
+
+# 1:12, sylab: 9
+20: D jak Dycha, loźny kaptur mnicha
+
+# 1:15, sylab: 8
+21: D jak Dycha wiele imion ma
+
+# 1:19, sylab: 9
+22: D jak Dycha najebie cię jak psa
+
+# 1:23, sylab: 8
+23: D jak Dycha dyskoteka gra
+
+# 1:26, sylab: 4
+24: Najpierw Viagra
+
+# 1:27, sylab: 8
+25: Potem patrze która mi da
+
+# 1:30, sylab: 7
+26: No dobra teraz tańce
+
+# 1:33, sylab: 6
+27: Panie proszą Panów
+
+# 1:37, sylab: 9
+28: A teraz ho ho odbijany
+
+# 1:41, sylab: 19
+29: A jeśli się spóźnisz w zostawieniu łapki to ci jebne hehehe
+
+[Mój Przyjaciel Grubas 2]
+
+# 0:35, sylab: 13
+1: Witam wszystkich, zapytam najpierw - co tam u was?
+
+# 0:37, sylab: 13
+2: Nie schudliśmy a to jest mój przyjaciel grubas
+
+# 0:40, sylab: 12
+3: U nas nieźle troszkę się tu pozmieniało
+
+# 0:42, sylab: 13
+4: On jest wieprzem, a ja se wyrzeźbiłem ciało
+
+# 0:47, sylab: 12
+5: Moje podniebienie domaga się mięska
+
+# 0:49, sylab: 11
+6: Więc na kęsa Cię gorąco zachęcam
+
+# 0:52, sylab: 12
+7: O nie, nie, nie, nie, nie - ja nie waga ciężka
+
+# 0:55, sylab: 11
+8: Pierś jagnięca metabolizm napędza
+
+# 0:57, sylab: 12
+9: Moje podniebienie domaga się mięska
+
+# 1:00, sylab: 11
+10: Więc na kęsa Cię gorąco zachęcam
+
+# 1:02, sylab: 12
+11: O nie, nie, nie, nie, nie - ja nie waga ciężka
+
+# 1:05, sylab: 11
+12: Pierś jagnięca metabolizm napędza
+
+# 1:06, sylab: 12
+13: Z aktualną masą to mogę poręczyć
+
+# 1:09, sylab: 12
+14: Że nie zrobisz nawet pompki na poręczy
+
+# 1:12, sylab: 12
+15: A ja od poręczy raczej tu odpocznę
+
+# 1:15, sylab: 12
+16: Lepiej chodźmy razem na wymachy boczne
+
+# 1:17, sylab: 12
+17: Po co na wymachy, mordo, co Ty gadasz?
+
+# 1:21, sylab: 12
+18: Mieliśmy tu razem zrzucać Twój nadbagaż
+
+# 1:23, sylab: 12
+19: Zmieńmy trochę plany, wyciskaj na chama
+
+# 1:25, sylab: 12
+20: Może wreszcie Jasia weźmiesz na barana
+
+# 1:28, sylab: 12
+21: Z Jasiem dam se rade, mordo, proszę nie jęcz
+
+# 1:31, sylab: 13
+22: Przyszliśmy tu walczyć o drabina challenge
+
+# 1:33, sylab: 12
+23: Jaka tam drabina, weź się nie napinaj
+
+# 1:36, sylab: 12
+24: W moich żyłach płynie czysta wieprzowina
+
+# 1:38, sylab: 12
+25: Wina będzie Twoja, mina trochę zrzędnie
+
+# 1:42, sylab: 12
+26: Świnia nawet tłusta przy kurczaku blednie
+
+# 1:44, sylab: 12
+27: Świni pełna micha przegryzana serem
+
+# 1:46, sylab: 12
+28: Ty do końca życia będziesz falafelem
+
+# 1:49, sylab: 12
+29: Moje podniebienie domaga się mięska
+
+# 1:52, sylab: 11
+30: Więc na kęsa Cię gorąco zachęcam
+
+# 1:54, sylab: 12
+31: O nie, nie, nie, nie, nie - ja nie waga ciężka
+
+# 1:57, sylab: 11
+32: Pierś jagnięca metabolizm napędza
+
+# 1:59, sylab: 12
+33: Moje podniebienie domaga się mięska
+
+# 2:02, sylab: 11
+34: Więc na kęsa Cię gorąco zachęcam
+
+# 2:04, sylab: 12
+35: O nie, nie, nie, nie, nie - ja nie waga ciężka
+
+# 2:07, sylab: 11
+36: Pierś jagnięca metabolizm napędza
+
+# 2:09, sylab: 12
+37: Tomek chodź na słowo, bo się trochę martwię
+
+# 2:12, sylab: 12
+38: Znikasz mi tu w oczach, bo jesz samą marchew
+
+# 2:15, sylab: 12
+39: Więcej zjeść nie mogę, takie moje plany
+
+# 2:17, sylab: 12
+40: Żeby schudnąć, muszę ciąć węglowodany
+
+# 2:21, sylab: 12
+41: Tomek, co ty robisz, zaraz się przywrócisz
+
+# 2:23, sylab: 12
+42: Posłuchaj Kolegi, a do zdrowia wrócisz
+
+# 2:26, sylab: 12
+43: Zaraz się przewrócisz, Ty gruby debilu
+
+# 2:28, sylab: 13
+44: Idź tam z kotletami połóż się na grillu (co?)
+
+# 2:31, sylab: 12
+45: Ty mały pedale, schowaj te odzywki
+
+# 2:33, sylab: 12
+46: A jak chcesz urosnąć, polecam odżywki
+
+# 2:36, sylab: 12
+47: Twój plan odżywkowy działa dość pobieżnie
+
+# 2:38, sylab: 12
+48: Jeśli mogę pomóc, to polecam bieżnie
+
+# 2:41, sylab: 12
+49: Od tego biegania siądzie Ci pikawa
+
+# 2:43, sylab: 12
+50: Tomek, co ty robisz? Dawaj na kebaba
+
+# 2:46, sylab: 12
+51: Mordo, weź sie odwal, ja mam zdrowie konia
+
+# 2:48, sylab: 12
+52: Chciałeś być tygrysem? Ja tu widzę słonia
+
+# 2:52, sylab: 12
+53: Moje podniebienie domaga się mięska
+
+# 2:55, sylab: 11
+54: Więc na kęsa Cię gorąco zachęcam
+
+# 2:56, sylab: 12
+55: O nie, nie, nie, nie, nie - ja nie waga ciężka
+
+# 2:59, sylab: 11
+56: Pierś jagnięca metabolizm napędza
+
+# 3:02, sylab: 12
+57: Moje podniebienie domaga się mięska
+
+# 3:05, sylab: 11
+58: Więc na kęsa Cię gorąco zachęcam
+
+# 3:07, sylab: 12
+59: O nie, nie, nie, nie, nie - ja nie waga ciężka
+
+# 3:09, sylab: 11
+60: Pierś jagnięca metabolizm napędza
+
+# 3:32, sylab: 12
+61: Moje podniebienie domaga się mięska
+
+# 3:34, sylab: 11
+62: Więc na kęsa Cię gorąco zachęcam
+
+# 3:37, sylab: 12
+63: O nie, nie, nie, nie, nie - ja nie waga ciężka
+
+# 3:40, sylab: 11
+64: Pierś jagnięca metabolizm napędza
+
+# 3:42, sylab: 12
+65: Moje podniebienie domaga się mięska
+
+# 3:45, sylab: 11
+66: Więc na kęsa Cię gorąco zachęcam
+
+# 3:47, sylab: 12
+67: O nie, nie, nie, nie, nie - ja nie waga ciężka
+
+# 3:50, sylab: 11
+68: Pierś jagnięca metabolizm napędza
+
+[Niepowstrzymany]
+
+# 0:30, sylab: 2
+1: Hej, hej
+
+# 0:31, sylab: 13
+2: Znowu wasz plan padł, bo stoję dalej na nogach
+
+# 0:34, sylab: 1
+3: Ha
+
+# 0:34, sylab: 9
+4: Szczam na was jak Zbigniew Stonoga
+
+# 0:36, sylab: 13
+5: Teraz patrz, bo jestem jak krucjata dla pogan
+
+# 0:38, sylab: 11
+6: Leci punch a Ty padasz jak Gołota
+
+# 0:39, sylab: 3
+7: Bo to tak
+
+# 0:40, sylab: 8
+8: Mogę sobie robić co chcę
+
+# 0:41, sylab: 1
+9: Sprawdź
+
+# 0:41, sylab: 8
+10: Życie z tuby, lecz nie z koksem
+
+# 0:43, sylab: 2
+11: I patrz
+
+# 0:43, sylab: 10
+12: Wy się zachowujecie jak owce
+
+# 0:46, sylab: 13
+13: By stać po cichu nie wychylić się, choć troszkę
+
+# 0:49, sylab: 2
+14: Owszem
+
+# 0:50, sylab: 3
+15: Przykre to
+
+# 0:50, sylab: 3
+16: Przytnę to
+
+# 0:51, sylab: 4
+17: Nie wyjdę stąd
+
+# 0:52, sylab: 12
+18: Bo mam dość patrzenia na kolejne życie
+
+# 0:54, sylab: 13
+19: Gdzie za grosz myślenia marzy wiecznie o kwicie
+
+# 0:57, sylab: 4
+20: Wycie słyszę
+
+# 0:57, sylab: 8
+21: Tyle krzyku w necie walisz
+
+# 0:59, sylab: 13
+22: O bycie lepszym marzysz by cię lepsze chciały
+
+# 1:01, sylab: 11
+23: A gdy grasz w życie mały i nie idzie
+
+# 1:04, sylab: 8
+24: Plujesz tylko wszędzie jadem
+
+# 1:05, sylab: 7
+25: Jestem niepowstrzymany
+
+# 1:07, sylab: 7
+26: Wiesz, że nie damy plamy
+
+# 1:09, sylab: 7
+27: Pieprzę przegrane plany
+
+# 1:11, sylab: 9
+28: Bo jestem wooh wooh wooh
+
+# 1:13, sylab: 7
+29: Jestem niepowstrzymany
+
+# 1:14, sylab: 7
+30: Wiesz, że nie damy plamy
+
+# 1:16, sylab: 7
+31: Pieprzę przegrane plany
+
+# 1:17, sylab: 9
+32: Bo jestem wooh wooh wooh
+
+# 1:19, sylab: 3
+33: No i co
+
+# 1:20, sylab: 10
+34: W tym niesmaku płacze cała rapgra
+
+# 1:21, sylab: 13
+35: Boli to tych kozaków jak to zwykle prawda
+
+# 1:24, sylab: 13
+36: OLiS wziąć dość ich żartów to jest z mleczkiem kaszka
+
+# 1:26, sylab: 13
+37: Do nich schron bo niechybnie czeka Cię porażka
+
+# 1:28, sylab: 2
+38: Masz tak
+
+# 1:29, sylab: 2
+39: Proste
+
+# 1:30, sylab: 13
+40: Hashtag w Twoich kawałkach nie równa się postęp
+
+# 1:32, sylab: 2
+41: Brać czas
+
+# 1:33, sylab: 2
+42: Forsę
+
+# 1:33, sylab: 13
+43: Jak hajs łoisz na wałkach, weź zachowaj odstęp
+
+# 1:36, sylab: 6
+44: Kończę już powoli
+
+# 1:37, sylab: 12
+45: Powiedz mi to w oczy, chyba że się boisz
+
+# 1:40, sylab: 6
+46: Złość się, że tak wolisz
+
+# 1:41, sylab: 12
+47: Pośrednikom przyda się transfer podwoić
+
+# 1:43, sylab: 11
+48: Moich naboi do woli używam
+
+# 1:47, sylab: 12
+49: Zaboli psycholi to o nich nawijam
+
+# 1:50, sylab: 11
+50: Meroli przystoi mieć z pięć w tunelu
+
+# 1:52, sylab: 3
+51: Cześć cwelu
+
+# 1:53, sylab: 7
+52: Jestem niepowstrzymany
+
+# 1:55, sylab: 7
+53: Wiesz, że nie damy plamy
+
+# 1:57, sylab: 7
+54: Pieprzę przegrane plany
+
+# 1:59, sylab: 9
+55: Bo jestem wooh wooh wooh
+
+# 2:01, sylab: 7
+56: Jestem niepowstrzymany
+
+# 2:02, sylab: 7
+57: Wiesz, że nie damy plamy
+
+# 2:04, sylab: 7
+58: Pieprzę przegrane plany
+
+# 2:05, sylab: 9
+59: Bo jestem wooh wooh wooh
+
+# 2:07, sylab: 7
+60: Jestem niepowstrzymany
+
+# 2:09, sylab: 7
+61: Wiesz, że nie damy plamy
+
+# 2:10, sylab: 7
+62: Pieprzę przegrane plany
+
+# 2:12, sylab: 9
+63: Bo jestem wooh wooh wooh
+
+# 2:15, sylab: 7
+64: Jestem niepowstrzymany
+
+# 2:18, sylab: 7
+65: Wiesz, że nie damy plamy
+
+# 2:20, sylab: 7
+66: Pieprzę przegrane plany
+
+# 2:25, sylab: 9
+67: Bo jestem wooh wooh wooh
+
+# 2:27, sylab: 7
+68: Jestem niepowstrzymany
+
+# 2:29, sylab: 7
+69: Wiesz, że nie damy plamy
+
+# 2:31, sylab: 7
+70: Pieprzę przegrane plany
+
+# 2:33, sylab: 9
+71: Bo jestem wooh wooh wooh
+
+# 2:36, sylab: 7
+72: Jestem niepowstrzymany
+
+# 2:37, sylab: 7
+73: Wiesz, że nie damy plamy
+
+# 2:38, sylab: 7
+74: Pieprzę przegrane plany
+
+# 2:41, sylab: 9
+75: Bo jestem wooh wooh wooh

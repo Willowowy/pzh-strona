@@ -38,7 +38,11 @@ JAK DODAĆ NOWĄ PIOSENKĘ DO GUITAR STAR-MERY
    i dopisz pod nią linijkę ze swoim folderem:
      <script src="piosenki/moja-piosenka/piosenka.js"></script>
 
-Gotowe. Piosenka pojawi się w menu gry, a rekordy zapiszą się osobno.
+5. W gry/starmery/rotacja.js dopisz linijkę: ['moja-piosenka', 'Tytuł', 'Wykonawca'].
+   Bez tego piosenka nie pojawi się w grze: codziennie o 16:00 wchodzą
+   trzy kolejne piosenki z tej listy.
+
+Gotowe. Rekordy każdej piosenki zapisują się osobno.
 
 Uwaga: pliki .mp3 działają, gdy gra jest na serwerze (na stronie).
 Po otwarciu index.html prosto z dysku przeglądarka ich nie wczyta.
